@@ -5,6 +5,18 @@
   "author": "The WordPress Contributors",
   "license": "GPL-2.0-or-later",
   "main": "build/index.js",
+  "files": [
+    "assets",
+    "build",
+    "includes",
+    "languages",
+    "vendor",
+    "image-viewer.php",
+    "image-viewer-block.php",
+    "uninstall.php",
+    "readme.txt",
+    "readme.md"
+  ],
   "scripts": {
     "packages-update": "wp-scripts packages-update",
     "lint": "eslint src",

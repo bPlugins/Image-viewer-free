@@ -1,3 +1,5 @@
+import { sanitizeStyleTag } from './utils/sanitizeStyleTag';
+
 const Style = ({ attributes, id }) => {
 	const { width, height, magnify, zoom } = attributes;
 
@@ -27,7 +29,7 @@ const Style = ({ attributes, id }) => {
   // const resizableDraggable = `${bpivbImageMap} .resizable-draggable`;
 
 	return <style dangerouslySetInnerHTML={{
-		__html: `
+		__html: sanitizeStyleTag(`
 		${mainEl} {
 			text-align:center;
 		}
@@ -44,6 +46,6 @@ const Style = ({ attributes, id }) => {
        height:${magnify?.height}px;
        box-shadow:${boxShadowValue};
 		}
-	`}} />;
+	`)}} />;
 }
 export default Style;

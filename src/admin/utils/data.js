@@ -193,6 +193,21 @@ export const welcomeInfo = adminUrl => ({
   changelogs: [
     {
       type: 'update',
+      version: '1.1.2 – 17 November 2026',
+      list: [
+        'Tweak: Admin UI styling enhancements and maintenance updates.',
+        'Tweak: Compatibility verification with the latest WordPress releases.',
+      ],
+    },
+    {
+      type: 'fix',
+      version: '1.1.1 – 25 October 2026',
+      list: [
+        'Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output.',
+      ],
+    },
+    {
+      type: 'update',
       version: '1.1.0 – 13 October 2026',
       list: [
         'New: Four ready-made sections, one for each viewer type: Zoom, Magnify, Image Map and 360° Rotation.',

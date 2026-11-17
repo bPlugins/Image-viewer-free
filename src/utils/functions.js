@@ -114,7 +114,7 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
  * it already created (so its render loop doesn't keep running after the
  * effect that started it has been cleaned up).
  */
-export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl) => {
+export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl, panoSig) => {
   const doc = getEditorDoc();
   const panoContainer =
     doc.querySelector(`#${clientId} .bpivbPanorama`) ||
@@ -219,9 +219,16 @@ export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl) => {
     return teardown;
   }
 
+  // On the front end there is no capability to check, so render.php ships a
+  // signature for this block's own image URL. In the editor it is absent and the
+  // REST nonce plus the upload_files check authorise the request instead.
+  const signature = panoSig
+    ? `&sig=${encodeURIComponent(panoSig)}`
+    : "";
+
   const apiUrl = `${
     window.BPIVB_REST.root
-  }bpivb/v1/image-proxy?url=${encodeURIComponent(img.url)}`;
+  }bpivb/v1/image-proxy?url=${encodeURIComponent(img.url)}${signature}`;
   fetch(apiUrl, {
     method: "GET",
     headers: { "X-WP-Nonce": window.BPIVB_REST.nonce },
