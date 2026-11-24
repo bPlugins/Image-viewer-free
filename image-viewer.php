@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) { exit; }
 
 
 if ( function_exists( 'iv_fs' ) ) {
-    iv_fs()->set_basename( true, __FILE__ );
+    iv_fs()->set_basename( false, __FILE__ );
 } else {
     // Constant
     $bpivb_http_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
