@@ -192,6 +192,13 @@ export const welcomeInfo = adminUrl => ({
   },
   changelogs: [
     {
+      type: 'fix',
+      version: '1.1.3 – Unreleased',
+      list: [
+        "Fix: The Black Friday offer link no longer shows on the Pro plugin's row on the Plugins screen. Pro owners already paid.",
+      ],
+    },
+    {
       type: 'update',
       version: '1.1.2 – 17 November 2026',
       list: [
