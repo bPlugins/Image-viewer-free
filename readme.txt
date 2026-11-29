@@ -171,6 +171,9 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
+= 1.1.3 – Unreleased =
+* Fix: The Black Friday offer link no longer shows on the Pro plugin's row on the Plugins screen. Pro owners already paid.
+
 = 1.1.2 – 17 November 2026 =
 * Tweak: Admin UI styling enhancements and maintenance updates.
 * Tweak: Compatibility verification with the latest WordPress releases.
