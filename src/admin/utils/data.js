@@ -192,8 +192,15 @@ export const welcomeInfo = adminUrl => ({
   },
   changelogs: [
     {
+      type: 'fix',
+      version: '1.1.3',
+      list: [
+        "Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.",
+      ],
+    },
+    {
       type: 'update',
-      version: '1.1.2 – 17 November 2026',
+      version: '1.1.2',
       list: [
         'Tweak: Admin UI styling enhancements and maintenance updates.',
         'Tweak: Compatibility verification with the latest WordPress releases.',
@@ -201,14 +208,14 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'fix',
-      version: '1.1.1 – 25 October 2026',
+      version: '1.1.1',
       list: [
         'Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output.',
       ],
     },
     {
       type: 'update',
-      version: '1.1.0 – 13 October 2026',
+      version: '1.1.0',
       list: [
         'New: Four ready-made sections, one for each viewer type: Zoom, Magnify, Image Map and 360° Rotation.',
         'Update: Freemius SDK updated to 2.13.5.',
@@ -223,7 +230,7 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'update',
-      version: '1.0.10 – 9 August 2026',
+      version: '1.0.10',
       list: [
         'Fixed: Block styles could load from cache after an update — stylesheets now version with the build.',
         'Fixed: Theme switcher alignment inside the block toolbar.',
@@ -234,7 +241,7 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'new',
-      version: '1.0.9 – 4 July 2026',
+      version: '1.0.9',
       list: [
         'Admin Dashboard: Banner Update.',
         'New Theme: Interactive Image Accordion',
@@ -243,7 +250,7 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'update',
-      version: '1.0.8 – 11 June 2026',
+      version: '1.0.8',
       list: [
         'Fixed XSS security vulnerability.',
         'Improved i18n translations and labels.',
@@ -255,7 +262,7 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'update',
-      version: '1.0.7 – 4 June 2026',
+      version: '1.0.7',
       list: [
         'Updated API version for improved performance and compatibility.',
         'Improved notice modal UI with a new modern design style.',
@@ -264,32 +271,32 @@ export const welcomeInfo = adminUrl => ({
     },
     {
       type: 'update',
-      version: '1.0.6 – 18 May 2026',
+      version: '1.0.6',
       list: ['Updated shortcode UI for better usability', 'Removed block preview and added Theme Switcher', 'Improved Pro Modal UI design and interaction'],
     },
     {
       type: 'new',
-      version: '1.0.5 – 4 March 2026',
+      version: '1.0.5',
       list: [' Added hotspot annotation size and text elements.'],
     },
     {
       type: 'update',
-      version: '1.0.4 – 23 February 2026',
+      version: '1.0.4',
       list: [' Fixed the scroll wheel issue.', ' Fixed the image cropping issue.', ' Duplicate styles of hotspot annotation styles have been removed.'],
     },
     {
       type: 'new',
-      version: '1.0.3 - 29 January, 2026',
+      version: '1.0.3',
       list: [' Added New Eight Style', ' Added ShortCode and Admin Dashboard.'],
     },
     {
       type: 'new',
-      version: '1.0.2 - 17 April, 2025',
+      version: '1.0.2',
       list: [' Added default image.'],
     },
     {
       type: 'update',
-      version: '1.0.1 - 29 June 2024',
+      version: '1.0.1',
       list: ['Changed plugin display name, block name, updated banner, and updated feature map.'],
     },
     {

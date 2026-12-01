@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image zoom, image map, photo viewer, gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -170,6 +170,9 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 
 == Changelog ==
+
+= 1.1.3 =
+* Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
 
 = 1.1.2 – 17 November 2026 =
 * Tweak: Admin UI styling enhancements and maintenance updates.
