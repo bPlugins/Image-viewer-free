@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 const slug = 'image-viewer';
 
 import bannerSVG from '../assets/banner.svg';
@@ -191,6 +192,13 @@ export const welcomeInfo = adminUrl => ({
     ],
   },
   changelogs: [
+    {
+      version: '1.1.4',
+      type: 'update',
+      list: [
+        'Tweak: Added an offers page to the plugin menu.',
+      ],
+    },
     {
       type: 'fix',
       version: '1.1.3',
@@ -431,4 +439,64 @@ export const settingsInfo = {
     'All saved Image Viewers (bpivb post type) and their revisions',
     'Plugin settings and options',
   ],
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPIVB\\Deal).
+export const dealPageInfo = (info) => {
+  const {
+    version,
+    endTime = 0,
+    discount = 0,
+    upTo = 0,
+    coupon = "",
+    dashboardUrl = "",
+  } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  return {
+    name: "All In One Image Viewer",
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __("Black Friday · Cyber Monday", "image-viewer"),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock 8 premium viewer styles, zoom and pan, before and after comparison, hotspots and more.", "image-viewer"),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: "lifetime",
+        items: [
+          { title: __("8 Premium Image Viewer Styles", "image-viewer"), description: __("More looks for the way your image is shown", "image-viewer") },
+          { title: __("Zoom & Pan Image Viewer", "image-viewer"), description: __("Let visitors zoom in and move around the image", "image-viewer") },
+          { title: __("Rotate, Flip & Adjust Images", "image-viewer"), description: __("Turn, flip and adjust the image right in the viewer", "image-viewer") },
+          { title: __("Before/After Image Comparison", "image-viewer"), description: __("Compare two images with a simple slider", "image-viewer") },
+          { title: __("Interactive Hotspot Annotations", "image-viewer"), description: __("Add clickable notes on top of the image", "image-viewer") },
+          { title: __("Creative Image Masking Effects", "image-viewer"), description: __("Show your image inside shapes and masks", "image-viewer") },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/image-viewer/pricing/?${utm}`,
+      supportUrl: "https://bplugins.com/support/",
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __("Sale ends %s. Prices are in USD.", "image-viewer"),
+        endDate,
+      ),
+    },
+  };
 };
