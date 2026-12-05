@@ -33,6 +33,27 @@ if ( function_exists( 'iv_fs' ) ) {
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
 
+    /**
+     * Older versions kept the full Freemius SDK in vendor/freemius-lite, and it listed itself
+     * in the fs_active_plugins option. The lite SDK in its place has no fs_dynamic_init(),
+     * so another Freemius plugin that still picks this path as the newest SDK stops with
+     * a fatal error. Remove that old entry so it loads its own SDK again.
+     */
+    function bpivb_forget_old_freemius_sdk() {
+        global $fs_active_plugins;
+        $path = plugin_basename( BPIVB_PLUGIN_PATH . 'vendor/freemius-lite' );
+        $fs   = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
+        if ( ! is_object( $fs ) || ! isset( $fs->plugins[ $path ] ) ) {
+            return;
+        }
+        unset( $fs->plugins[ $path ] );
+        if ( isset( $fs->newest->sdk_path ) && $path === $fs->newest->sdk_path ) {
+            unset( $fs->newest );
+        }
+        update_option( 'fs_active_plugins', $fs );
+    }
+    bpivb_forget_old_freemius_sdk();
+
     if ( ! function_exists( 'iv_fs' ) ) {
         function iv_fs() {
             global $iv_fs;
