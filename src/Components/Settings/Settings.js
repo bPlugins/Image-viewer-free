@@ -12,7 +12,7 @@ import Map from './General/Map';
 import Type from './General/Type';
 import { updateStyle } from '../../utils/functions';
 import ThemeSwitcher from '../themeSwitcher/ThemeSwitcher';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
+import AdvertiseCard from '../../../../bpl-tools/ProControls/AdvertiseCard';
 
 const PRICING_FALLBACK = 'https://bplugins.com/products/image-viewer/pricing/';
 
