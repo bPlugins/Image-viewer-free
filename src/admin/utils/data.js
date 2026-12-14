@@ -225,8 +225,6 @@ export const welcomeInfo = adminUrl => ({
       version: '1.1.0',
       list: [
         'New: Four ready-made sections, one for each viewer type: Zoom, Magnify, Image Map and 360° Rotation.',
-        'Update: Freemius SDK updated to 2.13.5.',
-        'Fixed: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.',
         'Fixed: The 360° panorama showed nothing to visitors on a published page.',
         'Fixed: The bundled 360° panorama tour section was blank.',
         'Fixed: The panorama placeholder was almost all sky.',
@@ -252,7 +250,6 @@ export const welcomeInfo = adminUrl => ({
       list: [
         'Admin Dashboard: Banner Update.',
         'New Theme: Interactive Image Accordion',
-        'Improved: Freemius Pro Detection'
       ],
     },
     {
