@@ -280,7 +280,7 @@ export const welcomeInfo = adminUrl => ({
     {
       type: 'update',
       version: '1.0.6',
-      list: ['Updated shortcode UI for better usability', 'Removed block preview and added Theme Switcher', 'Improved Pro Modal UI design and interaction'],
+      list: ['Updated shortcode UI for better usability', 'Removed block preview and added Theme Switcher'],
     },
     {
       type: 'new',
