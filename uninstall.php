@@ -19,10 +19,13 @@ if ( ! $bpivbDeleteData ) {
     return;
 }
 
-global $wpdb;
-
-// 1. Delete all 'bpivb' custom post type posts and their meta/revisions efficiently.
-$bpivb_post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type = %s", 'bpivb' ) );
+// 1. Delete all 'bpivb' custom post type posts and their meta/revisions.
+$bpivb_post_ids = get_posts( array(
+    'post_type'   => 'bpivb',
+    'post_status' => 'any',
+    'numberposts' => -1,
+    'fields'      => 'ids',
+) );
 
 if ( ! empty( $bpivb_post_ids ) ) {
     foreach ( $bpivb_post_ids as $post_id ) {
