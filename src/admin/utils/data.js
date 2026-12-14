@@ -11,7 +11,7 @@ export const dashboardInfo = (info) => {
     slug,
     version,
     adminUrl,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
     deleteDataOnUninstall,
     uninstallNonce,
     name: 'All In One Image Viewer',
@@ -19,7 +19,6 @@ export const dashboardInfo = (info) => {
     description:
       "All In One Image Viewer is a WordPress Gutenberg block that lets you add interactive images with zoom, pan, image map, 360° panorama rotation, and magnify options.",
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
       thumbnail: bannerSVG,
       proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,

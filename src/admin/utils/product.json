@@ -1,0 +1,117 @@
+{
+  "id": "21722",
+  "plans": [
+    {
+      "id": "36242",
+      "name": "free",
+      "title": "Free",
+      "features": [
+        {
+          "title": "4 Image Viewer Modes (Zoom, Map, Rotate)"
+        },
+        {
+          "title": "Advanced Zoom & Pan Controls"
+        },
+        {
+          "title": "Custom Magnify Speed & Timeout"
+        },
+        {
+          "title": "Interactive Image Map Hotspots"
+        },
+        {
+          "title": "Smooth Image Rotation Options"
+        },
+        {
+          "title": "Responsive & Touch-Friendly View"
+        },
+        {
+          "title": "Works with popular WP Themes"
+        },
+        {
+          "title": "Lightweight & Optimized Performance"
+        }
+      ]
+    },
+    {
+      "id": "36243",
+      "name": "pro",
+      "title": "Pro",
+      "pricing": [
+        {
+          "licenses": 1,
+          "lifetime": 29
+        },
+        {
+          "licenses": 3,
+          "lifetime": 79
+        },
+        {
+          "licenses": null,
+          "lifetime": 199
+        }
+      ],
+      "features": [
+        {
+          "title": "4 Image Viewer Modes (Zoom, Map, Rotate)"
+        },
+        {
+          "title": "Advanced Zoom & Pan Controls"
+        },
+        {
+          "title": "Custom Magnify Speed & Timeout"
+        },
+        {
+          "title": "Interactive Image Map Hotspots"
+        },
+        {
+          "title": "Smooth Image Rotation Options"
+        },
+        {
+          "title": "Responsive & Touch-Friendly View"
+        },
+        {
+          "title": "Works with popular WP Themes"
+        },
+        {
+          "title": "Lightweight & Optimized Performance"
+        },
+        {
+          "title": "8 Premium Image Viewer Styles"
+        },
+        {
+          "title": "Fully Responsive Pro Layouts"
+        },
+        {
+          "title": "Custom Borders, Shadows & Spacing"
+        },
+        {
+          "title": "Advanced Typography Controls"
+        },
+        {
+          "title": "Zoom & Pan Image Viewer"
+        },
+        {
+          "title": "Rotate, Flip & Adjust Images"
+        },
+        {
+          "title": "Creative Image Masking Effects"
+        },
+        {
+          "title": "Before/After Image Comparison"
+        },
+        {
+          "title": "Device-Based Image Viewport"
+        },
+        {
+          "title": "Multi-Image Overlay Layers"
+        },
+        {
+          "title": "Interactive Hotspot Annotations"
+        },
+        {
+          "title": "Aspect Ratio & Object-Fit Control"
+        }
+      ]
+    }
+  ]
+}
