@@ -193,8 +193,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output.
 
 = 1.1.0 – 13 October 2026 =
-* Update: Freemius SDK updated to 2.13.5.
-* Fix: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
 * **Fixed: the 360° panorama showed nothing to visitors.** The viewer fetched its image through a REST proxy whose permission check is `current_user_can('upload_files')`, so on a published page every logged-out visitor got a 401 back and the panorama never appeared — it only ever worked for the editor who built it. The proxy exists to get around CORS, which an image from your own media library does not need, so those now go straight to the viewer. A genuinely cross-origin image still uses the proxy, and if that request is refused the viewer now tries the image directly instead of showing an empty box.
 * **Fixed: the bundled 360° panorama tour section was blank.** Its inline placeholder could not pass the proxy at all — the proxy rejects anything that is not an http(s) URL, and does not accept SVG. With the change above it renders immediately.
 * **Fixed: the panorama placeholder was almost all sky.** In an equirectangular image the horizon falls on the vertical middle, and the placeholder's hills sat well below it, so a visitor at eye level saw an empty blue field. It is now a two-layer ridge across the horizon, still seamless where the left and right edges meet.
@@ -214,7 +212,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 = 1.0.9 – 4 July 2026 =
 * Admin Dashboard: Banner Update.
 * New Theme: Interactive Image Accordion.
-* Improved: Freemius Pro Detection.
 
 = 1.0.8 – 11 June 2026 =
 * Fixed XSS security vulnerability.
@@ -241,8 +238,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed the image cropping issue.
 * Duplicate styles of hotspot annotation styles have been removed.
 
-
-= 1.0.3 - 29 January, 2026 =
 
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
@@ -263,7 +258,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 = 1.0.9 – 4 July 2026 =
 * New Theme: Interactive Image Accordion.
-* Improved: Freemius Pro Detection.
 * Admin Dashboard: Banner Update.
 
 = 1.0.8 – 11 June 2026 =
@@ -290,8 +284,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed the scroll wheel issue.
 * Fixed the image cropping issue.
 * Duplicate styles of hotspot annotation styles have been removed.
-
-= 1.0.3 - 29 January, 2026 =
 
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
