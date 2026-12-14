@@ -114,10 +114,9 @@ html {
 			max-width: 100%;
 			display: block;
 		}
-		.bpivbPanorama canvas {
-			width: 100% !important;
-			height: 100% !important;
-			display: block;
+		// The viewer's navbar is sized for content-box; the reset above breaks it.
+		.bpivbPanorama .psv-container * {
+			box-sizing: content-box;
 		}
 
 		// ZoomImage Css (Panzoom viewer)

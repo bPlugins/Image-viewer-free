@@ -67,11 +67,8 @@ class Deal {
 	 * @return bool
 	 */
 	public static function isActive() {
-		if ( time() > self::endTime() ) {
-			return false;
-		}
-
-		return ! ( function_exists( 'iv_fs' ) && iv_fs()->can_use_premium_code() );
+		// This Free plugin does not load while Pro is active, so only the date matters.
+		return time() <= self::endTime();
 	}
 
 	/**
@@ -142,6 +139,7 @@ class Deal {
 	public function renderPage() {
 		$info = [
 			'version'      => BPIVB_PLUGIN_VERSION,
+			'logo'         => BPIVB_DIR . 'assets/icon.svg',
 			'endTime'      => self::endTime() * 1000,
 			'discount'     => self::DISCOUNT,
 			'upTo'         => self::isUpTo() ? self::UP_TO : 0,

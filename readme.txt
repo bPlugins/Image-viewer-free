@@ -17,7 +17,7 @@ All In One Image Viewer is a completely free WordPress Image Viewer Plugin desig
 
 Whether you run an eCommerce store, photography portfolio, real estate website, educational platform, art galleries, media website, agency, or business website, this plugin makes it easy to display images more engagingly and interactively.
 
-Every feature is included for free. There is no pro version, no locked styles, and no upsells.
+Every viewer mode and setting in this plugin is included for free.
 
 **[Image Viewer](https://bplugins.com/products/image-viewer/)** | **[Documentation](https://bplugins.com/docs/image-viewer/)**  | [**Support**](https://bplugins.com/support/)
 
@@ -89,37 +89,43 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 
 == External Services ==
 
-This plugin connects to the following external services from the admin dashboard:
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
-= bPlugins Opt-In API =
+= Panorama image you add =
+* When the 360° panorama view uses an image from another website, your server downloads that image once per view so the browser can draw it. Only the image address you entered is requested; no site or visitor data is sent. Images from your Media Library are not fetched this way.
 
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** Receives the plugin opt-in consent submission when a user explicitly opts in from the admin dashboard.
-* **Data Sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version. Nothing is sent unless you opt in.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
-= Freemius (wp.freemius.com) =
-* **Endpoint:** https://wp.freemius.com/
-* **Used for:** Processing plugin opt-in consent form submissions.
-* **Data sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version.
-* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
-* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
-
-= WordPress.org Plugins API =
-
-* **Service URL:** [https://api.wordpress.org](https://api.wordpress.org)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.com/tos/](https://wordpress.com/tos/)
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+= Plugin dashboard (Help & Demos) =
+They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
+* Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets`; shown in a new block until you pick an image).
+* [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/) 5 - MIT License (the 360° panorama view; bundled in `build`, loaded only on pages with a panorama).
+* [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; bundled at `assets/js/panzoom.min.js`).
+* jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
+* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
+* [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data. See full details: [https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made](https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made)
+* **External Services:** None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
+
+== Source Code ==
+
+The non-minified source code for this plugin is on our public repository: [https://github.com/bPlugins/Image-viewer-free](https://github.com/bPlugins/Image-viewer-free)
+
+The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+
+To build them yourself:
+
+1. Clone the plugin repository.
+2. Clone bpl-tools next to it and run `npm install` in the `bpl-tools` folder.
+3. In the plugin folder, run `npm install`.
+4. Run `npm run build`.
+
+Build tools used: webpack through @wordpress/scripts.
 
 == Installation ==
 
@@ -142,7 +148,7 @@ This plugin connects to the following external services from the admin dashboard
 
 = Is Image viewer free? =
 
-Yes. Image viewer is a completely free Gutenberg block plugin — every viewer mode and setting is included, and there is no pro version.
+Yes. Image viewer is a completely free Gutenberg block plugin — every viewer mode and setting in it is included.
 
 = Does it work with any WordPress theme? =
 
@@ -174,6 +180,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 = 1.1.4 =
 * Tweak: Added an offers page to the plugin menu.
+* Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 1.1.3 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.

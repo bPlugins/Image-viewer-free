@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import "@photo-sphere-viewer/core/index.css";
 import "../style.scss";
 import Style from "../Style";
 

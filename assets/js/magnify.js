@@ -1,3 +1,8 @@
+/*!
+* jQuery Magnify, adapted for this plugin.
+* Original: https://github.com/thdoan/magnify
+* Copyright (c) 2014 tohodo.com. MIT License.
+*/
 
 (function ($) {
   $.fn.magnify = function (oOptions) {

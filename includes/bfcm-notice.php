@@ -55,14 +55,12 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 				],
 				'action_link_color'   => '#d63638',
 				'show_row_notice'     => false,
-				'post_types'          => [ 'bpivb', 'post', 'page' ],
+				'post_types'          => [ 'bpivb' ],
 				'admin_screens'       => [
 					'edit-bpivb',
 					'bpivb',
 					'bpivb_page_image_viewer_block',
 					'image_viewer_block',
-					'edit-post',
-					'edit-page',
 				],
 			];
 
@@ -285,7 +283,7 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 			$matched = false;
 
 			// 1. Direct match by screen post_type (CPT or configured post types).
-			$post_types = (array) ( $this->config['post_types'] ?? [ $this->config['plugin_slug'], 'post', 'page' ] );
+			$post_types = (array) ( $this->config['post_types'] ?? [ $this->config['plugin_slug'] ] );
 			if ( ! empty( $screen->post_type ) && in_array( $screen->post_type, $post_types, true ) ) {
 				$matched = true;
 			}
@@ -316,21 +314,19 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 		 * Render Dashboard Banner (Dual-tone asymmetric ribbon with feature badges).
 		 */
 		protected function render_dashboard_banner() {
-			$offer_url   = esc_url( $this->get_offer_url( 'dashboard' ) );
+			$offer_url   = $this->get_offer_url( 'dashboard' );
 			$nonce       = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$fallback_url = esc_url(
-				wp_nonce_url(
-					add_query_arg(
-						[
-							'bpl_bfcm_dismiss' => 1,
-							'campaign'         => $this->config['campaign_id'],
-						],
-						function_exists( 'self_admin_url' ) ? self_admin_url() : ''
-					),
-					'bpl_bfcm_dismiss_' . $this->config['campaign_id']
-				)
+			$fallback_url = wp_nonce_url(
+				add_query_arg(
+					[
+						'bpl_bfcm_dismiss' => 1,
+						'campaign'         => $this->config['campaign_id'],
+					],
+					function_exists( 'self_admin_url' ) ? self_admin_url() : ''
+				),
+				'bpl_bfcm_dismiss_' . $this->config['campaign_id']
 			);
-			$ajax_action = esc_js( $this->get_ajax_action() );
+			$ajax_action = $this->get_ajax_action();
 			$notice_id   = 'bpl-bfcm-banner-' . esc_attr( $this->config['plugin_slug'] );
 			?>
 			<div id="<?php echo esc_attr( $notice_id ); ?>" class="bpl-bfcm-banner-wrap">
@@ -611,10 +607,10 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 					</div>
 
 					<div class="bpl-actions">
-						<a href="<?php echo $offer_url; ?>" class="bpl-btn-cta">
+						<a href="<?php echo esc_url( $offer_url ); ?>" class="bpl-btn-cta">
 							<?php esc_html_e( 'Unlock PRO Features →', 'image-viewer' ); ?>
 						</a>
-						<a href="<?php echo $fallback_url; ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'image-viewer' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'image-viewer' ); ?>">
+						<a href="<?php echo esc_url( $fallback_url ); ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'image-viewer' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'image-viewer' ); ?>">
 							&times;
 						</a>
 					</div>
@@ -640,7 +636,7 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 						}, 300);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -698,9 +694,9 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 				return;
 			}
 
-			$offer_url   = esc_url( $this->get_offer_url( 'plugins' ) );
+			$offer_url   = $this->get_offer_url( 'plugins' );
 			$nonce       = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$ajax_action = esc_js( $this->get_ajax_action() );
+			$ajax_action = $this->get_ajax_action();
 			$notice_id   = 'bpl-bfcm-row-' . esc_attr( $this->config['plugin_slug'] );
 
 			$wp_list_table = _get_list_table( 'WP_Plugins_List_Table' );
@@ -739,7 +735,7 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 								);
 								?>
 							<?php endif; ?>
-							<a href="<?php echo $offer_url; ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
+							<a href="<?php echo esc_url( $offer_url ); ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
 								<?php esc_html_e( 'Claim Discount →', 'image-viewer' ); ?>
 							</a>
 						</div>
@@ -770,7 +766,7 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 						setTimeout(function() { row.remove(); }, 200);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -820,16 +816,12 @@ function bpivb_init_bfcm_notice() {
 			],
 			'post_types'          => [
 				'bpivb',
-				'post',
-				'page',
 			],
 			'admin_screens'       => [
 				'edit-bpivb',
 				'bpivb',
 				'bpivb_page_image_viewer_block',
 				'image_viewer_block',
-				'edit-post',
-				'edit-page',
 			],
 		]
 	);

@@ -44,7 +44,6 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 				'publicly_queryable'	=> false,
         'show_in_menu'        => true,
 				'exclude_from_search'	=> true,
-				'menu_position'			  => 20,
 				'has_archive'			    => false,
 				'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode($icon),
 				'hierarchical'			  => false,
@@ -52,7 +51,6 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 				'rewrite'				      => [ 'slug' => 'bpivb' ],
 				'supports'				    => [ 'title', 'editor' ],
 				'template'            => [ [ 'bpivb/image-viewer-directory' ] ],
-				'template_lock'			  => 'all',
 			] );
 		}
 
@@ -101,6 +99,10 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 			// previewed before publishing. Visitors only ever see published viewers.
 			if ( 'publish' !== $post->post_status && ! current_user_can( 'edit_post', $post->ID ) ) {
 				return $this->bpivb_shortcodeNotice( __( 'This Image Viewer is not published yet.', 'image-viewer' ) );
+			}
+
+			if ( post_password_required( $post ) ) {
+				return '';
 			}
 
 			foreach ( parse_blocks( $post->post_content ) as $block ) {
