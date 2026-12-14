@@ -116,6 +116,7 @@ if (! class_exists('bpivbBlock')) {
                                 'Content-Length'            => strlen($body),
                                 'X-Content-Type-Options'    => 'nosniff',
                             ]);
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- raw image bytes of a whitelisted image type, sent with nosniff; escaping would corrupt them.
                             echo $body;
                             return true;
                         }, 10, 4);
@@ -130,8 +131,6 @@ if (! class_exists('bpivbBlock')) {
             wp_register_style('bpivb-magnify', BPIVB_ASSETS_DIR . 'css/magnify.css', [], BPIVB_PLUGIN_VERSION);
             wp_register_script('bpivb-panzoom', BPIVB_ASSETS_DIR . 'js/panzoom.min.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
             wp_register_script('bpivb-magnify', BPIVB_ASSETS_DIR . 'js/magnify.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
-            wp_register_script('bpivb-three', BPIVB_ASSETS_DIR . 'js/three.min.js', [], BPIVB_PLUGIN_VERSION, true);
-            wp_register_script('bpivb-panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js', ["bpivb-three", "jquery"], BPIVB_PLUGIN_VERSION, true);
         }
 
         // bpivb-image-viewer-directory ta block.json aer name

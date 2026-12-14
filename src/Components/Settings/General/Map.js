@@ -8,7 +8,7 @@ import {
   __experimentalSpacer as Spacer,
   ToggleControl,
 } from "@wordpress/components";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { targetShape } from "../../../utils/options";
 import { ColorControl } from "../../../../../bpl-tools/Components";
 
@@ -42,7 +42,7 @@ const Map = ({
     >
       <PanelBody
         className="bPlPanelBody"
-        title={__(`Area-${activeIndex + 1} `, "image-viewer")}
+        title={sprintf(__("Area-%d ", "image-viewer"), activeIndex + 1)}
         initialOpen={false}
       >
         <Spacer />

@@ -5,7 +5,7 @@ import bannerSVG from '../assets/banner.svg';
 
 // ─── Identity & shared props ──────────────────────────────────────────────────
 export const dashboardInfo = (info) => {
-  const { version, adminUrl = '', deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+  const { version, adminUrl = '', logo = '', deleteDataOnUninstall = false, uninstallNonce = '' } = info;
 
   return {
     slug,
@@ -19,9 +19,8 @@ export const dashboardInfo = (info) => {
     description:
       "All In One Image Viewer is a WordPress Gutenberg block that lets you add interactive images with zoom, pan, image map, 360° panorama rotation, and magnify options.",
     media: {
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      logo,
       thumbnail: bannerSVG,
-      proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
       isYoutube: false,
     },
     pages: {
@@ -196,6 +195,7 @@ export const welcomeInfo = adminUrl => ({
       type: 'update',
       list: [
         'Tweak: Added an offers page to the plugin menu.',
+        'Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.',
       ],
     },
     {
@@ -415,7 +415,6 @@ export const demoInfo = {
 
 // ─── Pricing page ─────────────────────────────────────────────────────────────
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
   pluginId: 21722,
   planId: 36243,
   licenses: [
@@ -444,13 +443,14 @@ export const settingsInfo = {
 export const dealPageInfo = (info) => {
   const {
     version,
+    logo = "",
     endTime = 0,
     discount = 0,
     upTo = 0,
     coupon = "",
     dashboardUrl = "",
   } = info;
-  const { media, freemius } = dashboardInfo({ version });
+  const { media, freemius } = dashboardInfo({ version, logo });
   const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
 
   const endDate = new Date(endTime).toLocaleDateString(undefined, {

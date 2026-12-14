@@ -9,10 +9,10 @@ This standardized prefix is used across the plugin for block namespaces (`bpivb/
 This plugin ships **one edition and it is free**. There is no Pro build, no license layer, and no upsell UI:
 
 * The nine Pro-only viewer styles (Transform, Masking, Viewport, Multi Image Overlay, Aspect Ratio, Hotspot Annotations, Zoom Pan Viewer, Comparison Slider, Interactive Image Accordion) and their attributes, settings panels, theme components, and CSS were removed.
-* The full Freemius SDK (`vendor/freemius/`) and `includes/LicenseActivation.php` were removed. Only **Freemius Lite** (`vendor/freemius-lite/`) remains, and it handles opt-in telemetry only — no plans, licensing, or checkout.
+* The Freemius SDK (`vendor/freemius/` and `vendor/freemius-lite/`) and `includes/LicenseActivation.php` were removed. There is no opt-in screen and no licensing code.
 * `BPIVB_HAS_PRO`, `bpivbIsPremium()`, and the `bpivbPipecheck` JS global are gone, along with the `BControlPro` / `ProModal` gating, the "Pro" badges in the theme switcher, the frontend "Upgrade now" overlay, and the Pricing / Feature Comparison / Activation dashboard routes.
 
-When editing this plugin, do **not** reintroduce Pro gating or the full Freemius SDK.
+When editing this plugin, do **not** reintroduce Pro gating or the Freemius SDK.
 
 ## Best Practices & Security
 
@@ -51,11 +51,10 @@ Here is the purpose of each folder and file according to your project's director
   * `class-bpivbAdminMenu.php`: Registers the Help And Demo dashboard page and passes its data to React.
   * `class-bpivbOptions.php`: Stores the plugin's options (e.g. delete-data-on-uninstall).
   * `class-shortCode.php`: Manages shortcode-related tasks.
-* **`vendor/`:** Stores third-party PHP libraries. Only **Freemius Lite** is kept here, for opt-in telemetry.
 * **`assets/`:** Houses necessary static files for the plugin, such as images, fonts, or admin panel icons.
 
 ### Root Files:
-* **`image-viewer.php`:** The main plugin file. WordPress reads this file first. It contains the plugin name, version, and author details, and it initiates the loading of `includes` files and Freemius Lite.
+* **`image-viewer.php`:** The main plugin file. WordPress reads this file first. It contains the plugin name, version, and author details, and it initiates the loading of `includes` files.
 * **`image-viewer-block.php`:** Registers the block, its script/style handles, and the image-proxy REST route used by the panorama viewer.
 * **`package.json`:** The Node.js configuration file. It defines your project's name, dependency list, and scripts (e.g., `npm start`).
 * **`readme.txt`:** The official documentation for the WordPress directory. It contains the plugin description, features, and changelog (update history).

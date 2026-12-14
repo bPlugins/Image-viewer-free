@@ -17,8 +17,7 @@ module.exports = {
 	globals: {
 		wp: 'readonly',
 		jQuery: 'readonly',
-		'Panzoom': 'readonly',
-		'PANOLENS': 'readonly'
+		'Panzoom': 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

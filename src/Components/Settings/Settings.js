@@ -63,7 +63,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, addPosition, removeP
         )}
 
         {/* ThemeSwitcher  */}
-        <ThemeSwitcher themes={themePreview} value={viewerType} isTooltip={true} visibleCount={7} buttonLabel="More Themes" onChange={val => updateStyle(val, attributes, setAttributes, allStyles)} />
+        <ThemeSwitcher themes={themePreview} value={viewerType} isTooltip={true} visibleCount={7} buttonLabel={__("More Themes", "image-viewer")} onChange={val => updateStyle(val, attributes, setAttributes, allStyles)} />
       </BlockControls>
     </>
   );

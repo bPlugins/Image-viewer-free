@@ -8,21 +8,32 @@
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: image-viewer
- *
- * @fs_premium_only /vendor/freemius
- * @fs_free_only /vendor/freemius-lite
  */
 
 // ABS PATH
 if (!defined('ABSPATH')) { exit; }
 
 
-if ( function_exists( 'iv_fs' ) ) {
-    iv_fs()->set_basename( false, __FILE__ );
-} else {
+// Do nothing while the Pro plugin is active, and switch this one off.
+$bpivb_pro_active = ( static function ( $self ) {
+	$pro    = array_diff( array( 'image-viewer-pro/image-viewer.php', 'image-viewer/image-viewer.php' ), array( $self ) );
+	$active = (array) get_option( 'active_plugins', array() );
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+	return (bool) array_intersect( $pro, $active );
+} )( plugin_basename( __FILE__ ) );
+
+if ( $bpivb_pro_active ) {
+	add_action( 'admin_init', static function () {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+	} );
+	return;
+}
+
     // Constant
     $bpivb_http_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
     // Local hosts carry a port (Studio serves on localhost:PORT), so an exact
@@ -33,66 +44,8 @@ if ( function_exists( 'iv_fs' ) ) {
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
 
-    /**
-     * Older versions kept the full Freemius SDK in vendor/freemius-lite, and it listed itself
-     * in the fs_active_plugins option. The lite SDK in its place has no fs_dynamic_init(),
-     * so another Freemius plugin that still picks this path as the newest SDK stops with
-     * a fatal error. Remove that old entry so it loads its own SDK again.
-     */
-    function bpivb_forget_old_freemius_sdk() {
-        global $fs_active_plugins;
-        $path = plugin_basename( BPIVB_PLUGIN_PATH . 'vendor/freemius-lite' );
-        $fs   = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
-        if ( ! is_object( $fs ) || ! isset( $fs->plugins[ $path ] ) ) {
-            return;
-        }
-        unset( $fs->plugins[ $path ] );
-        if ( isset( $fs->newest->sdk_path ) && $path === $fs->newest->sdk_path ) {
-            unset( $fs->newest );
-        }
-        update_option( 'fs_active_plugins', $fs );
-    }
-    bpivb_forget_old_freemius_sdk();
-
-    if ( ! function_exists( 'iv_fs' ) ) {
-        function iv_fs() {
-            global $iv_fs;
-            if ( ! isset( $iv_fs ) ) {
-                // Freemius SDK (free build, kept in vendor/freemius-lite).
-                require_once BPIVB_PLUGIN_PATH . 'vendor/freemius-lite/start.php';
-
-                $iv_fs_Config = [
-                    '__FILE__'            => __FILE__,
-                    'id'                  => '21722',
-                    'slug'                => 'image-viewer',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_7ca36303d5522e535067f3e4632f5',
-                    'is_premium'          => false,
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'is_org_compliant'    => true,
-                    'menu'                => array(
-                        'slug'           => 'edit.php?post_type=bpivb',
-                        'first-path'     => 'edit.php?post_type=bpivb&page=image_viewer_block#/welcome',
-                        'contact'        => false,
-                        'support'        => false,
-                    ),
-                ];
-
-                $iv_fs = fs_lite_dynamic_init($iv_fs_Config);
-            }
-            return $iv_fs;
-        }
-        // Init Freemius Lite.
-        iv_fs();
-        // Show this plugin's own icon on the Freemius opt-in screen. Without it the SDK
-        // looks inside its own folder and falls back to a grey plug.
-        if ( method_exists( iv_fs(), 'add_filter' ) ) iv_fs()->add_filter( 'plugin_icon', function () {
-            return wp_normalize_path( BPIVB_PLUGIN_PATH . 'assets/icon.svg' );
-        } );
-        do_action( 'iv_fs_loaded' );
-    }
+    // Clears this plugin's old entry from the fs_active_plugins option.
+    require_once BPIVB_PLUGIN_PATH . 'includes/forget-old-freemius-sdk.php';
 
     // Main file logic
     require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbPlugin.php';
@@ -138,14 +91,7 @@ if ( function_exists( 'iv_fs' ) ) {
             return;
         }
 
-        // The Freemius opt-in screen hides this plugin's menu until it is answered, so the page below
-        // would say "not allowed". Let Freemius show its opt-in first; it opens the first page after.
-        if ( function_exists( 'iv_fs' ) && ( method_exists( iv_fs(), 'is_activation_mode' ) ? iv_fs()->is_activation_mode() : ( ! get_option( 'image-viewer-redirect', false ) || ( isset( $_GET['page'] ) && 'Image-viewer-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
-            return;
-        }
-
         wp_safe_redirect( admin_url( 'edit.php?post_type=bpivb&page=image_viewer_block' ) );
         exit;
     }
 
-}

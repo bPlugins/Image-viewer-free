@@ -382,7 +382,7 @@ function bpivb_register_patterns() {
 					'height'      => '480px',
 					'autoRotate'  => true,
 					'rotateSpeed' => 2,
-					// The viewer reads this as 'show the control bar', not 'hide it'.
+					// true hides the viewer's control bar.
 					'hideControl' => true,
 					'autoPlay'    => true,
 					// A 360° view read at content width is mostly sky; it needs

@@ -15,7 +15,8 @@ const Type = ({ attributes, setAttributes }) => {
         <SelectControl label={__('Type :', 'image-viewer')} value={viewerType} __next40pxDefaultSize={true} labelPosition="side" options={viewerTypeOpt} onChange={val => updateStyle(val, attributes, setAttributes, allStyles)} />
         <Notice status="info" isIcon={false}>
           {__(
-            '💡 Note : When you change a style and save it, then switch to another style and come back to the previous one, the settings may temporarily revert to their default values. But don’t worry your saved changes aren’t lost, and everything will return to how it was when you reload the page.'
+            '💡 Note : When you change a style and save it, then switch to another style and come back to the previous one, the settings may temporarily revert to their default values. But don’t worry your saved changes aren’t lost, and everything will return to how it was when you reload the page.',
+            'image-viewer'
           )}
         </Notice>
       </PanelBody>

@@ -5,7 +5,7 @@ import {withSelect } from '@wordpress/data';
 import { tabController } from "../../bpl-tools/utils/functions";
 import Style from "./Style";
 import Viewer from "./Viewer";
-import ClipBoard from "../src/admin/ClipBoard/shortCodeUI/ClipBoard";
+import ClipBoard from "./admin/ClipBoard/shortCodeUI/ShortcodeCopy";
 import Settings from "./Components/Settings/Settings";
 
 const Edit = (props) => {

@@ -1,4 +1,5 @@
 import Panzoom from "@panzoom/panzoom";
+import { __ } from "@wordpress/i18n";
 //helper functions
 export const getEditorDoc = () => {
   return (
@@ -100,7 +101,7 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
 };
 
 /**
- * Builds the Panolens viewer inside the block's .bpivbPanorama container.
+ * Builds the panorama viewer inside the block's .bpivbPanorama container.
  *
  * Returns a teardown function the caller MUST invoke from its effect's
  * cleanup. Without it, two invocations of this function for the same mount
@@ -108,7 +109,7 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
  * per block, to surface exactly this kind of bug) each start their own
  * fetch()-based image load; if the first invocation's fetch resolves after
  * the second has already built its viewer, its `build()` call still fires
- * and adds a second Panolens canvas into the same container — two panoramas
+ * and adds a second panorama canvas into the same container — two panoramas
  * stacked in the DOM for what is a single block. The teardown marks the
  * call stale (so a late `build()` becomes a no-op) and destroys any viewer
  * it already created (so its render loop doesn't keep running after the
@@ -168,21 +169,25 @@ export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl, panoSi
       // call already built its own viewer here.
       if (stale) return;
 
-      /*DO NOT TOUCH – as requested */
-      const panorama = new PANOLENS.ImagePanorama(imageSource);
-      const viewer = new PANOLENS.Viewer({
-        container: panoContainer,
-        autoRotate,
-        autoRotateSpeed: rotateSpeed,
-        // Panolens' own `controlBar` option is the inverse of what our
-        // "Hide Control" toggle's name promises: controlBar: true SHOWS its
-        // control bar. hideControl was being passed straight through, so
-        // "Hide Control" ON was actually showing the control bar. Negate it
-        // so the toggle does what its label says.
-        controlBar: !hideControl,
+      import(/* webpackChunkName: "panorama" */ "./panoViewer").then(({ createPanoViewer }) => {
+        if (stale) return;
+        activeViewer = createPanoViewer({
+          container: panoContainer,
+          src: imageSource,
+          autoRotate,
+          rotateSpeed,
+          hideControl,
+          lang: {
+            zoom: __("Zoom", "image-viewer"),
+            zoomOut: __("Zoom out", "image-viewer"),
+            zoomIn: __("Zoom in", "image-viewer"),
+            fullscreen: __("Fullscreen", "image-viewer"),
+            loading: __("Loading...", "image-viewer"),
+            loadError: __("The panorama cannot be loaded", "image-viewer"),
+            webglError: __("Your browser does not seem to support WebGL", "image-viewer"),
+          },
+        });
       });
-      viewer.add(panorama);
-      activeViewer = viewer;
 
       const isEditor =
         !!document.querySelector('iframe[name="editor-canvas"]') ||
@@ -208,6 +213,23 @@ export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl, panoSi
         }
       }
   };
+
+  // The viewer reads the image as an untyped blob and browsers only draw SVG
+  // with its MIME type, so an SVG (like the pattern placeholder) becomes a PNG.
+  const isSvg = /^data:image\/svg\+xml/i.test(img.url) || /\.svg([?#]|$)/i.test(img.url);
+  if (isSvg && !needsProxy(img.url)) {
+    const svg = new Image();
+    svg.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = svg.naturalWidth || 2048;
+      canvas.height = svg.naturalHeight || 1024;
+      canvas.getContext("2d").drawImage(svg, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((png) => build(png ? URL.createObjectURL(png) : img.url), "image/png");
+    };
+    svg.onerror = () => build(img.url);
+    svg.src = img.url;
+    return teardown;
+  }
 
   if (!needsProxy(img.url)) {
     build(img.url);

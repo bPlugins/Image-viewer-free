@@ -51,6 +51,7 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
         <div id='bpivbDashboard' data-info='<?php echo esc_attr( wp_json_encode( [
                  'version'   => BPIVB_PLUGIN_VERSION,
                  'adminUrl'  => admin_url(),
+                 'logo'      => BPIVB_DIR . 'assets/icon.svg',
                  'deleteDataOnUninstall' => bpivbOptions::deleteDataOnUninstall(),
                  'uninstallNonce' => wp_create_nonce( bpivbOptions::NONCE_ACTION ),
                   ] ) ); ?>' >
