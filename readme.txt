@@ -1,4 +1,4 @@
-=== All In One Image Viewer – Zoom, Magnify, Maps & Rotation ===
+=== All In One Image Viewer ===
 Contributors: abuhayat, bplugins, himur98
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image zoom, image map, photo viewer, gutenberg block
