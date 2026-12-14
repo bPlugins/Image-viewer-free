@@ -225,7 +225,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 = 1.0.6 – 18 May 2026 =
 * Updated Shortcode UI for better usability.
 * Removed block preview and added Theme Switcher.
-* Improved Pro Modal UI design and interaction.
 
 = 1.0.5 – 4 March 2026 =
 * Added hotspot annotation size and text elements.
@@ -237,7 +236,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 
 = 1.0.3 - 29 January, 2026 =
-* Added New 8 Premium Image Viewer Styles.
 
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
@@ -277,7 +275,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 = 1.0.6 – 18 May 2026 =
 * Updated Shortcode UI for better usability.
 * Removed block preview and added Theme Switcher.
-* Improved Pro Modal UI design and interaction.
 
 = 1.0.5 – 4 March 2026 =
 * Added hotspot annotation size and text elements.
@@ -288,7 +285,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Duplicate styles of hotspot annotation styles have been removed.
 
 = 1.0.3 - 29 January, 2026 =
-* Added New 8 Premium Image Viewer Styles.
 
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
