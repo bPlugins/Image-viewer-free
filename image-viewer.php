@@ -28,8 +28,33 @@ $bpivb_pro_active = ( static function ( $self ) {
 } )( plugin_basename( __FILE__ ) );
 
 if ( $bpivb_pro_active ) {
-	add_action( 'admin_init', static function () {
-		deactivate_plugins( plugin_basename( __FILE__ ) );
+	// Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
+	add_action( 'activated_plugin', static function ( $plugin ) {
+		if ( plugin_basename( __FILE__ ) === $plugin ) {
+			set_transient( 'bpivb_just_activated', 1, MINUTE_IN_SECONDS );
+		}
+	} );
+
+	$bpivb_just_activated = false;
+	add_action( 'admin_init', static function () use ( &$bpivb_just_activated ) {
+		// Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
+		if ( get_transient( 'bpivb_just_activated' ) ) {
+			delete_transient( 'bpivb_just_activated' );
+			$bpivb_just_activated = true;
+			unset( $_GET['activate'] );
+		}
+		deactivate_plugins( plugin_basename( __FILE__ ), true );
+	} );
+
+	// Says why the plugin is not active. Shown once, on the request that switches it off.
+	add_action( 'admin_notices', static function () use ( &$bpivb_just_activated ) {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		$message = $bpivb_just_activated
+			? __( 'All In One Image Viewer was not activated because its Pro version is active and already includes all of its features.', 'image-viewer' )
+			: __( 'All In One Image Viewer was turned off because its Pro version is active and already includes all of its features.', 'image-viewer' );
+		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 	} );
 	return;
 }
