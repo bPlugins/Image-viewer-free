@@ -1,1 +1,0 @@
-inappropriate image viewer add in Image Map Block - Gutenberg block to create image map with hyperlink
