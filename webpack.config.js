@@ -84,7 +84,7 @@ const rules = [
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
   ),
   {
-    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
+    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
   },
