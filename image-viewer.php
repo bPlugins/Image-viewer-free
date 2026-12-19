@@ -79,9 +79,6 @@ if ( $bpivb_pro_active ) {
     // Black Friday sale: its facts, its submenu page, and its page container.
     require_once BPIVB_PLUGIN_PATH . 'includes/admin/Deal.php';
 
-    // Promotional notices (BFCM / Black Friday).
-    require_once BPIVB_PLUGIN_PATH . 'includes/bfcm-notice.php';
-
     new bpivbPlugin();
 
     // Redirect to the Help & Demo page on first activation.
