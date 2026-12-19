@@ -69,13 +69,13 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 
 ### Why is All In One Image Viewer such a game-changer?
 
-* **Configure** — You can easily modify the Image Viewer plugin to suit your needs. Your work will go more quickly thanks to the Image Viewer plugin's features and simplicity of use.
+* **Configure** - You can easily modify the Image Viewer plugin to suit your needs. Your work will go more quickly thanks to the Image Viewer plugin's features and simplicity of use.
 
-* **There are four different viewer types** — zoom, magnify, map, and pano/rotation.
+* **There are four different viewer types** - zoom, magnify, map, and pano/rotation.
 
-* **Customer Service** — Our staff is always available to assist you. It's easy for users to <a href="https://bplugins.com/support/" target="_blank">**ask questions**</a> and get quick answers.
+* **Customer Service** - Our staff is always available to assist you. It's easy for users to <a href="https://bplugins.com/support/" target="_blank">**ask questions**</a> and get quick answers.
 
-* **Updates** — With frequent updates, we bring the functionality and performance of the plugin up to date. Upgrading to newer versions is also easy, ensuring uninterrupted service.
+* **Updates** - With frequent updates, we bring the functionality and performance of the plugin up to date. Upgrading to newer versions is also easy, ensuring uninterrupted service.
 
 
 
@@ -148,7 +148,7 @@ Build tools used: webpack through @wordpress/scripts.
 
 = Is Image viewer free? =
 
-Yes. Image viewer is a completely free Gutenberg block plugin — every viewer mode and setting in it is included.
+Yes. Image viewer is a completely free Gutenberg block plugin - every viewer mode and setting in it is included.
 
 = Does it work with any WordPress theme? =
 
@@ -185,35 +185,35 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 = 1.1.3 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
 
-= 1.1.2 – 17 November 2026 =
+= 1.1.2 - 17 November 2026 =
 * Tweak: Admin UI styling enhancements and maintenance updates.
 * Tweak: Compatibility verification with the latest WordPress releases.
 
-= 1.1.1 – 25 October 2026 =
+= 1.1.1 - 25 October 2026 =
 * Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output.
 
-= 1.1.0 – 13 October 2026 =
-* **Fixed: the 360° panorama showed nothing to visitors.** The viewer fetched its image through a REST proxy whose permission check is `current_user_can('upload_files')`, so on a published page every logged-out visitor got a 401 back and the panorama never appeared — it only ever worked for the editor who built it. The proxy exists to get around CORS, which an image from your own media library does not need, so those now go straight to the viewer. A genuinely cross-origin image still uses the proxy, and if that request is refused the viewer now tries the image directly instead of showing an empty box.
-* **Fixed: the bundled 360° panorama tour section was blank.** Its inline placeholder could not pass the proxy at all — the proxy rejects anything that is not an http(s) URL, and does not accept SVG. With the change above it renders immediately.
+= 1.1.0 - 13 October 2026 =
+* **Fixed: the 360° panorama showed nothing to visitors.** The viewer fetched its image through a REST proxy whose permission check is `current_user_can('upload_files')`, so on a published page every logged-out visitor got a 401 back and the panorama never appeared - it only ever worked for the editor who built it. The proxy exists to get around CORS, which an image from your own media library does not need, so those now go straight to the viewer. A genuinely cross-origin image still uses the proxy, and if that request is refused the viewer now tries the image directly instead of showing an empty box.
+* **Fixed: the bundled 360° panorama tour section was blank.** Its inline placeholder could not pass the proxy at all - the proxy rejects anything that is not an http(s) URL, and does not accept SVG. With the change above it renders immediately.
 * **Fixed: the panorama placeholder was almost all sky.** In an equirectangular image the horizon falls on the vertical middle, and the placeholder's hills sat well below it, so a visitor at eye level saw an empty blue field. It is now a two-layer ridge across the horizon, still seamless where the left and right edges meet.
 * Fixed: the panorama tour section had its control bar switched off, and sat at content width rather than using the room the section gives it.
-* **New — four ready-made sections, one per viewer type.** The block does four quite different things — Zoom, Magnify, Image Map and 360° Rotation — but arrives set to one of them, so most people never find the other three. Four patterns now ship under **Image Viewers** in the inserter: Product detail with zoom, Magnifier over fine detail, Interactive floor plan and 360° panorama tour.
-* Each arrives finished — viewer type, size, and the settings that suit it. The floor plan comes with four clickable areas already placed, so the image map is working the moment you insert it rather than after you have drawn hotspots by hand.
-* **Fixed: the block had no usable inserter preview.** Its example set two attributes the block does not have — `preview` and `columns` — so hovering it in the inserter fell back to the plain default. It now previews a working image map.
-* Placeholder images are **drawn inline rather than fetched**: they never 404, they put no outbound request on the page, and because they are vector they stay sharp however far the zoom and magnify viewers are pushed. The panorama placeholder is a 2:1 strip whose left and right edges meet, which is what a 360° view needs — an ordinary photograph shows a seam.
+* **New - four ready-made sections, one per viewer type.** The block does four quite different things - Zoom, Magnify, Image Map and 360° Rotation - but arrives set to one of them, so most people never find the other three. Four patterns now ship under **Image Viewers** in the inserter: Product detail with zoom, Magnifier over fine detail, Interactive floor plan and 360° panorama tour.
+* Each arrives finished - viewer type, size, and the settings that suit it. The floor plan comes with four clickable areas already placed, so the image map is working the moment you insert it rather than after you have drawn hotspots by hand.
+* **Fixed: the block had no usable inserter preview.** Its example set two attributes the block does not have - `preview` and `columns` - so hovering it in the inserter fell back to the plain default. It now previews a working image map.
+* Placeholder images are **drawn inline rather than fetched**: they never 404, they put no outbound request on the page, and because they are vector they stay sharp however far the zoom and magnify viewers are pushed. The panorama placeholder is a 2:1 strip whose left and right edges meet, which is what a 360° view needs - an ordinary photograph shows a seam.
 
-= 1.0.10 – 9 August 2026 =
-* Fixed: Block styles could load from cache after an update — stylesheets now version with the build.
+= 1.0.10 - 9 August 2026 =
+* Fixed: Block styles could load from cache after an update - stylesheets now version with the build.
 * Fixed: Theme switcher alignment inside the block toolbar.
 * Improved: Plugin data cleanup on delete now runs through a dedicated uninstall handler.
 * Improved: Shortcodes now preview unpublished viewers for editors, and the list table flags a shortcode that is not live yet.
 * Improved: Clearer shortcode messages for a missing or wrong ID, shown to editors only.
 
-= 1.0.9 – 4 July 2026 =
+= 1.0.9 - 4 July 2026 =
 * Admin Dashboard: Banner Update.
 * New Theme: Interactive Image Accordion.
 
-= 1.0.8 – 11 June 2026 =
+= 1.0.8 - 11 June 2026 =
 * Fixed XSS security vulnerability.
 * Improved i18n translations and labels.
 * Resolved namespace conflicts.
@@ -221,19 +221,19 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed caching-related performance issues.
 * Admin dashboard improvements.
 
-= 1.0.7 – 4 June 2026 =
+= 1.0.7 - 4 June 2026 =
 * Updated API version for improved performance and compatibility.
 * Improved notice modal UI with a new modern design style.
 * Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
 
-= 1.0.6 – 18 May 2026 =
+= 1.0.6 - 18 May 2026 =
 * Updated Shortcode UI for better usability.
 * Removed block preview and added Theme Switcher.
 
-= 1.0.5 – 4 March 2026 =
+= 1.0.5 - 4 March 2026 =
 * Added hotspot annotation size and text elements.
 
-= 1.0.4 – 23 February 2026 =
+= 1.0.4 - 23 February 2026 =
 * Fixed the scroll wheel issue.
 * Fixed the image cropping issue.
 * Duplicate styles of hotspot annotation styles have been removed.
@@ -251,45 +251,5 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Upgrade Notice ==
 
-= 1.0.10 – 9 August 2026 =
-* Fixed: Block styles could load from cache after an update.
-* Fixed: Theme switcher alignment inside the block toolbar.
-* Improved: Plugin data cleanup on delete now runs through a dedicated uninstall handler.
-
-= 1.0.9 – 4 July 2026 =
-* New Theme: Interactive Image Accordion.
-* Admin Dashboard: Banner Update.
-
-= 1.0.8 – 11 June 2026 =
-* Fixed XSS security vulnerability.
-* Improved i18n translations and labels.
-* Resolved namespace conflicts.
-* Code cleanup and performance improvements.
-* Fixed caching-related performance issues.
-* Admin dashboard improvements.
-
-= 1.0.7 – 4 June 2026 =
-* Updated API version for improved performance and compatibility.
-* Improved notice modal UI with a new modern design style.
-* Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
-
-= 1.0.6 – 18 May 2026 =
-* Updated Shortcode UI for better usability.
-* Removed block preview and added Theme Switcher.
-
-= 1.0.5 – 4 March 2026 =
-* Added hotspot annotation size and text elements.
-
-= 1.0.4 – 23 February 2026 =
-* Fixed the scroll wheel issue.
-* Fixed the image cropping issue.
-* Duplicate styles of hotspot annotation styles have been removed.
-
-= 1.0.2 - 17 April, 2025 =
-* Added default image.
-
-= 1.0.1 - 29 June 2024 =
-* Changed plugin display name, block name, updated banner, and updated feature map.
-
-= 1.0.0 =
-* Initial Release
+= 1.1.4 =
+Bug fixes and cleanup. Update recommended.
