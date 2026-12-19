@@ -150,6 +150,10 @@ Build tools used: webpack through @wordpress/scripts.
 
 Yes. Image viewer is a completely free Gutenberg block plugin - every viewer mode and setting in it is included.
 
+= Is there a paid version? =
+
+No. Nothing in this plugin is locked or limited. Any paid plan from bPlugins is a separate plugin, and this one works fully without it.
+
 = Does it work with any WordPress theme? =
 
 Yes, it will work with any standard WordPress theme.
