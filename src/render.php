@@ -15,6 +15,16 @@
     $bpivb_attributes['panoSig'] = bpivb_proxy_signature( $bpivb_attributes['img']['url'] );
   }
 
+  // Hotspot links become real <a href> on the page, so only web URLs pass.
+  // The stored block content stays as it is.
+  if ( ! empty( $bpivb_attributes['maps'] ) && is_array( $bpivb_attributes['maps'] ) ) {
+    foreach ( $bpivb_attributes['maps'] as $bpivb_i => $bpivb_map ) {
+      if ( is_array( $bpivb_map ) && isset( $bpivb_map['link'] ) && is_string( $bpivb_map['link'] ) ) {
+        $bpivb_attributes['maps'][ $bpivb_i ]['link'] = esc_url_raw( $bpivb_map['link'], array( 'http', 'https', 'mailto', 'tel' ) );
+      }
+    }
+  }
+
 ?>
   <div 
   <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
