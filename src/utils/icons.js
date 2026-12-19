@@ -1,6 +1,4 @@
 
-export const upload = <svg xmlns="http://www.w3.org/2000/svg"  fill="#000000" width="20px" height="20px" viewBox="0 0 512 512" ><path d="M232 280L64 280 64 232 232 232 232 64 280 64 280 232 448 232 448 280 280 280 280 448 232 448 232 280Z" /></svg>;
-
 export const blockIcon = <svg xmlns="http://www.w3.org/2000/svg" className="bPlBlockIcon" width="18px" height="18px" viewBox="0 0 16 16">
 	<g color="#000000" fill="#136EF5">
 		<path d="M11.5 3c-.696 0-1.276.476-1.445 1.12 1 .18 1.919.61 2.683 1.226A1.5 1.5 0 0 0 11.5 3z" overflow="visible" style={{ marker: 'none' }} />
@@ -11,14 +9,3 @@ export const blockIcon = <svg xmlns="http://www.w3.org/2000/svg" className="bPlB
 	</g>
 </svg>;
 
-export const verticalLineIcon = <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} viewBox='0 0 14.707 14.707'>
-	<rect x='6.275' y='0' width='2.158' height='14.707' />
-</svg>;
-
-export const horizontalLineIcon = <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} viewBox='0 0 357 357'>
-	<path d='M357,204H0v-51h357V204z' />
-</svg>;
-
-export const  visibleEye = <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"/><path fill="white" d="M12 6C5.188 6 1 12 1 12s4.188 6 11 6 11-6 11-6-4.188-6-11-6m0 10c-3.943 0-6.926-2.484-8.38-4 1.04-1.085 2.863-2.657 5.255-3.47A3.97 3.97 0 0 0 8 11c0 2.21 1.79 4 4 4s4-1.79 4-4c0-.937-.335-1.787-.875-2.47 2.393.813 4.216 2.386 5.254 3.47-1.456 1.518-4.438 4-8.38 4z"/></svg>
-
-export const  hiddenEye = <svg  width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" clipRule="evenodd" d="m10.648 10.526 2.826 2.826a2 2 0 0 0-2.826-2.826" fill="#f2eeeeff"/><path fillRule="evenodd" clipRule="evenodd" d="M14.121 18.242a9 9 0 0 1-2.12.258c-2.255 0-4.278-.895-5.853-1.908a18.3 18.3 0 0 1-3.411-2.877 1.856 1.856 0 0 1-.119-2.4 16.3 16.3 0 0 1 2.213-2.363L6.25 10.37a14.3 14.3 0 0 0-1.97 2.066 16.3 16.3 0 0 0 2.95 2.474c1.396.897 3.04 1.59 4.77 1.59q.184 0 .369-.01zm1.545-2.698 1.477 1.477q.368-.21.71-.429a18.3 18.3 0 0 0 3.41-2.877 1.856 1.856 0 0 0 .12-2.4c-.574-.752-1.69-2.064-3.262-3.196S14.471 6 12.001 6c-1.772 0-3.342.507-4.668 1.212l1.494 1.494C9.786 8.276 10.85 8 12 8c1.922 0 3.599.767 4.952 1.742 1.295.932 2.247 2.022 2.77 2.694a16.3 16.3 0 0 1-2.952 2.474q-.53.343-1.104.634" fill="#f3ededff"/><path d="m4 5 15 15" stroke="#faf3f3ff" strokeWidth="2" strokeLinecap="round"/></svg>
