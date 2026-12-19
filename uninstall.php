@@ -19,6 +19,11 @@ if ( ! $bpivbDeleteData ) {
     return;
 }
 
+// The Pro plugin uses the same posts and options. Keep them while it is installed.
+if ( file_exists( WP_PLUGIN_DIR . '/image-viewer-pro/image-viewer.php' ) ) {
+    return;
+}
+
 // 1. Delete all 'bpivb' custom post type posts and their meta/revisions.
 $bpivb_post_ids = get_posts( array(
     'post_type'   => 'bpivb',

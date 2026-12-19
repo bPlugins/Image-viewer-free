@@ -6,8 +6,8 @@ html {
 	scroll-behavior: smooth;
 }
 
-// Dashicon
-.dashicons {
+// Dashicon, only inside this block
+.wp-block-bpivb-image-viewer-directory .dashicons {
 	font-family: dashicons !important;
 }
 
