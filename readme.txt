@@ -107,6 +107,9 @@ They make no requests on their own: the plans and features on the Pricing pages 
 * jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
 * [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
 * [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
+* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
+* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
