@@ -252,4 +252,4 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Upgrade Notice ==
 
 = 1.1.4 =
-Bug fixes and cleanup. Update recommended.
+Removes the bundled Freemius SDK, so there is no opt-in screen, and adds an offers page.
