@@ -60,11 +60,7 @@ if ( $bpivb_pro_active ) {
 }
 
     // Constant
-    $bpivb_http_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-    // Local hosts carry a port (Studio serves on localhost:PORT), so an exact
-    // 'localhost' comparison never matched and asset versions stayed frozen.
-    $bpivb_is_local = (bool) preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpivb_http_host );
-    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.4' );
+    define( 'BPIVB_PLUGIN_VERSION', '1.1.4' );
     define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
