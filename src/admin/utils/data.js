@@ -1,4 +1,3 @@
-import { __ } from "@wordpress/i18n";
 const slug = 'image-viewer';
 
 import bannerSVG from '../assets/banner.svg';
