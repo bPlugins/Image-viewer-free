@@ -16,7 +16,6 @@
 // ABS PATH
 if (!defined('ABSPATH')) { exit; }
 
-
 // Do nothing while the Pro plugin is active, and switch this one off.
 $bpivb_pro_active = ( static function ( $self ) {
 	$pro    = array_diff( array( 'image-viewer-pro/image-viewer.php', 'image-viewer/image-viewer.php' ), array( $self ) );
@@ -75,9 +74,6 @@ if ( $bpivb_pro_active ) {
 
     // Ready-made sections for the inserter.
     require_once BPIVB_PLUGIN_PATH . 'includes/patterns.php';
-
-    // Black Friday sale: its facts, its submenu page, and its page container.
-    require_once BPIVB_PLUGIN_PATH . 'includes/admin/Deal.php';
 
     new bpivbPlugin();
 
