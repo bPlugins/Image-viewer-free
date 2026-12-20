@@ -125,10 +125,10 @@ The production files in the `build/` folder are generated from the `src/` folder
 
 To build them yourself:
 
-1. Clone the plugin repository.
-2. Clone bpl-tools next to it and run `npm install` in the `bpl-tools` folder.
-3. In the plugin folder, run `npm install`.
-4. Run `npm run build`.
+1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.4`
+2. Clone bpl-tools next to it and check out its tag: `git checkout v2.0.2`. Do not run `npm install` in the `bpl-tools` folder
+3. In the plugin folder, install dependencies: `npm ci`
+4. Run the build command: `npm run build`
 
 Build tools used: webpack through @wordpress/scripts.
 

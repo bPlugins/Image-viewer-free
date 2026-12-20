@@ -84,7 +84,11 @@ if ( $bpivb_pro_active ) {
     /**
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
-    function bpivb_on_activation() {
+    function bpivb_on_activation( $network_wide = false ) {
+        // Only the first single-site activation redirects.
+        if ( $network_wide || get_option( 'bpivb_redirected_once' ) ) {
+            return;
+        }
         update_option( 'bpivb_activation_redirect', true );
     }
 
@@ -97,6 +101,11 @@ if ( $bpivb_pro_active ) {
         }
 
         delete_option( 'bpivb_activation_redirect' );
+        update_option( 'bpivb_redirected_once', true );
+
+        if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+            return;
+        }
 
         // Don't redirect on bulk activate or WP-CLI.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
