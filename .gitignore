@@ -4,4 +4,5 @@ dist/*
 !dist/*.php
 node_modules
 .history
-*.zipbuild/**/*.map
+*.zip
+build/**/*.map
