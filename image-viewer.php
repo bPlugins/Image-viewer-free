@@ -75,7 +75,7 @@ if ( $bpivb_pro_active ) {
     // Ready-made sections for the inserter.
     require_once BPIVB_PLUGIN_PATH . 'includes/patterns.php';
 
-    new bpivbPlugin();
+    new bpivbFreePlugin();
 
     // Redirect to the Help & Demo page on first activation.
     register_activation_hook( __FILE__, 'bpivb_on_activation' );
