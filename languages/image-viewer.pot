@@ -1,5 +1,5 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: All In One Image Viewer 1.1.4\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:38:52+00:00\n"
+"POT-Creation-Date: 2026-12-20T03:07:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -37,69 +37,16 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:94
-msgid "up to %d%%"
+#: image-viewer.php:54
+msgid "All In One Image Viewer was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:96
-msgid "%d%%"
+#: image-viewer.php:55
+msgid "All In One Image Viewer was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:123
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:125
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:129
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:130
-msgid "Black Friday"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:582
-msgid "Black Friday Exclusive – Flat %s OFF!"
-msgstr ""
-
-#. translators: %s: Pro plugin name
-#: includes/bfcm-notice.php:594
-msgid "Bring your static images to life with interactive exploration. Upgrade to %s to unlock ultra-smooth pan & zoom, immersive 360° panorama rotation, deep image magnification, and clickable hotspots at our biggest discount ever!"
-msgstr ""
-
-#: includes/bfcm-notice.php:615
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/bfcm-notice.php:617
-msgid "Dismiss notice"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:680
-#: includes/bfcm-notice.php:726
-msgid "Black Friday: %s OFF"
-msgstr ""
-
-#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
-#: includes/bfcm-notice.php:736
-msgid "Use coupon code %1$s (Ends %2$s)."
-msgstr ""
-
-#: includes/bfcm-notice.php:743
-msgid "Claim Discount →"
-msgstr ""
-
-#: includes/bfcm-notice.php:746
-msgid "Dismiss"
+#: includes/block-category.php:15
+msgid "Image Viewer"
 msgstr ""
 
 #: includes/class-bpivbAdminMenu.php:41
@@ -158,37 +105,37 @@ msgstr ""
 msgid "Sorry, we couldn't find the Image viewers you are looking for."
 msgstr ""
 
-#: includes/class-shortCode.php:62
+#: includes/class-shortCode.php:60
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-shortCode.php:63
+#: includes/class-shortCode.php:61
 msgid "Date"
 msgstr ""
 
-#: includes/class-shortCode.php:76
+#: includes/class-shortCode.php:74
 #: build/admin-post.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-shortCode.php:80
+#: includes/class-shortCode.php:78
 msgid "Publish to make this shortcode work."
 msgstr ""
 
-#: includes/class-shortCode.php:92
+#: includes/class-shortCode.php:90
 msgid "No Image Viewer ID given. Use [bpivb id=123]."
 msgstr ""
 
 #. translators: %d: the ID used in the shortcode.
-#: includes/class-shortCode.php:97
+#: includes/class-shortCode.php:95
 msgid "No Image Viewer found with ID %d."
 msgstr ""
 
-#: includes/class-shortCode.php:103
+#: includes/class-shortCode.php:101
 msgid "This Image Viewer is not published yet."
 msgstr ""
 
-#: includes/class-shortCode.php:112
+#: includes/class-shortCode.php:114
 msgid "This Image Viewer has no viewer block to display."
 msgstr ""
 
@@ -321,74 +268,21 @@ msgstr ""
 msgid "Rate ★★★★★"
 msgstr ""
 
+#: includes/Pricing.php:25
 #: includes/Pricing.php:26
-#: includes/Pricing.php:27
 msgid "Upgrade"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Plugins"
 msgstr ""
 
 #: build/admin-post.js
 msgid "Copied Successfully!"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 8 premium viewer styles, zoom and pan, before and after comparison, hotspots and more."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "8 Premium Image Viewer Styles"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "More looks for the way your image is shown"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Zoom & Pan Image Viewer"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Let visitors zoom in and move around the image"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Rotate, Flip & Adjust Images"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Turn, flip and adjust the image right in the viewer"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Before/After Image Comparison"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Compare two images with a simple slider"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Interactive Hotspot Annotations"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Add clickable notes on top of the image"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Creative Image Masking Effects"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Show your image inside shapes and masks"
-msgstr ""
-
-#. translators: %s: Last day of the sale.
-#: build/admin/dashboard.js
-msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: build/index.js
@@ -449,6 +343,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Maps Options"
+msgstr ""
+
+#: build/index.js
+msgid "Area-%d "
 msgstr ""
 
 #: build/index.js
@@ -532,6 +430,10 @@ msgid "Type :"
 msgstr ""
 
 #: build/index.js
+msgid "💡 Note : When you change a style and save it, then switch to another style and come back to the previous one, the settings may temporarily revert to their default values. But don’t worry your saved changes aren’t lost, and everything will return to how it was when you reload the page."
+msgstr ""
+
+#: build/index.js
 msgid "Image Source & Type"
 msgstr ""
 
@@ -592,6 +494,38 @@ msgid "Add New Item"
 msgstr ""
 
 #: build/index.js
+msgid "More Themes"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Zoom"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Zoom out"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Zoom in"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Fullscreen"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Loading..."
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "The panorama cannot be loaded"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Your browser does not seem to support WebGL"
+msgstr ""
+
+#: build/index.js
 msgid "General"
 msgstr ""
 
@@ -621,10 +555,6 @@ msgstr ""
 
 #: build/index.js
 msgid "Out Side"
-msgstr ""
-
-#: build/index.js
-msgid "Zoom"
 msgstr ""
 
 #: build/index.js
@@ -683,3 +613,57 @@ msgstr ""
 msgctxt "block keyword"
 msgid "panorama"
 msgstr ""
+
+#. translators: %d: Number of sites.
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of features in the free version.
+msgid "Show %d feature Free already has"
+msgid_plural "Show %d features Free already has"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of Pro-only features.
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""

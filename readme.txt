@@ -187,11 +187,11 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
-= 1.1.4 =
+= 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
-= 1.1.3 =
+= 1.1.3 - 1 December 2026 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
 
 = 1.1.2 - 17 November 2026 =
