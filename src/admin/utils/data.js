@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 const slug = 'image-viewer';
 
 import bannerSVG from '../assets/banner.svg';
@@ -16,7 +17,7 @@ export const dashboardInfo = (info) => {
     name: 'All In One Image Viewer',
     displayName: 'All In One Image Viewer - Interactive Image Viewer Block',
     description:
-      "All In One Image Viewer is a WordPress Gutenberg block that lets you add interactive images with zoom, pan, image map, 360° panorama rotation, and magnify options.",
+      __("All In One Image Viewer is a WordPress Gutenberg block that lets you add interactive images with zoom, pan, image map, 360° panorama rotation, and magnify options.", "image-viewer"),
     media: {
       logo,
       thumbnail: bannerSVG,
@@ -34,7 +35,7 @@ export const dashboardInfo = (info) => {
       public_key: "pk_7ca36303d5522e535067f3e4632f5",
     },
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "image-viewer"),
       url: `${adminUrl}post-new.php?post_type=bpivb`,
     },
   };
@@ -42,13 +43,13 @@ export const dashboardInfo = (info) => {
 
 // ─── Welcome page content ─────────────────────────────────────────────────────
 export const welcomeInfo = adminUrl => ({
-  keywords: ['Zoom', 'Magnify', 'Interactive Map', 'Pano or Rotation'],
-  keywordsLabel: 'Interactive Modes',
+  keywords: [__('Zoom', "image-viewer"), __('Magnify', "image-viewer"), __('Interactive Map', "image-viewer"), __('Pano or Rotation', "image-viewer")],
+  keywordsLabel: __('Interactive Modes', "image-viewer"),
   gettingStarted: {
     tabs: [
       {
         key: 'gutenberg',
-        label: 'Gutenberg',
+        label: __('Gutenberg', "image-viewer"),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -60,30 +61,30 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Insert the Block',
-            body: 'Click <strong>+</strong> in the editor and search for <strong>Image Viewer</strong> block.',
-            link: { url: `${adminUrl}post-new.php?post_type=page`, label: 'Add New Page' },
+            title: __('Insert the Block', "image-viewer"),
+            body: __('Click <strong>+</strong> in the editor and search for <strong>Image Viewer</strong> block.', "image-viewer"),
+            link: { url: `${adminUrl}post-new.php?post_type=page`, label: __('Add New Page', "image-viewer") },
           },
           {
             num: 2,
-            title: 'Select Image',
-            body: 'Upload or choose an image from your Media Library.',
+            title: __('Select Image', "image-viewer"),
+            body: __('Upload or choose an image from your Media Library.', "image-viewer"),
           },
           {
             num: 3,
-            title: 'Configure Viewer',
-            body: 'Choose the viewer type (Zoom, Magnify, Map, Pano or Rotation) and customize settings in the sidebar panel.',
+            title: __('Configure Viewer', "image-viewer"),
+            body: __('Choose the viewer type (Zoom, Magnify, Map, Pano or Rotation) and customize settings in the sidebar panel.', "image-viewer"),
           },
           {
             num: 4,
-            title: 'Publish Page',
-            body: 'Publish or update the page to see the interactive viewer live!',
+            title: __('Publish Page', "image-viewer"),
+            body: __('Publish or update the page to see the interactive viewer live!', "image-viewer"),
           },
         ],
       },
       {
         key: 'shortcode',
-        label: 'ShortCode',
+        label: __('ShortCode', "image-viewer"),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <polyline points="16 18 22 12 16 6" />
@@ -93,31 +94,31 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Create Viewer Post',
-            body: 'Go to <strong>All In One Image Viewer › Add New</strong> in your admin menu.',
-            link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: 'Create New' },
+            title: __('Create Viewer Post', "image-viewer"),
+            body: __('Go to <strong>All In One Image Viewer, Add New</strong> in your admin menu.', "image-viewer"),
+            link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: __('Create New', "image-viewer") },
           },
           {
             num: 2,
-            title: 'Build & Configure',
-            body: 'Select your image and customize options in the Gutenberg block editor.',
+            title: __('Build & Configure', "image-viewer"),
+            body: __('Select your image and customize options in the Gutenberg block editor.', "image-viewer"),
           },
           {
             num: 3,
-            title: 'Copy Shortcode',
-            body: 'Publish the post and copy the generated shortcode (e.g. <code>[bpivb id=123]</code>) from the list table.',
-            link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: 'All Image Viewers' },
+            title: __('Copy Shortcode', "image-viewer"),
+            body: __('Publish the post and copy the generated shortcode (e.g. <code>[bpivb id=123]</code>) from the list table.', "image-viewer"),
+            link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: __('All Image Viewers', "image-viewer") },
           },
           {
             num: 4,
-            title: 'Paste Anywhere',
-            body: 'Paste the shortcode into any post, page, widget, or page builder text element!',
+            title: __('Paste Anywhere', "image-viewer"),
+            body: __('Paste the shortcode into any post, page, widget, or page builder text element!', "image-viewer"),
           },
         ],
       },
       {
         key: 'elementor',
-        label: 'Elementor',
+        label: __('Elementor', "image-viewer"),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -130,30 +131,30 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Create Viewer Post',
-            body: 'Go to <strong>All In One Image Viewer › Add New</strong>, configure your viewer, publish it, then copy its shortcode.',
-            link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: 'Create New' },
+            title: __('Create Viewer Post', "image-viewer"),
+            body: __('Go to <strong>All In One Image Viewer, Add New</strong>, configure your viewer, publish it, then copy its shortcode.', "image-viewer"),
+            link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: __('Create New', "image-viewer") },
           },
           {
             num: 2,
-            title: 'Edit with Elementor',
-            body: 'Open any post or page in the <strong>Elementor</strong> editor.',
+            title: __('Edit with Elementor', "image-viewer"),
+            body: __('Open any post or page in the <strong>Elementor</strong> editor.', "image-viewer"),
           },
           {
             num: 3,
-            title: 'Add Shortcode Widget',
-            body: 'Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.',
+            title: __('Add Shortcode Widget', "image-viewer"),
+            body: __('Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.', "image-viewer"),
           },
           {
             num: 4,
-            title: 'Paste Shortcode',
-            body: 'Paste your viewer shortcode (e.g. <code>[bpivb id=123]</code>) into the widget input field and save your changes.',
+            title: __('Paste Shortcode', "image-viewer"),
+            body: __('Paste your viewer shortcode (e.g. <code>[bpivb id=123]</code>) into the widget input field and save your changes.', "image-viewer"),
           },
         ],
       },
       {
         key: 'php',
-        label: 'PHP',
+        label: __('PHP', "image-viewer"),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -165,24 +166,24 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Get the Viewer ID',
-            body: 'Go to <strong>All In One Image Viewer › All Image Viewer</strong> and note the <strong>ID</strong> of the viewer you want to embed.',
-            link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: 'All Image Viewers' },
+            title: __('Get the Viewer ID', "image-viewer"),
+            body: __('Go to <strong>All In One Image Viewer, All Image Viewer</strong> and note the <strong>ID</strong> of the viewer you want to embed.', "image-viewer"),
+            link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: __('All Image Viewers', "image-viewer") },
           },
           {
             num: 2,
-            title: 'Copy PHP Function',
-            body: 'Copy the WordPress <code>do_shortcode</code> call: <pre><code>&lt;?php echo do_shortcode(\'[bpivb id=YOUR_ID]\'); ?&gt;</code></pre>',
+            title: __('Copy PHP Function', "image-viewer"),
+            body: __('Copy the WordPress <code>do_shortcode</code> call: <pre><code>&lt;?php echo do_shortcode(\'[bpivb id=YOUR_ID]\'); ?&gt;</code></pre>', "image-viewer"),
           },
           {
             num: 3,
-            title: 'Insert in Template',
-            body: 'Open your theme or template file (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.',
+            title: __('Insert in Template', "image-viewer"),
+            body: __('Open your theme or template file (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.', "image-viewer"),
           },
           {
             num: 4,
-            title: 'Replace ID & Save',
-            body: 'Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID.',
+            title: __('Replace ID & Save', "image-viewer"),
+            body: __('Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID.', "image-viewer"),
           },
         ],
       },
@@ -236,7 +237,7 @@ export const welcomeInfo = adminUrl => ({
       type: 'update',
       version: '1.0.10',
       list: [
-        'Fixed: Block styles could load from cache after an update — stylesheets now version with the build.',
+        'Fixed: Block styles could load from cache after an update: stylesheets now version with the build.',
         'Fixed: Theme switcher alignment inside the block toolbar.',
         'Improved: Plugin data cleanup on delete now runs through a dedicated uninstall handler.',
         'Improved: Shortcodes now preview unpublished viewers for editors, and the list table flags a shortcode that is not live yet.',
@@ -309,100 +310,100 @@ export const welcomeInfo = adminUrl => ({
     },
   ],
   proFeatures: [
-    '9 Premium Viewer Styles for modern and visual image presentation.',
-    'Custom Styling for borders, shadows, padding, and positioning.',
-    'Advanced Typography Controls for titles, labels, and captions.',
-    'Zoom Pan Viewer with touch gestures and drag interaction.',
-    'Image Transformation including rotation, flipping, brightness, and contrast.',
-    'Creative Image Masking with custom shapes and positioning.',
-    'Interactive Comparison Slider with before/after labels and icons.',
-    'Device-based Viewport Control for screen-specific dimensions.',
-    'Multi Image Overlay with layering, opacity, and visibility toggles.',
-    'Interactive Hotspot Annotations with tooltips and URL linking.',
-    'Custom Aspect Ratios and Object-Fit modes for perfect proportions.',
+    __('9 Premium Viewer Styles for modern and visual image presentation.', "image-viewer"),
+    __('Custom Styling for borders, shadows, padding, and positioning.', "image-viewer"),
+    __('Advanced Typography Controls for titles, labels, and captions.', "image-viewer"),
+    __('Zoom Pan Viewer with touch gestures and drag interaction.', "image-viewer"),
+    __('Image Transformation including rotation, flipping, brightness, and contrast.', "image-viewer"),
+    __('Creative Image Masking with custom shapes and positioning.', "image-viewer"),
+    __('Interactive Comparison Slider with before/after labels and icons.', "image-viewer"),
+    __('Device-based Viewport Control for screen-specific dimensions.', "image-viewer"),
+    __('Multi Image Overlay with layering, opacity, and visibility toggles.', "image-viewer"),
+    __('Interactive Hotspot Annotations with tooltips and URL linking.', "image-viewer"),
+    __('Custom Aspect Ratios and Object-Fit modes for perfect proportions.', "image-viewer"),
   ],
 });
 
 // ─── Demos page ───────────────────────────────────────────────────────────────
 export const demoInfo = {
-  allInOneLabel: 'See All Demos',
+  allInOneLabel: __('See All Demos', "image-viewer"),
   allInOneLink: 'https://bblockswp.com/demo/image-map-block-all-demos/',
   demos: [
     {
       icon: '',
-      title: 'All In One Image Viewer- Zoom',
+      title: __('All In One Image Viewer- Zoom', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewer-block-zoom/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Magnify',
+      title: __('All In One Image Viewer- Magnify', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewer-magnify/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Map',
+      title: __('All In One Image Viewer- Map', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-map/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Pano Or Rotation',
+      title: __('All In One Image Viewer- Pano Or Rotation', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewer-pano-or-rotation/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer-  Interactive Image Accordion',
+      title: __('All In One Image Viewer-  Interactive Image Accordion', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewer-interactive-image-accordion/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Transform Image',
+      title: __('All In One Image Viewer- Transform Image', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-transform/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Masking',
+      title: __('All In One Image Viewer- Masking', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-masking/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Image Comparison Slider',
+      title: __('All In One Image Viewer- Image Comparison Slider', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-comparison-slider/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Image Viewport',
+      title: __('All In One Image Viewer- Image Viewport', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-image-viewport/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Multi Image Overlay',
+      title: __('All In One Image Viewer- Multi Image Overlay', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-multi-image-overlay/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Hotspot Annotations',
+      title: __('All In One Image Viewer- Hotspot Annotations', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-hotspot-annotation/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Zoom & Pan Viewer',
+      title: __('All In One Image Viewer- Zoom & Pan Viewer', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-zoom-pan-viewer/',
     },
     {
       icon: '',
-      title: 'All In One Image Viewer- Image Aspect Ratio',
+      title: __('All In One Image Viewer- Image Aspect Ratio', "image-viewer"),
       type: 'iframe',
       url: 'https://bblockswp.com/demo/all-in-one-image-viewers-blocks-image-aspect-ratio/',
     },
@@ -419,7 +420,7 @@ export const pricingInfo = {
     null
   ],
   button: {
-    label: 'Buy Now ➜'
+    label: __('Buy Now', "image-viewer")
   },
   featured: {
     selected: 3,
@@ -430,7 +431,7 @@ export const pricingInfo = {
 export const settingsInfo = {
   ajaxAction: 'bpivbSaveUninstallOption',
   cleanupItems: [
-    'All saved Image Viewers (bpivb post type) and their revisions',
-    'Plugin settings and options',
+    __('All saved Image Viewers (bpivb post type) and their revisions', "image-viewer"),
+    __('Plugin settings and options', "image-viewer"),
   ],
 };

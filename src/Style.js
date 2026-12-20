@@ -1,7 +1,8 @@
 import { sanitizeStyleTag } from './utils/sanitizeStyleTag';
+import { cssSafeAttributes } from './utils/cssSafeAttributes';
 
-const Style = ({ attributes, id }) => {
-	const { width, height, magnify, zoom } = attributes;
+const Style = ({ attributes: savedAttributes, id }) => {
+	const { width, height, magnify, zoom } = cssSafeAttributes(savedAttributes);
 
 	const mainEl = `#${id}`;
 	const magnifyp = `${mainEl} .magnify`;

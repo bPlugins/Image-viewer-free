@@ -3,21 +3,21 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: All In One Image Viewer 1.1.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/Image-viewer\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-iv\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T03:07:35+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:53:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
 
 #. Plugin Name of the plugin
 #: image-viewer.php
+#: includes/class-shortCode.php:29
 #: includes/class-shortCode.php:30
-#: includes/class-shortCode.php:31
 msgid "All In One Image Viewer"
 msgstr ""
 
@@ -49,93 +49,93 @@ msgstr ""
 msgid "Image Viewer"
 msgstr ""
 
-#: includes/class-bpivbAdminMenu.php:41
+#: includes/class-bpivbAdminMenu.php:40
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/class-bpivbAdminMenu.php:42
+#: includes/class-bpivbAdminMenu.php:41
 msgid "Help And Demo"
 msgstr ""
 
-#: includes/class-bpivbOptions.php:46
+#: includes/class-bpivbOptions.php:45
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/class-bpivbOptions.php:50
+#: includes/class-bpivbOptions.php:49
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-bpivbOptions.php:60
+#: includes/class-bpivbOptions.php:59
 msgid "All plugin data will be deleted when uninstalled."
 msgstr ""
 
-#: includes/class-bpivbOptions.php:61
+#: includes/class-bpivbOptions.php:60
 msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
-#: includes/class-shortCode.php:32
+#: includes/class-shortCode.php:31
 msgid "Add New "
 msgstr ""
 
-#: includes/class-shortCode.php:33
+#: includes/class-shortCode.php:32
 msgid "Add New Image viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:34
+#: includes/class-shortCode.php:33
 msgid "Edit Image viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:35
+#: includes/class-shortCode.php:34
 msgid "New Image viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:36
+#: includes/class-shortCode.php:35
 msgid "All Image Viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:37
+#: includes/class-shortCode.php:36
 msgid "View Image viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:38
+#: includes/class-shortCode.php:37
 msgid "Search Image viewer"
 msgstr ""
 
-#: includes/class-shortCode.php:39
+#: includes/class-shortCode.php:38
 msgid "Sorry, we couldn't find the Image viewers you are looking for."
 msgstr ""
 
-#: includes/class-shortCode.php:60
+#: includes/class-shortCode.php:59
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-shortCode.php:61
+#: includes/class-shortCode.php:60
 msgid "Date"
 msgstr ""
 
-#: includes/class-shortCode.php:74
+#: includes/class-shortCode.php:73
 #: build/admin-post.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-shortCode.php:78
+#: includes/class-shortCode.php:77
 msgid "Publish to make this shortcode work."
 msgstr ""
 
-#: includes/class-shortCode.php:90
+#: includes/class-shortCode.php:89
 msgid "No Image Viewer ID given. Use [bpivb id=123]."
 msgstr ""
 
 #. translators: %d: the ID used in the shortcode.
-#: includes/class-shortCode.php:95
+#: includes/class-shortCode.php:94
 msgid "No Image Viewer found with ID %d."
 msgstr ""
 
-#: includes/class-shortCode.php:101
+#: includes/class-shortCode.php:100
 msgid "This Image Viewer is not published yet."
 msgstr ""
 
-#: includes/class-shortCode.php:114
+#: includes/class-shortCode.php:113
 msgid "This Image Viewer has no viewer block to display."
 msgstr ""
 
@@ -281,8 +281,400 @@ msgstr ""
 msgid "Our Plugins"
 msgstr ""
 
+#: build/admin/dashboard.js
+msgid "Welcome"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Settings"
+msgstr ""
+
 #: build/admin-post.js
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer is a WordPress Gutenberg block that lets you add interactive images with zoom, pan, image map, 360° panorama rotation, and magnify options."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Start Now"
+msgstr ""
+
+#: build/admin/dashboard.js build/Frontend/view.js build/index.js
+msgid "Zoom"
+msgstr ""
+
+#: build/admin/dashboard.js build/index.js
+msgid "Magnify"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Map"
+msgstr ""
+
+#: build/admin/dashboard.js build/index.js
+msgid "Pano or Rotation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Modes"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Click <strong>+</strong> in the editor and search for <strong>Image Viewer</strong> block."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add New Page"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Select Image"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upload or choose an image from your Media Library."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Configure Viewer"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Choose the viewer type (Zoom, Magnify, Map, Pano or Rotation) and customize settings in the sidebar panel."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Publish Page"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Publish or update the page to see the interactive viewer live!"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Create Viewer Post"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>All In One Image Viewer, Add New</strong> in your admin menu."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Create New"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Build & Configure"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Select your image and customize options in the Gutenberg block editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Publish the post and copy the generated shortcode (e.g. <code>[bpivb id=123]</code>) from the list table."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All Image Viewers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste Anywhere"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste the shortcode into any post, page, widget, or page builder text element!"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>All In One Image Viewer, Add New</strong>, configure your viewer, publish it, then copy its shortcode."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste your viewer shortcode (e.g. <code>[bpivb id=123]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "PHP"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get the Viewer ID"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>All In One Image Viewer, All Image Viewer</strong> and note the <strong>ID</strong> of the viewer you want to embed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy the WordPress <code>do_shortcode</code> call: <pre><code>&lt;?php echo do_shortcode('[bpivb id=YOUR_ID]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open your theme or template file (e.g. <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "9 Premium Viewer Styles for modern and visual image presentation."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Custom Styling for borders, shadows, padding, and positioning."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Advanced Typography Controls for titles, labels, and captions."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Zoom Pan Viewer with touch gestures and drag interaction."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Image Transformation including rotation, flipping, brightness, and contrast."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Creative Image Masking with custom shapes and positioning."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Comparison Slider with before/after labels and icons."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Device-based Viewport Control for screen-specific dimensions."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Multi Image Overlay with layering, opacity, and visibility toggles."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Hotspot Annotations with tooltips and URL linking."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Custom Aspect Ratios and Object-Fit modes for perfect proportions."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Zoom"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Magnify"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Map"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Pano Or Rotation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer-  Interactive Image Accordion"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Transform Image"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Masking"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Image Comparison Slider"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Image Viewport"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Multi Image Overlay"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Hotspot Annotations"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Zoom & Pan Viewer"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All In One Image Viewer- Image Aspect Ratio"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All saved Image Viewers (bpivb post type) and their revisions"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "4 Image Viewer Modes (Zoom, Map, Rotate)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Advanced Zoom & Pan Controls"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Custom Magnify Speed & Timeout"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Image Map Hotspots"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Smooth Image Rotation Options"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Responsive & Touch-Friendly View"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Works with popular WP Themes"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Lightweight & Optimized Performance"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "8 Premium Image Viewer Styles"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fully Responsive Pro Layouts"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Custom Borders, Shadows & Spacing"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Advanced Typography Controls"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Zoom & Pan Image Viewer"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Rotate, Flip & Adjust Images"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Creative Image Masking Effects"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Before/After Image Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Device-Based Image Viewport"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Multi-Image Overlay Layers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Hotspot Annotations"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Aspect Ratio & Object-Fit Control"
 msgstr ""
 
 #: build/index.js
@@ -498,10 +890,6 @@ msgid "More Themes"
 msgstr ""
 
 #: build/Frontend/view.js build/index.js
-msgid "Zoom"
-msgstr ""
-
-#: build/Frontend/view.js build/index.js
 msgid "Zoom out"
 msgstr ""
 
@@ -558,15 +946,7 @@ msgid "Out Side"
 msgstr ""
 
 #: build/index.js
-msgid "Magnify"
-msgstr ""
-
-#: build/index.js
 msgid "Map"
-msgstr ""
-
-#: build/index.js
-msgid "Pano or Rotation"
 msgstr ""
 
 #: src/block.json
