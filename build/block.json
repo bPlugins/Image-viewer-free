@@ -28,9 +28,10 @@
       "type": "object",
       "default": {
         "id": null,
-        "url": "https://templates.bplugins.com/wp-content/uploads/2025/02/n-39.jpg",
+        "url": "",
         "alt": "",
-        "title": ""
+        "title": "",
+        "isDefault": true
       }
     },
     "viewerType": {
@@ -188,8 +189,6 @@
     "jquery",
     "bpivb-panzoom",
     "bpivb-magnify",
-    "bpivb-three",
-    "bpivb-panoramajs",
     "wp-api",
     "wp-util"
   ],
@@ -206,8 +205,6 @@
     "file:./Frontend/view.js",
     "jquery",
     "bpivb-panzoom",
-    "bpivb-magnify",
-    "bpivb-three",
-    "bpivb-panoramajs"
+    "bpivb-magnify"
   ]
 }
