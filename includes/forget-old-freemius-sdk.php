@@ -25,3 +25,29 @@ if ( is_admin() && ! get_option( 'bpivb_sdk_entry_cleared' ) ) {
 	update_option( 'bpivb_sdk_entry_cleared', 1, false );
 	unset( $bpivb_sdk_path, $bpivb_fs );
 }
+
+// Freemius lite (1.1.3 and older) also left its own options. Remove this plugin's
+// part only; the shared options go when no other plugin has data in them.
+if ( is_admin() && ! get_option( 'bpivb_old_leftovers_cleaned' ) ) {
+	delete_option( 'image-viewer-redirect' );
+	$bpivb_accounts = get_option( 'fs_lite_accounts' );
+	if ( is_array( $bpivb_accounts ) ) {
+		$bpivb_changed = false;
+		foreach ( $bpivb_accounts as $bpivb_key => $bpivb_list ) {
+			if ( is_array( $bpivb_list ) && array_key_exists( 'image-viewer', $bpivb_list ) ) {
+				unset( $bpivb_accounts[ $bpivb_key ]['image-viewer'] );
+				$bpivb_changed = true;
+			}
+		}
+		if ( $bpivb_changed ) {
+			if ( array_filter( $bpivb_accounts ) ) {
+				update_option( 'fs_lite_accounts', $bpivb_accounts );
+			} else {
+				delete_option( 'fs_lite_accounts' );
+				delete_option( 'fs_lite_unique_id' );
+			}
+		}
+	}
+	unset( $bpivb_accounts, $bpivb_changed, $bpivb_key, $bpivb_list );
+	update_option( 'bpivb_old_leftovers_cleaned', 1, false );
+}

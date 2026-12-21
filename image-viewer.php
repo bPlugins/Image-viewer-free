@@ -86,7 +86,7 @@ if ( $bpivb_pro_active ) {
      */
     function bpivb_on_activation( $network_wide = false ) {
         // Only the first single-site activation redirects.
-        if ( $network_wide || get_option( 'bpivb_redirected_once' ) ) {
+        if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || get_option( 'bpivb_redirected_once' ) ) {
             return;
         }
         update_option( 'bpivb_activation_redirect', true );

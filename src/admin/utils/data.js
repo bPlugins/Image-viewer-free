@@ -25,7 +25,7 @@ export const dashboardInfo = (info) => {
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      landing: `https://bplugins.com/products/${slug}/`, // Learn More button
+      landing: "https://bblockswp.com/demo/image-map-block-all-demos/", // the "View Demos" button
       docs: `https://bplugins.com/docs/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`, // Buy Now button
     },

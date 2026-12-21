@@ -25,10 +25,6 @@ const Style = ({ attributes: savedAttributes, id }) => {
 	const bpivbZoomWapper = `${bpivbImageViewer} .bpivb-zoom-wapper`;
 
 
-  //map className
-  // const bpivbImageMap = `${bpivbImageViewer} .bpivbImageMap`;
-  // const resizableDraggable = `${bpivbImageMap} .resizable-draggable`;
-
 	return <style dangerouslySetInnerHTML={{
 		__html: sanitizeStyleTag(`
 		${mainEl} {
