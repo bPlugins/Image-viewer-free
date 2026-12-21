@@ -48,3 +48,4 @@ if ( ! empty( $bpivb_post_ids ) ) {
 delete_option( 'bpivb_delete_data_on_uninstall' );
 delete_option( 'bpivb_activation_redirect' );
 delete_option( 'bpivb_redirected_once' );
+delete_option( 'bpivb_sdk_entry_cleared' );

@@ -23,7 +23,7 @@ const ThemeSwitcher = ({
     return (
       <Tooltip text={isTooltip ? theme?.tooltip : null}>
         <ToolbarButton
-          className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
+          className={`bpivb-theme-picker-btn ${isActive ? "bpivb-active" : ""}`}
           onClick={() => handleSelect(theme?.value)}
         >
           <span>{theme?.label}</span>
@@ -36,7 +36,7 @@ const ThemeSwitcher = ({
   // the toolbar's own metrics (48px min-height, side padding, separator border). A
   // plain <div> is skipped by the toolbar's `> .components-toolbar-group` rules.
   return (
-    <ToolbarGroup className="bpl_theme_picker">
+    <ToolbarGroup className="bpivb-theme-picker">
       {visibleThemes?.length > 0 &&
         visibleThemes?.map((theme) => (
           <ThemeButton key={theme?.value} theme={theme} />
@@ -46,7 +46,7 @@ const ThemeSwitcher = ({
         <>
           <ToolbarButton
             icon={<Dashicon icon="admin-appearance" />}
-            className="theme-trigger"
+            className="bpivb-theme-trigger"
             aria-expanded={open}
             onClick={() => setOpen((prev) => !prev)}
             style={{ marginLeft: "1em" }}
@@ -57,30 +57,30 @@ const ThemeSwitcher = ({
           {open && (
             <Popover
               position="bottom left"
-              className="bpl_theme_picker_popover"
+              className="bpivb-theme-picker_popover"
               onClose={() => setOpen(false)}
               onFocusOutside={() => setOpen(false)}
               focusOnMount={false}
             >
-              <div className="bpl_theme_picker_popover-grid">
+              <div className="bpivb-theme-picker_popover-grid">
                 {existingThemes?.map((theme) => {
                   const isActive = value === theme?.value;
 
                   return (
                     <div
                       key={theme?.value}
-                      className={`theme-card ${isActive ? "active" : ""}`}
+                      className={`bpivb-theme-card ${isActive ? "bpivb-active" : ""}`}
                       onClick={() => {
                         handleSelect(theme?.value);
                         setOpen(false);
                       }}
                     >
-                      <div className="theme-preview">
-                        <span className="preview-bar" />
-                        <span className="preview-bar small" />
+                      <div className="bpivb-theme-preview">
+                        <span className="bpivb-theme-bar" />
+                        <span className="bpivb-theme-bar bpivb-theme-bar-small" />
                       </div>
 
-                      <span className="theme-name">{theme?.label}</span>
+                      <span className="bpivb-theme-name">{theme?.label}</span>
                     </div>
                   );
                 })}

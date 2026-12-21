@@ -5,7 +5,7 @@
 */
 
 (function ($) {
-  $.fn.magnify = function (oOptions) {
+  $.fn.bpivbMagnify = function (oOptions) {
     // Default options
     oOptions = $.extend({
       'src': '',
@@ -39,6 +39,11 @@
         var sZoomSrc = oDataAttr['src'] || oOptions['src'] || $anchor.attr('href') || '';
         if (!sZoomSrc) return;
 
+        // Quotes, backslashes and line breaks in the address are escaped so it stays one CSS url().
+        var sBgUrl = 'url("' + sZoomSrc.replace(/["\\\n\r\f]/g, function (c) {
+          return '\\' + c.charCodeAt(0).toString(16) + ' ';
+        }) + '")';
+
         var $container,
           $lens,
           nImageWidth,
@@ -69,7 +74,7 @@
           // Hide the lens
           hideLens = function () {
             if ($lens.is(':visible')) $lens.fadeOut(oOptions['speed'], function () {
-              $html.removeClass('magnifying').trigger('magnifyend'); // Reset overflow-x
+              $html.removeClass('bpivb-magnifying').trigger('magnifyend'); // Reset overflow-x
             });
           },
           moveLens = function (e) {
@@ -95,7 +100,7 @@
             // x/y coordinates of the mouse pointer or touch point. This is the position of
             // .magnify relative to the document.
             //
-            // We deduct the positions of .magnify from the mouse or touch positions relative to
+            // We deduct the positions of .bpivb-magnify from the mouse or touch positions relative to
             // the document to get the mouse or touch positions relative to the container.
             nX = nPosX - oContainerOffset['left'],
               nY = (nPosY - oContainerOffset['top']) - oOptions['touchBottomOffset'];
@@ -103,7 +108,7 @@
             if (!$lens.is(':animated')) {
               if (nX > nBoundX && nX < nImageWidth - nBoundX && nY > nBoundY && nY < nImageHeight - nBoundY) {
                 if ($lens.is(':hidden')) {
-                  $html.addClass('magnifying').trigger('magnifystart'); // Hide overflow-x while zooming
+                  $html.addClass('bpivb-magnifying').trigger('magnifystart'); // Hide overflow-x while zooming
                   $lens.fadeIn(oOptions['speed']);
                 }
               } else {
@@ -114,8 +119,8 @@
               // Move the magnifying lens with the mouse
               var sBgPos = '';
               if (nMagnifiedWidth && nMagnifiedHeight) {
-                // Change the background position of .magnify-lens according to the position of
-                // the mouse over the .magnify-image image. This allows us to get the ratio of
+                // Change the background position of .bpivb-magnify-lens according to the position of
+                // the mouse over the .bpivb-magnify-image image. This allows us to get the ratio of
                 // the pixel under the mouse pointer with respect to the image and use that to
                 // position the large image inside the magnifying lens.
                 var nRatioX = -Math.round(nX / nImageWidth * nMagnifiedWidth - nLensWidth / 2),
@@ -180,17 +185,18 @@
             // Fix overlap bug at the edges during magnification
             $image.css('display', 'block');
             // Create container div if necessary
-            if (!$image.parent('.magnify').length) {
-              $image.wrap('<div class="magnify"></div>');
+            if (!$image.parent('.bpivb-magnify').length) {
+              $image.wrap('<div class="bpivb-magnify"></div>');
             }
-            $container = $image.parent('.magnify');
+            $container = $image.parent('.bpivb-magnify');
             // Create the magnifying lens div if necessary
-            if ($image.prev('.magnify-lens').length) {
-              $container.children('.magnify-lens').css('background-image', 'url(\'' + sZoomSrc + '\')');
+            if ($image.prev('.bpivb-magnify-lens').length) {
+              $container.children('.bpivb-magnify-lens').css('background-image', sBgUrl);
             } else {
-              $image.before('<div class="magnify-lens loading" style="background:url(\'' + sZoomSrc + '\') 0 0 no-repeat"></div>');
+              // Built as an element, not an HTML string, so a quote in the address cannot add attributes.
+              $image.before($('<div class="bpivb-magnify-lens loading"></div>').css('background', sBgUrl + ' 0 0 no-repeat'));
             }
-            $lens = $container.children('.magnify-lens');
+            $lens = $container.children('.bpivb-magnify-lens');
             // Remove the "Loading..." text
             $lens.removeClass('loading');
             // Cache dimensions and offsets for improved performance
@@ -303,7 +309,7 @@
         clearTimeout(nTimer);
         nTimer = setTimeout(function () {
           $that.destroy();
-          $that.magnify(oOptions);
+          $that.bpivbMagnify(oOptions);
         }, 100);
       };
 
@@ -315,9 +321,9 @@
     this.destroy = function () {
       this.each(function () {
         var $this = $(this),
-          $lens = $this.prev('div.magnify-lens'),
+          $lens = $this.prev('div.bpivb-magnify-lens'),
           sStyle = $this.data('originalStyle');
-        if ($this.parent('div.magnify').length && $lens.length) {
+        if ($this.parent('div.bpivb-magnify').length && $lens.length) {
           if (sStyle) $this.attr('style', sStyle);
           else $this.removeAttr('style');
           $this.unwrap();

@@ -31,10 +31,10 @@ const ImageMagnify = ({ attributes }) => {
     // তাহলে settings change হলে destroy + reinit দুটোই হবে
     if (viewerType === 'magnify') {
       const doc = document.querySelector('iframe[name="editor-canvas"]')?.contentWindow?.document || document;
-      const imgEle = doc.querySelector(`.magnify-${cId} img`) || document.querySelector(`.magnify-${cId} img`);
+      const imgEle = doc.querySelector(`.bpivb-magnify-${cId} img`) || document.querySelector(`.bpivb-magnify-${cId} img`);
 
       if (imgEle) {
-        const magnifyInstance = $(imgEle).magnify();
+        const magnifyInstance = $(imgEle).bpivbMagnify();
         setMagnifyEle(magnifyInstance);
       }
     }
@@ -42,7 +42,7 @@ const ImageMagnify = ({ attributes }) => {
 
   return (
     <div>
-      <div className={`magnify-${cId}`}>
+      <div className={`bpivb-magnify-${cId}`}>
         <img
           src={img?.url}
           alt={img?.title}

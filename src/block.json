@@ -179,10 +179,7 @@
   "editorScript": [
     "file:./index.js",
     "jquery",
-    "bpivb-panzoom",
-    "bpivb-magnify",
-    "wp-api",
-    "wp-util"
+    "bpivb-magnify"
   ],
   "editorStyle": [
     "file:./index.css",
@@ -196,7 +193,6 @@
   "viewScript": [
     "file:./Frontend/view.js",
     "jquery",
-    "bpivb-panzoom",
     "bpivb-magnify"
   ]
 }

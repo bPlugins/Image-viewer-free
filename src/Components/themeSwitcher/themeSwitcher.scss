@@ -3,7 +3,7 @@
 ================================= */
 
 /* Popover container */
-.bpl_theme_picker_popover {
+.bpivb-theme-picker_popover {
   padding: 16px;
   border-radius: 14px;
   background: #ffffff;
@@ -16,7 +16,7 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
 
-    .theme-card {
+    .bpivb-theme-card {
       cursor: pointer;
       border-radius: 12px;
       padding: 12px 10px 10px;
@@ -31,7 +31,7 @@
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
       }
 
-      &.active {
+      &.bpivb-active {
         border-color: #2563eb;
         background: linear-gradient(180deg, #f0f7ff, #ffffff);
         box-shadow:
@@ -39,7 +39,7 @@
           0 10px 22px rgba(37, 99, 235, 0.15);
       }
 
-      .theme-preview {
+      .bpivb-theme-preview {
         height: 40px;
         border-radius: 8px;
         background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
@@ -50,18 +50,18 @@
         padding: 8px;
         margin-bottom: 8px;
 
-        .preview-bar {
+        .bpivb-theme-bar {
           height: 6px;
           border-radius: 6px;
           background: #9ca3af;
           opacity: 0.9;
-          &.small {
+          &.bpivb-theme-bar-small {
             width: 65%;
           }
         }
       }
 
-      .theme-name {
+      .bpivb-theme-name {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -77,16 +77,16 @@
 
 // Viewer-type switcher, rendered into the block toolbar via <BlockControls>.
 //
-// Scoped on .bpl_theme_picker alone, never on .components-toolbar-group: ToolbarGroup
+// Scoped on .bpivb-theme-picker alone, never on .components-toolbar-group: ToolbarGroup
 // only emits that class when a ToolbarContext happens to be in scope and falls back to
 // the legacy .components-toolbar otherwise, so depending on it makes these rules
 // silently stop matching.
-.bpl_theme_picker {
-  .bpl_theme_picker-btn.components-button {
+.bpivb-theme-picker {
+  .bpivb-theme-picker-btn.components-button {
     white-space: nowrap;
 
     // Solid fill across the whole button, matching bpl-tools' primary blue.
-    &.active {
+    &.bpivb-active {
       background: #146EF5;
       color: #fff;
 
@@ -115,7 +115,7 @@
 // Keeps the group on a single row instead of wrapping to a second line and growing
 // taller than the rest of the toolbar. Both variants are listed so this beats the wrap
 // set by whichever container class ToolbarGroup ends up rendering.
-.bpl_theme_picker.components-toolbar-group,
-.bpl_theme_picker.components-toolbar {
+.bpivb-theme-picker.components-toolbar-group,
+.bpivb-theme-picker.components-toolbar {
   flex-wrap: nowrap;
 }

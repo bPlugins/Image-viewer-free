@@ -103,12 +103,10 @@ They make no requests on their own: the plans and features on the Pricing pages 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets`; shown in a new block until you pick an image).
 * [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/) 5 - MIT License (the 360° panorama view; bundled in `build`, loaded only on pages with a panorama).
-* [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; bundled at `assets/js/panzoom.min.js`).
+* [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; compiled into the block scripts).
 * jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
-* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
 * [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
-* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
 * [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -190,6 +188,11 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
+* Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.
+* Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.
+* Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.
+* Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.
+* Tweak: The old Freemius cleanup now runs once instead of on every admin page.
 
 = 1.1.3 - 1 December 2026 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
@@ -220,7 +223,6 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 = 1.0.9 - 4 July 2026 =
 * Admin Dashboard: Banner Update.
-* New Theme: Interactive Image Accordion.
 
 = 1.0.8 - 11 June 2026 =
 * Fixed XSS security vulnerability.
@@ -240,12 +242,11 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Removed block preview and added Theme Switcher.
 
 = 1.0.5 - 4 March 2026 =
-* Added hotspot annotation size and text elements.
+* Maintenance update.
 
 = 1.0.4 - 23 February 2026 =
 * Fixed the scroll wheel issue.
 * Fixed the image cropping issue.
-* Duplicate styles of hotspot annotation styles have been removed.
 
 
 = 1.0.2 - 17 April, 2025 =

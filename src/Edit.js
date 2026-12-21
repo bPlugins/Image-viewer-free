@@ -126,7 +126,7 @@ useEffect(() => {
 
         <div
           ref={mainArea}
-          className={`bpivbImageViewer ${overly ? "overly" : ""}`}
+          className={`bpivbImageViewer ${overly ? "bpivb-overly" : ""}`}
           onClick={() => setOverly(true)}
         >
           <Viewer

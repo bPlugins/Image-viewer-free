@@ -196,6 +196,11 @@ export const welcomeInfo = adminUrl => ({
       list: [
         'Tweak: Added an offers page to the plugin menu.',
         'Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.',
+        'Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.',
+        'Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.',
+        'Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.',
+        'Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.',
+        'Tweak: The old Freemius cleanup now runs once instead of on every admin page.',
       ],
     },
     {
@@ -249,7 +254,6 @@ export const welcomeInfo = adminUrl => ({
       version: '1.0.9',
       list: [
         'Admin Dashboard: Banner Update.',
-        'New Theme: Interactive Image Accordion',
       ],
     },
     {
@@ -281,12 +285,12 @@ export const welcomeInfo = adminUrl => ({
     {
       type: 'new',
       version: '1.0.5',
-      list: [' Added hotspot annotation size and text elements.'],
+      list: [' Maintenance update.'],
     },
     {
       type: 'update',
       version: '1.0.4',
-      list: [' Fixed the scroll wheel issue.', ' Fixed the image cropping issue.', ' Duplicate styles of hotspot annotation styles have been removed.'],
+      list: [' Fixed the scroll wheel issue.', ' Fixed the image cropping issue.'],
     },
     {
       type: 'new',

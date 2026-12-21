@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( is_admin() ) {
+if ( is_admin() && ! get_option( 'bpivb_sdk_entry_cleared' ) ) {
 	global $fs_active_plugins;
 	$bpivb_sdk_path = plugin_basename( BPIVB_PLUGIN_PATH . 'vendor/freemius-lite' );
 	$bpivb_fs       = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
@@ -22,5 +22,6 @@ if ( is_admin() ) {
 		}
 		update_option( 'fs_active_plugins', $bpivb_fs );
 	}
+	update_option( 'bpivb_sdk_entry_cleared', 1, false );
 	unset( $bpivb_sdk_path, $bpivb_fs );
 }

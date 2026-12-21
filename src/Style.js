@@ -5,8 +5,8 @@ const Style = ({ attributes: savedAttributes, id }) => {
 	const { width, height, magnify, zoom } = cssSafeAttributes(savedAttributes);
 
 	const mainEl = `#${id}`;
-	const magnifyp = `${mainEl} .magnify`;
-	const magnifyLens = `${magnifyp} .magnify-lens`;
+	const magnifyp = `${mainEl} .bpivb-magnify`;
+	const magnifyLens = `${magnifyp} .bpivb-magnify-lens`;
 	const bpivbImageViewer = `${mainEl} .bpivbImageViewer`;
 
 	//magnify Function

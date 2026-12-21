@@ -42,7 +42,7 @@ const Map = ({
     >
       <PanelBody
         className="bPlPanelBody"
-        title={sprintf(__("Area-%d ", "image-viewer"), activeIndex + 1)}
+        title={sprintf(/* translators: %d: number of the map area. */ __("Area-%d ", "image-viewer"), activeIndex + 1)}
         initialOpen={false}
       >
         <Spacer />

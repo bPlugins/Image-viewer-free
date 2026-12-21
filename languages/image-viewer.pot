@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: All In One Image Viewer 1.1.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-iv\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/image-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -737,6 +737,7 @@ msgstr ""
 msgid "Maps Options"
 msgstr ""
 
+#. translators: %d: number of the map area.
 #: build/index.js
 msgid "Area-%d "
 msgstr ""
