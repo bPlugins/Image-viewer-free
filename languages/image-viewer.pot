@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: All In One Image Viewer 1.1.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iv-scratch\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/Image-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T03:40:43+00:00\n"
+"POT-Creation-Date: 2026-12-22T03:48:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -483,6 +483,138 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Added an offers page to the plugin menu."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The old Freemius cleanup now runs once instead of on every admin page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Admin UI styling enhancements and maintenance updates."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Compatibility verification with the latest WordPress releases."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Four ready-made sections, one for each viewer type: Zoom, Magnify, Image Map and 360° Rotation."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: The 360° panorama showed nothing to visitors on a published page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: The bundled 360° panorama tour section was blank."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: The panorama placeholder was almost all sky."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: The panorama tour section had its control bar switched off and sat at content width."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: The block now has a working preview in the inserter."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: Placeholder images are drawn inline, so they never 404 and add no outbound request."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: Block styles could load from cache after an update: stylesheets now version with the build."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed: Theme switcher alignment inside the block toolbar."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: Plugin data cleanup on delete now runs through a dedicated uninstall handler."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: Shortcodes now preview unpublished viewers for editors, and the list table flags a shortcode that is not live yet."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: Clearer shortcode messages for a missing or wrong ID, shown to editors only."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Admin Dashboard: Banner Update."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed XSS security vulnerability."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved i18n translations and labels."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Resolved namespace conflicts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Code cleanup and performance improvements."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed caching-related performance issues."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Admin dashboard improvements."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Updated API version for improved performance and compatibility."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved notice modal UI with a new modern design style."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed naming consistency issues across the plugin for improved clarity and uniform structure."
 msgstr ""
 
 #: build/admin/dashboard.js
