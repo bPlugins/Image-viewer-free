@@ -42,6 +42,7 @@ class bpivbFreePlugin
 
             wp_enqueue_style('bpivb-admin-post-style', BPIVB_DIR . 'build/admin-post.css', [], $postAsset['version']);
             wp_enqueue_script('bpivb-admin-post-script', BPIVB_DIR . 'build/admin-post.js', $postAsset['dependencies'], $postAsset['version'],  true);
+            wp_set_script_translations('bpivb-admin-post-script', 'image-viewer', plugin_dir_path(dirname(__FILE__)) . 'languages');
         }
     }
 
