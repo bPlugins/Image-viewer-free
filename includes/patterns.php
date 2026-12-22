@@ -350,12 +350,12 @@ function bpivb_register_patterns() {
 					'viewerType' => 'map',
 					'img'        => array( 'id' => null, 'url' => $plan, 'alt' => __( 'Floor plan of the building', 'image-viewer' ), 'title' => '' ),
 					'width'      => '100%',
-					'height'     => '520px',
+					'height'     => 'auto',
 					'maps'       => array(
-						bpivb_pattern_hotspot( 60, 60, 240, 200, __( 'Studio', 'image-viewer' ) ),
-						bpivb_pattern_hotspot( 340, 60, 300, 200, __( 'Workshop', 'image-viewer' ) ),
-						bpivb_pattern_hotspot( 60, 300, 280, 170, __( 'Gallery', 'image-viewer' ) ),
-						bpivb_pattern_hotspot( 380, 300, 260, 170, __( 'Café', 'image-viewer' ) ),
+						bpivb_pattern_hotspot( 3, 6, 33, 51, __( 'Studio', 'image-viewer' ) ),
+						bpivb_pattern_hotspot( 37, 6, 60, 51, __( 'Workshop', 'image-viewer' ) ),
+						bpivb_pattern_hotspot( 3, 57, 63, 37, __( 'Gallery', 'image-viewer' ) ),
+						bpivb_pattern_hotspot( 67, 57, 30, 37, __( 'Café', 'image-viewer' ) ),
 					),
 				)
 			),

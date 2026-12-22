@@ -10,6 +10,7 @@ import {
 } from "@wordpress/components";
 import { __, sprintf } from "@wordpress/i18n";
 import { targetShape } from "../../../utils/options";
+import { isPixelMaps } from "../../../utils/mapUnit";
 import { ColorControl } from "../../../../../bpl-tools/Components";
 
 //device
@@ -33,6 +34,11 @@ const Map = ({
     mapBorder,
     mapShow,
   } = maps[activeIndex] || {};
+  const pixel = isPixelMaps(maps);
+  const max = pixel ? undefined : 100;
+  // Kept within the image, so a typed number never turns the block into a pixel one.
+  const updateSize = (val, key) =>
+    updateItem(activeIndex, pixel ? parseFloat(val) : Math.min(parseFloat(val), 100), key);
 
   return (
     <PanelBody
@@ -128,47 +134,51 @@ const Map = ({
         />
 
         <NumberControl
-          label={__("Width (%)", "image-viewer")}
+          label={pixel ? __("Width (px)", "image-viewer") : __("Width (%)", "image-viewer")}
           labelPosition="side"
           className="mt10"
           min={0}
-          max={100}
+          max={max}
           value={mapWidth}
-          onChange={(val) => updateItem(activeIndex, parseFloat(val), "width")}
-          help={__(
-            "Percent of the image's own width/height — not pixels — so the hotspot stays aligned with the image at any screen size.",
-            "image-viewer",
-          )}
+          onChange={(val) => updateSize(val, "width")}
+          help={
+            pixel
+              ? __("This block was made with an older version, so its areas are in pixels.", "image-viewer")
+              : __(
+                  "Percent of the image's own width/height — not pixels — so the hotspot stays aligned with the image at any screen size.",
+                  "image-viewer",
+                )
+          }
         />
 
         <NumberControl
-          label={__("Height (%)", "image-viewer")}
+          label={pixel ? __("Height (px)", "image-viewer") : __("Height (%)", "image-viewer")}
           labelPosition="side"
           className="mt10"
           min={0}
-          max={100}
+          max={max}
           value={mapHeight}
-          onChange={(val) => updateItem(activeIndex, parseFloat(val), "height")}
+          onChange={(val) => updateSize(val, "height")}
         />
 
         <NumberControl
-          label={__("Top (%)", "image-viewer")}
+          label={pixel ? __("Top (px)", "image-viewer") : __("Top (%)", "image-viewer")}
           labelPosition="side"
           className="mt10"
           min={0}
-          max={100}
+          max={max}
           value={top}
-          onChange={(val) => updateItem(activeIndex, parseFloat(val), "top")}
+          onChange={(val) => updateSize(val, "top")}
         />
 
         <NumberControl
-          label={__("Left (%)", "image-viewer")}
+          label={pixel ? __("Left (px)", "image-viewer") : __("Left (%)", "image-viewer")}
           labelPosition="side"
           className="mt10"
           min={0}
-          max={100}
+          max={max}
           value={left}
-          onChange={(val) => updateItem(activeIndex, parseFloat(val), "left")}
+          onChange={(val) => updateSize(val, "left")}
         />
 
         <div className="itemAction bsbButtonArea mt20">

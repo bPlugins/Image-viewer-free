@@ -33,7 +33,7 @@ const clampBox = ({ top, left, width, height }) => {
   return { top: t, left: l, width: w, height: h };
 };
 
-const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20 }, bgColor = '', shape, mapBorder, onChange = () => {}, ...props }) => {
+const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20 }, bgColor = '', shape, mapBorder, pixel = false, onChange = () => {}, ...props }) => {
   const resizable = useRef(null);
   const resizeHandle = useRef(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
@@ -57,22 +57,25 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
   const cw = containerSize.width || 0;
   const ch = containerSize.height || 0;
 
-  const clampedValue = clampBox(value);
+  // Old pixel hotspots are used as they are, see utils/mapUnit.js.
+  const clampedValue = pixel ? value : clampBox(value);
+  const scaleX = pixel ? 1 : cw / 100;
+  const scaleY = pixel ? 1 : ch / 100;
   const box =
     liveBox || {
-      left: (clampedValue.left / 100) * cw,
-      top: (clampedValue.top / 100) * ch,
-      width: (clampedValue.width / 100) * cw,
-      height: (clampedValue.height / 100) * ch,
+      left: clampedValue.left * scaleX,
+      top: clampedValue.top * scaleY,
+      width: clampedValue.width * scaleX,
+      height: clampedValue.height * scaleY,
     };
 
   const commit = px => {
     if (!cw || !ch) return;
     onChange({
-      left: round2((px.left / cw) * 100),
-      top: round2((px.top / ch) * 100),
-      width: round2((px.width / cw) * 100),
-      height: round2((px.height / ch) * 100),
+      left: round2(px.left / scaleX),
+      top: round2(px.top / scaleY),
+      width: round2(px.width / scaleX),
+      height: round2(px.height / scaleY),
     });
   };
 

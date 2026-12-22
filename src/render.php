@@ -18,6 +18,19 @@
   // Hotspot links become real <a href> on the page, so only web URLs pass.
   // The stored block content stays as it is.
   if ( ! empty( $bpivb_attributes['maps'] ) && is_array( $bpivb_attributes['maps'] ) ) {
+    // An area nobody has moved, linked or shown is only the editor's starting box.
+    $bpivb_attributes['maps'] = array_values( array_filter( $bpivb_attributes['maps'], static function ( $map ) {
+      if ( ! is_array( $map ) || ! empty( $map['mapShow'] ) || ! in_array( $map['link'] ?? '', array( '', 'https://bplugins.com/' ), true ) ) {
+        return true;
+      }
+      foreach ( array( 'top', 'left', 'width', 'height' ) as $key ) {
+        if ( 100.0 !== (float) ( $map[ $key ] ?? 0 ) ) {
+          return true;
+        }
+      }
+      return false;
+    } ) );
+
     foreach ( $bpivb_attributes['maps'] as $bpivb_i => $bpivb_map ) {
       if ( is_array( $bpivb_map ) && isset( $bpivb_map['link'] ) && is_string( $bpivb_map['link'] ) ) {
         $bpivb_attributes['maps'][ $bpivb_i ]['link'] = esc_url_raw( $bpivb_map['link'], array( 'http', 'https', 'mailto', 'tel' ) );

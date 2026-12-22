@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isPixelMaps } from "../utils/mapUnit";
 
 // Visually hides the map areas' description text from sighted users while
 // keeping it in the DOM (not display:none, which most screen readers skip)
@@ -19,10 +20,8 @@ const visuallyHiddenStyle = {
 };
 
 // top/left/width/height are percentages (0-100) of the image's rendered
-// box (see ResizableDragable.js for why). Clamp defensively so a hotspot
-// never renders outside the image — including the block.json factory
-// default (100/100/100/100), which as a percentage would otherwise sit
-// entirely past the bottom-right corner until the editor repositions it.
+// box (see ResizableDragable.js for why). Clamp so a hotspot never renders
+// outside the image. Old pixel hotspots are drawn as saved.
 const clampBox = ({ top, left, width, height }) => {
   const w = Math.min(Math.max(width, 0), 100);
   const h = Math.min(Math.max(height, 0), 100);
@@ -37,6 +36,9 @@ const ImageMapFront = ({ attributes }) => {
   // instantly via React state — the native `title` attribute only shows
   // after the browser's own ~1s hover delay, which is what this replaces.
   const [activeIndex, setActiveIndex] = useState(null);
+  const pixel = isPixelMaps(maps);
+  const unit = pixel ? "px" : "%";
+  const boxOf = pixel ? (map) => map : clampBox;
 
   const getShapeStyle = (shape) => {
     switch (shape) {
@@ -73,12 +75,12 @@ const ImageMapFront = ({ attributes }) => {
           "Show Map Area On Frontend" is on; transparent otherwise. */}
       {maps.map((map, index) => {
         const { link, title, target, mapColor, mapBorder, shape, mapShow } = map;
-        const { top, left, width, height } = clampBox(map);
+        const { top, left, width, height } = boxOf(map);
         const descId = `bpivb-map-area-desc-${cId}-${index}`;
         return (
           <a
             key={"hotspot-" + index}
-            href={link}
+            href={link || undefined}
             target={target}
             rel={target === "_blank" ? "noopener noreferrer" : undefined}
             aria-label={title}
@@ -89,10 +91,10 @@ const ImageMapFront = ({ attributes }) => {
             onBlur={() => setActiveIndex(null)}
             style={{
               position: "absolute",
-              top: top + "%",
-              left: left + "%",
-              width: width + "%",
-              height: height + "%",
+              top: top + unit,
+              left: left + unit,
+              width: width + unit,
+              height: height + unit,
               display: "block",
               outline: "none",
               zIndex: 20,
@@ -114,14 +116,14 @@ const ImageMapFront = ({ attributes }) => {
       {maps.map((map, index) => {
         const { mapShow } = map;
         if (mapShow) return null;
-        const { top, left, width, height } = clampBox(map);
+        const { top, left, width, height } = boxOf(map);
         return (
           <span
             key={"marker-" + index}
             className="bpivbMapMarker"
             style={{
-              top: `calc(${top}% + ${height / 2}%)`,
-              left: `calc(${left}% + ${width / 2}%)`,
+              top: `calc(${top}${unit} + ${height / 2}${unit})`,
+              left: `calc(${left}${unit} + ${width / 2}${unit})`,
             }}
           >
             <span className="bpivbMapMarkerPulse"></span>
@@ -137,7 +139,7 @@ const ImageMapFront = ({ attributes }) => {
       {maps.map((map, index) => {
         const { title } = map;
         if (!title) return null;
-        const { top, left } = clampBox(map);
+        const { top, left } = boxOf(map);
         const isActive = activeIndex === index;
         return (
           <span
@@ -148,8 +150,8 @@ const ImageMapFront = ({ attributes }) => {
               isActive
                 ? {
                     position: "absolute",
-                    top: top + "%",
-                    left: left + "%",
+                    top: top + unit,
+                    left: left + unit,
                     transform: "translateY(-100%) translateY(-6px)",
                     background: "rgba(0,0,0,0.85)",
                     color: "#fff",

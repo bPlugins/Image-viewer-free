@@ -186,6 +186,8 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Changelog ==
 
 = 1.1.4 - 2 December 2026 =
+* Fix: A new image map no longer links the whole image to bplugins.com before an area is set.
+* Fix: Image map areas made with version 1.0.12 or older show in their saved place again.
 * Tweak: Added an offers page to the plugin menu.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.

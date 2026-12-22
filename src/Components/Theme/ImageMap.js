@@ -1,7 +1,9 @@
 import ResizableDraggable from "./ResizableDragable";
+import { isPixelMaps } from "../../utils/mapUnit";
 
 const ImageMap = ({attributes,setActiveIndex,updateItem}) => {
   const { maps, img } = attributes;
+  const pixel = isPixelMaps(maps);
   return (
   <div className="bpivbImageMap">
       <img src={img?.url} alt={img?.title} />
@@ -9,6 +11,7 @@ const ImageMap = ({attributes,setActiveIndex,updateItem}) => {
         return (
           <ResizableDraggable
             key={index}
+            pixel={pixel}
             bgColor={image?.mapColor}
             shape={image?.shape}
             mapBorder={image?.mapBorder}

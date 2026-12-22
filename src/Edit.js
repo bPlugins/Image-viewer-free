@@ -6,6 +6,7 @@ import { tabController } from "../../bpl-tools/utils/functions";
 import Style from "./Style";
 import Viewer from "./Viewer";
 import ClipBoard from "./admin/ClipBoard/shortCodeUI/ShortcodeCopy";
+import { isPixelMaps } from "./utils/mapUnit";
 import Settings from "./Components/Settings/Settings";
 
 const Edit = (props) => {
@@ -25,9 +26,13 @@ const Edit = (props) => {
   const [overly, setOverly] = useState(false);
   const mainArea = useRef();
 
-  const addPosition = () => {
+  const setMaps = (next) =>
     setAttributes({
-      maps: [
+      maps: isPixelMaps(maps) ? next.map((map) => ({ ...map, unit: "px" })) : next,
+    });
+
+  const addPosition = () => {
+    setMaps([
         ...maps,
         {
           mapColor: "#ddd6",
@@ -41,18 +46,17 @@ const Edit = (props) => {
           width: 100,
           height: 100,
           shape: "rect",
-          link: "https://bplugins.com/",
-          title: "bPlugins",
+          link: "",
+          title: "",
           target: "_blank",
         },
-      ],
-    });
+    ]);
   };
 
   const removePosition = (index) => {
     const remove = [...maps];
     remove.splice(index, 1);
-    setAttributes({ maps: remove });
+    setMaps(remove);
     setActiveIndex(0 === activeIndex ? 0 : activeIndex - 1);
   };
 
@@ -64,7 +68,7 @@ const Edit = (props) => {
         draft[index] = val;
       }
     });
-    setAttributes({ maps: newItem });
+    setMaps(newItem);
   };
 
 useEffect(() => {
