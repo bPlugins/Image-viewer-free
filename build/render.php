@@ -32,8 +32,11 @@
     } ) );
 
     foreach ( $bpivb_attributes['maps'] as $bpivb_i => $bpivb_map ) {
-      if ( is_array( $bpivb_map ) && isset( $bpivb_map['link'] ) && is_string( $bpivb_map['link'] ) ) {
-        $bpivb_attributes['maps'][ $bpivb_i ]['link'] = esc_url_raw( $bpivb_map['link'], array( 'http', 'https', 'mailto', 'tel' ) );
+      if ( is_array( $bpivb_map ) && isset( $bpivb_map['link'] ) ) {
+        // Anything but text is dropped, or the browser would turn it into a URL.
+        $bpivb_attributes['maps'][ $bpivb_i ]['link'] = is_string( $bpivb_map['link'] )
+          ? esc_url_raw( $bpivb_map['link'], array( 'http', 'https', 'mailto', 'tel' ) )
+          : '';
       }
     }
   }
