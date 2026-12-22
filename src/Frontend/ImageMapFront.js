@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { isPixelMaps } from "../utils/mapUnit";
 import { safeLink } from "../utils/safeLink";
+import { safeBorder, safeStyle } from "../utils/safeStyle";
 
 // Visually hides the map areas' description text from sighted users while
 // keeping it in the DOM (not display:none, which most screen readers skip)
@@ -99,10 +100,8 @@ const ImageMapFront = ({ attributes }) => {
               display: "block",
               outline: "none",
               zIndex: 20,
-              background: mapShow ? mapColor : "transparent",
-              border: mapShow
-                ? `${mapBorder?.width} ${mapBorder?.style} ${mapBorder?.color}`
-                : "none",
+              background: mapShow ? safeStyle(mapColor) : "transparent",
+              border: mapShow ? safeBorder(mapBorder) : "none",
               ...(mapShow ? getShapeStyle(shape) : {}),
             }}
           ></a>

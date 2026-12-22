@@ -193,6 +193,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Tweak: The dashboard menu stays in one row on laptop screens.
 * Tweak: Removed unused styles.
 * Tweak: Updated the Immer library to 11.2.16.
+* Security: Map area colors and borders can no longer load files from other sites.
 
 = 1.1.4 - 2 December 2026 =
 * Fix: A new image map no longer links the whole image to bplugins.com before an area is set.

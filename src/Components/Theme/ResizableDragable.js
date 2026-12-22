@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { safeBorder, safeStyle } from '../../utils/safeStyle';
 
 // `value`'s top/left/width/height are *percentages* (0-100) of the parent
 // container (.bpivbImageMap, which always matches the image's rendered
@@ -198,8 +199,8 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
         width: box.width,
         height: box.height,
         zIndex: '99',
-        border: `${mapBorder?.width} ${mapBorder?.style} ${mapBorder?.color}`,
-        background: bgColor,
+        border: safeBorder(mapBorder),
+        background: safeStyle(bgColor),
         left: box.left + 'px',
         top: box.top + 'px',
         ...getShapeStyle(shape),
