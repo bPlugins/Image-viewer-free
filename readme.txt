@@ -81,7 +81,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 
 ###  How to use
 - First, install the All In One Image Viewer plugin.
-- Add the Image viewer block from the block category called "Widgets" in the Gutenberg editor.
+- Add the Image viewer block from the block category called "Image Viewer" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -92,7 +92,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image once per view so the browser can draw it. Only the image address you entered is requested; no site or visitor data is sent. Images from your Media Library are not fetched this way.
+* When the 360° panorama view uses an image from another website, your server downloads that image and keeps a copy for 12 hours so the browser can draw it. Only the image address you entered is requested; no site or visitor data is sent. Images from your Media Library are not fetched this way.
 
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
@@ -140,7 +140,7 @@ Build tools used: webpack through @wordpress/scripts.
 = Download & Upload: =
 1. Download the **Image viewer** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`imager-viewer.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`image-viewer.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 = Manually: =
@@ -155,7 +155,7 @@ Yes. Image viewer is a completely free Gutenberg block plugin - every viewer mod
 
 = Is there a paid version? =
 
-No. Nothing in this plugin is locked or limited. Any paid plan from bPlugins is a separate plugin, and this one works fully without it.
+Yes, as a separate Pro plugin. Nothing in this free one is locked or limited, and it works fully without Pro.
 
 = Does it work with any WordPress theme? =
 
@@ -185,10 +185,18 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
+= 1.1.5 =
+* Security: Image map links accept only web, email and phone addresses.
+* Fix: Switching the viewer type to Map keeps the areas you already drew.
+* Fix: Deleting the plugin with data removal on now removes trashed viewers too.
+* Fix: More editor and shortcode texts can be translated.
+* Tweak: The dashboard menu stays in one row on laptop screens.
+* Tweak: Removed unused styles.
+* Tweak: Updated the Immer library to 11.2.16.
+
 = 1.1.4 - 2 December 2026 =
 * Fix: A new image map no longer links the whole image to bplugins.com before an area is set.
 * Fix: Image map areas made with version 1.0.12 or older show in their saved place again.
-* Tweak: Added an offers page to the plugin menu.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.
 * Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.
@@ -264,4 +272,4 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Upgrade Notice ==
 
 = 1.1.4 =
-Removes the bundled Freemius SDK, so there is no opt-in screen, and adds an offers page.
+Removes the bundled Freemius SDK, so there is no opt-in screen.

@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useEffect, useRef, useState } from "react";
 import { zoomInt } from "../../utils/functions";
 
@@ -213,7 +214,7 @@ const ZoomImage = ({ attributes }) => {
             : { width: "100%", height: "100%" }
         }
       >
-        <img src={img?.url} alt={img?.title || "Zoomable image"} />
+        <img src={img?.url} alt={img?.title || __("Zoomable image", "image-viewer")} />
       </div>
     </div>
   );

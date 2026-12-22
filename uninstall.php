@@ -33,7 +33,8 @@ foreach ( get_plugins() as $bpivb_file => $bpivb_data ) {
 // 1. Delete all 'bpivb' custom post type posts and their meta/revisions.
 $bpivb_post_ids = get_posts( array(
     'post_type'   => 'bpivb',
-    'post_status' => 'any',
+    // 'any' alone leaves out trashed and auto-draft viewers.
+    'post_status' => array_values( get_post_stati() ),
     'numberposts' => -1,
     'fields'      => 'ids',
 ) );

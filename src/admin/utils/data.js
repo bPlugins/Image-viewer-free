@@ -194,7 +194,6 @@ export const welcomeInfo = adminUrl => ({
       version: '1.1.4',
       type: 'update',
       list: [
-        __('Tweak: Added an offers page to the plugin menu.', "image-viewer"),
         __('Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.', "image-viewer"),
         __('Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.', "image-viewer"),
         __('Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.', "image-viewer"),

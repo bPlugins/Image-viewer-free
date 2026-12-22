@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import ZoomImage from "../Components/Theme/ZoomImage";
 import ImageMagnify from "../Components/Theme/ImageMagnify";
 import ImagePano from "../Components/Theme/ImagePano";
@@ -20,7 +21,7 @@ const Viewer = ({ attributes: saved, clientId, imageMapEle }) => {
   if (SelectedComponent) {
     return <SelectedComponent attributes={attributes} clientId={clientId} imageMapEle={imageMapEle} />;
   }
-  return <p>No viewer found for type: {viewerType}</p>;
+  return <p>{__("No viewer found for type:", "image-viewer")} {viewerType}</p>;
 };
 
 export default Viewer;

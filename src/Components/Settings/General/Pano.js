@@ -12,7 +12,7 @@ const Pano = ({ attributes, setAttributes }) => {
     >
       <ToggleControl
         className="mt20"
-        label="Auto Rotate"
+        label={__("Auto Rotate", "image-viewer")}
         checked={autoRotate}
         onChange={(val) => setAttributes({ autoRotate: val })}
         __nextHasNoMarginBottom={true}
@@ -34,7 +34,7 @@ const Pano = ({ attributes, setAttributes }) => {
 
       <ToggleControl
         className="mt20"
-        label="Hide Control"
+        label={__("Hide Control", "image-viewer")}
         checked={hideControl}
         onChange={(val) => setAttributes({ hideControl: val })}
         __nextHasNoMarginBottom={true}

@@ -65,7 +65,7 @@ const scopeBplToolsStyles = {
 // bpl-tools styles for controls this plugin never renders (media area, popovers, url
 // input, rate box, video modal, demos gallery). Only selectors with these names are dropped.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpTooltip|bPlBtnGroup|bPlTabPanel\.(?:mini|small))(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlTabPanel\.(?:mini|small))(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -75,6 +75,15 @@ const dropUnusedBplStyles = {
     } else if (kept.length !== rule.selectors.length) {
       rule.selectors = kept;
     }
+  },
+  // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
+  // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
+  AtRule: {
+    container: (atRule) => {
+      if (atRule.params === "(max-width: 1350px)") {
+        atRule.params = "(max-width: 920px)";
+      }
+    },
   },
 };
 

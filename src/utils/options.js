@@ -21,24 +21,24 @@ export const zoomContainOpt = [
 //Top menu ThemePreview Option
 export const themePreview = [
   {
-    label: "Zoom",
+    label: __("Zoom", "image-viewer"),
     value: "zoom",
-    tooltip: "Zoom",
+    tooltip: __("Zoom", "image-viewer"),
   },
   {
-    label: "Magnify",
+    label: __("Magnify", "image-viewer"),
     value: "magnify",
-    tooltip: "Magnify",
+    tooltip: __("Magnify", "image-viewer"),
   },
   {
-    label: "Map",
+    label: __("Map", "image-viewer"),
     value: "map",
-    tooltip: "Map",
+    tooltip: __("Map", "image-viewer"),
   },
   {
-    label: "Pano or Rotation",
+    label: __("Pano or Rotation", "image-viewer"),
     value: "pano",
-    tooltip: "Pano or Rotation",
+    tooltip: __("Pano or Rotation", "image-viewer"),
   },
 ];
 
@@ -80,25 +80,6 @@ export const allStyles = {
     limitBounds: true,
     height: 200,
   },
-  maps: [
-    {
-      mapColor: '#ddd6',
-      mapBorder: {
-        color: '#080714e0',
-        width: '0px',
-        style: 'solid',
-      },
-      mapShow: false,
-      top: 100,
-      left: 100,
-      width: 100,
-      height: 100,
-      shape: 'rect',
-      link: 'https://bplugins.com/',
-      title: 'bPlugins',
-      target: '_blank',
-    },
-  ],
   width: '100%',
   height: '320px',
   autoRotate: true,

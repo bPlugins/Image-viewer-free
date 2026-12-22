@@ -291,10 +291,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
       },
     });
   } else if (newStyle === "map") {
-    setAttributes({
-      viewerType: newStyle,
-      maps: allStyles?.maps,
-    });
+    setAttributes({ viewerType: newStyle });
   } else if (newStyle === "pano") {
     setAttributes({
       viewerType: newStyle,
