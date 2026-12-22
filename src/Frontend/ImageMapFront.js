@@ -83,7 +83,7 @@ const ImageMapFront = ({ attributes }) => {
           <a
             key={"hotspot-" + index}
             href={safeLink(link)}
-            target={target}
+            target={target === "_blank" ? "_blank" : undefined}
             rel={target === "_blank" ? "noopener noreferrer" : undefined}
             aria-label={title}
             aria-describedby={title ? descId : undefined}

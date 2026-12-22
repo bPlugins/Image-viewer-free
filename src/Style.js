@@ -1,10 +1,11 @@
 import { sanitizeStyleTag } from './utils/sanitizeStyleTag';
 import { cssSafeAttributes } from './utils/cssSafeAttributes';
+import { cssSafeId } from './utils/cssSafeId';
 
 const Style = ({ attributes: savedAttributes, id }) => {
 	const { width, height, magnify, zoom } = cssSafeAttributes(savedAttributes);
 
-	const mainEl = `#${id}`;
+	const mainEl = `#${cssSafeId(id)}`;
 	const magnifyp = `${mainEl} .bpivb-magnify`;
 	const magnifyLens = `${magnifyp} .bpivb-magnify-lens`;
 	const bpivbImageViewer = `${mainEl} .bpivbImageViewer`;

@@ -186,6 +186,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Changelog ==
 
 = 1.1.5 =
+* Security: Text typed into block markup can no longer add its own CSS to the page, and map areas open only in the same or a new tab.
 * Security: Image map links accept only web, email and phone addresses.
 * Fix: Switching the viewer type to Map keeps the areas you already drew.
 * Fix: Deleting the plugin with data removal on now removes trashed viewers too.
