@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { isPixelMaps } from "../utils/mapUnit";
+import { safeLink } from "../utils/safeLink";
 
 // Visually hides the map areas' description text from sighted users while
 // keeping it in the DOM (not display:none, which most screen readers skip)
@@ -80,7 +81,7 @@ const ImageMapFront = ({ attributes }) => {
         return (
           <a
             key={"hotspot-" + index}
-            href={link || undefined}
+            href={safeLink(link)}
             target={target}
             rel={target === "_blank" ? "noopener noreferrer" : undefined}
             aria-label={title}
