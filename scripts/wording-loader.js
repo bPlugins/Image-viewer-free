@@ -14,13 +14,10 @@ const REPLACEMENTS = {
 	"Unlock Now": "See Pro",
 	" Upgrade or downgrade any time.": "",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
-	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
-	// Pricing tab (a bare #pricing never matched a route of the hash router).
-	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",
-	"{isPremium && crownIcon}": "",
+	// The upgrade links go to the Pricing tab (a bare #pricing never matched a
+	// route of the hash router).
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
-	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
 	"href='#pricing'": "href='#/pricing'",
 };
 

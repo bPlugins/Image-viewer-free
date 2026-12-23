@@ -164,5 +164,6 @@ const out = entries.map((entry) => {
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n'));
+// wp-cli takes the folder name for the bugs address, which is not always the slug.
+fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n').replace(/(support\/plugin\/)[^\\"]+/, '$1' + name));
 console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped');

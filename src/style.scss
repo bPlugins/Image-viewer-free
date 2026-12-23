@@ -1,16 +1,6 @@
 /* stylelint-disable CssSyntaxError */
 $primaryColor: #4527a4;
 
-// Common CSS
-html {
-	scroll-behavior: smooth;
-}
-
-// Dashicon, only inside this block
-.wp-block-bpivb-image-viewer-directory .dashicons {
-	font-family: dashicons !important;
-}
-
 // Block Directory
 .wp-block-bpivb-image-viewer-directory {
 	* {

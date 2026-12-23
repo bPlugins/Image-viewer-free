@@ -300,7 +300,6 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
       autoRotate: allStyles?.autoRotate || true,
       rotateSpeed: allStyles?.rotateSpeed || 2,
       hideControl: allStyles?.hideControl || true,
-      autoPlay: allStyles?.autoPlay || true,
     });
   }
 };

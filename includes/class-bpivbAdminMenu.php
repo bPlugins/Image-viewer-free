@@ -9,29 +9,25 @@ class bpivbFreeAdminMenu {
 //constructor
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'bpivb_AdminMenu_Create' ] );
-		add_action( 'admin_head', [ $this, 'bpivb_highlightHelpDemoMenu' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'bpivb_highlightHelpDemoMenu' ] );
 	}
 
 
 	/**
 	 * Color the "Help & Demos" submenu link so it stands out in the sidebar, the same
-	 * treatment Image Gallery and Testimonials Block give theirs. One inline <style>
-	 * since the sidebar persists across every admin screen.
+	 * treatment Image Gallery and Testimonials Block give theirs. Added on every admin
+	 * screen since the sidebar is on every one.
 	 */
-	function bpivb_highlightHelpDemoMenu() { ?>
-		<style>
-			#adminmenu a[href$="page=image_viewer_block"],
-			#adminmenu a[href$="page=image_viewer_block"] *,
-			#adminmenu a[href$="page=image_viewer_block"]:hover,
-			#adminmenu a[href$="page=image_viewer_block"]:hover *,
-			#adminmenu a[href$="page=image_viewer_block"]:focus,
-			#adminmenu a[href$="page=image_viewer_block"]:focus *,
-			#adminmenu li.current a[href$="page=image_viewer_block"],
-			#adminmenu li.current a[href$="page=image_viewer_block"] * {
-				color: #f18500 !important;
-			}
-		</style>
-	<?php }
+	function bpivb_highlightHelpDemoMenu() {
+		$link = '#adminmenu a[href$="page=image_viewer_block"]';
+		$css  = "$link, $link *, $link:hover, $link:hover *, $link:focus, $link:focus *, "
+			. '#adminmenu li.current a[href$="page=image_viewer_block"], '
+			. '#adminmenu li.current a[href$="page=image_viewer_block"] * { color: #f18500 !important; }';
+
+		wp_register_style( 'bpivb-admin-menu', false, [], BPIVB_PLUGIN_VERSION );
+		wp_enqueue_style( 'bpivb-admin-menu' );
+		wp_add_inline_style( 'bpivb-admin-menu', $css );
+	}
 
 //admin menu and submenu create function
 public function bpivb_AdminMenu_Create() {

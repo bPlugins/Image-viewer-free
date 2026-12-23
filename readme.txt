@@ -92,21 +92,22 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image and keeps a copy for 12 hours so the browser can draw it. Only the image address you entered is requested; no site or visitor data is sent. Images from your Media Library are not fetched this way.
+* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. The request uses WordPress's usual user agent, which includes your site address. If your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* The other viewer modes load an image from another website directly in the visitor's browser.
 
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
-* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Live demos** (`https://bblockswp.com`): only when you click **View Demos** on the Welcome tab or a demo card on the **Demos** tab. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
-* Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets`; shown in a new block until you pick an image).
+* Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets` of the GitHub repository; shown in a new block until you pick an image).
 * [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/) 5 - MIT License (the 360° panorama view; bundled in `build`, loaded only on pages with a panorama).
 * [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; compiled into the block scripts).
 * jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
 * [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
-* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -123,7 +124,7 @@ The production files in the `build/` folder are generated from the `src/` folder
 
 To build them yourself:
 
-1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.4`
+1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.5`
 2. Clone bpl-tools next to it and check out its tag: `git checkout v3.1.2`. Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -186,18 +187,18 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Changelog ==
 
 = 1.1.5 =
+* Security: The panorama image proxy signs images only for published content, and without a signature only editors and administrators can use it.
+* Fix: The plugin no longer keeps unused panorama cache rows in the database.
+* Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks.
+* Tweak: Updated Immer, Panzoom and React Router.
 * Security: Text typed into block markup can no longer add its own CSS to the page, and map areas open only in the same or a new tab.
 * Security: Image map links accept only web, email and phone addresses.
 * Fix: Switching the viewer type to Map keeps the areas you already drew.
 * Fix: Deleting the plugin with data removal on now removes trashed viewers too.
 * Fix: More editor and shortcode texts can be translated.
 * Tweak: The dashboard menu stays in one row on laptop screens.
-* Tweak: Removed unused styles.
-* Tweak: Updated the Immer library to 11.2.16.
 * Security: Map area colors and borders can no longer load files from other sites.
 * Tweak: Removed unused font files to make the plugin smaller.
-
-= 1.1.4 - 2 December 2026 =
 * Fix: A new image map no longer links the whole image to bplugins.com before an area is set.
 * Fix: Image map areas made with version 1.0.12 or older show in their saved place again.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
@@ -206,6 +207,9 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.
 * Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.
 * Tweak: The old Freemius cleanup now runs once instead of on every admin page.
+
+= 1.1.4 - 2 December 2026 =
+* Tweak: Added an offers page to the plugin menu.
 
 = 1.1.3 - 1 December 2026 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
@@ -274,5 +278,5 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Upgrade Notice ==
 
-= 1.1.4 =
-Removes the bundled Freemius SDK, so there is no opt-in screen.
+= 1.1.5 =
+Security fixes for the panorama image proxy. Please update.

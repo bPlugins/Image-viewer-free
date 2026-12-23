@@ -26,7 +26,7 @@ const dropGoogleFontImports = {
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
 // rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+const OWN_PANELS = ":is(.bpivbTabPanel, .bPlDropdownPopover)";
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
@@ -39,7 +39,8 @@ const scopeBplToolsStyles = {
         return;
       }
       const selectors = node.selectors.map((selector) => {
-        if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
+        // The core canvas rule, and the shared icon class that recolours other plugins' icons.
+        if (selector === ".edit-post-visual-editor .editor-styles-wrapper" || selector.includes("svg.bPlBlockIcon")) {
           return null;
         }
         if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
@@ -65,7 +66,7 @@ const scopeBplToolsStyles = {
 // bpl-tools styles for controls this plugin never renders (media area, popovers, url
 // input, rate box, video modal, demos gallery). Only selectors with these names are dropped.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlTabPanel\.(?:mini|small))(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -113,6 +114,21 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
   },
+  // Listed before the wording rule, so it runs after it and sees the final strings.
+  {
+    test: /bpl-tools[\\/].*\.jsx?$/,
+    exclude: /node_modules/,
+    enforce: "pre",
+    use: {
+      loader: "babel-loader",
+      options: {
+        babelrc: false,
+        configFile: false,
+        parserOpts: { plugins: ["jsx"] },
+        plugins: [path.resolve(__dirname, "scripts/text-domain.js")],
+      },
+    },
+  },
   {
     test: /bpl-tools[\\/].*\.jsx?$/,
     exclude: /node_modules/,
@@ -149,6 +165,12 @@ class AssetPhpGuard {
 module.exports = {
 	...defaultConfig,
 	module: { ...defaultConfig.module, rules },
+	// bpl-tools sits beside the plugin, so its imports must be looked up here too.
+	resolve: {
+		...defaultConfig.resolve,
+		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+		alias: { ...defaultConfig.resolve?.alias, immer: path.resolve(__dirname, 'node_modules/immer') },
+	},
 	entry: {
     ...defaultConfig.entry(),
 		'admin/dashboard': './src/admin/dashboard.js',

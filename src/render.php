@@ -11,7 +11,7 @@
   // visitors cannot call using a capability check. Sign the URL this block already
   // stores so the front end can fetch that one image and nothing else.
   $bpivb_attributes = $attributes;
-  if ( ! empty( $bpivb_attributes['img']['url'] ) ) {
+  if ( ! empty( $bpivb_attributes['img']['url'] ) && bpivb_can_sign_image() ) {
     $bpivb_attributes['panoSig'] = bpivb_proxy_signature( $bpivb_attributes['img']['url'] );
   }
 

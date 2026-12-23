@@ -5,7 +5,7 @@ import {
   __experimentalSpacer as Spacer,
 } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { ShadowControl } from "../../../../../bpl-tools/Components";
+import ShadowControl from "../../../../../bpl-tools/Components/ShadowControl/ShadowControl";
 import { updateData } from "../../../../../bpl-tools/utils/functions";
 
 const Magnify = ({ updateObject, magnify, setAttributes }) => {

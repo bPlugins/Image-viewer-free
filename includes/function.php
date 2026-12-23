@@ -19,7 +19,24 @@ function bpivb_proxy_signature( $url ) {
         return '';
     }
 
-    return hash_hmac( 'sha256', 'bpivb_image_proxy|' . $url, wp_salt( 'auth' ) );
+    // The REST route checks the cleaned address, so the same form is signed.
+    return hash_hmac( 'sha256', 'bpivb_image_proxy|' . esc_url_raw( $url ), wp_salt( 'auth' ) );
+}
+
+/**
+ * Drafts, previews and REST renders can be made by people who may not publish,
+ * so only published content gets a signature.
+ *
+ * @return bool
+ */
+function bpivb_can_sign_image() {
+    if ( wp_is_serving_rest_request() || is_preview() ) {
+        return false;
+    }
+
+    $post = get_post();
+
+    return ! $post || in_array( $post->post_status, array( 'publish', 'private' ), true );
 }
 
 /**

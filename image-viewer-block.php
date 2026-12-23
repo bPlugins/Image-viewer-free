@@ -15,12 +15,12 @@ class bpivbFreeBlock
             register_rest_route('bpivb/v1', '/image-proxy', [
                 'methods'  => 'GET',
                 'permission_callback' => function ($request) {
-                    if (current_user_can('upload_files')) {
+                    // The editor preview has no signature. Only people who manage
+                    // everyone's content may fetch an address of their choosing.
+                    if (current_user_can('edit_others_posts')) {
                         return true;
                     }
 
-                    // Runs before 'args' sanitization, so this is the raw query value,
-                    // which is exactly the string render.php signed.
                     return bpivb_verify_proxy_signature(
                         $request->get_param('url'),
                         $request->get_param('sig')
@@ -60,50 +60,32 @@ class bpivbFreeBlock
                         return new WP_Error('no_url', 'No URL provided', ['status' => 400]);
                     }
 
-                    // Bypass transient cache for editors/admins to see instant updates
-                    $bypass_cache = current_user_can('edit_posts');
+                    // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
+                    // that was cut short can be told apart from one that just fits.
+                    $max_bytes = 25 * MB_IN_BYTES;
+                    $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1]);
 
-                    // Generate unique cache key based on URL
-                    $cache_key = 'bpivb_img_' . md5($url);
-                    $cached_data = $bypass_cache ? false : get_transient($cache_key);
+                    if (is_wp_error($response)) {
+                        return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
+                    }
 
-                    if (false !== $cached_data) {
-                        $body = $cached_data['body'];
-                        $clean_type = $cached_data['type'];
-                    } else {
-                        // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
-                        // that was cut short can be told apart from one that just fits.
-                        $max_bytes = 25 * MB_IN_BYTES;
-                        $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1]);
+                    if (strlen(wp_remote_retrieve_body($response)) > $max_bytes) {
+                        return new WP_Error('image_too_large', 'The image is larger than 25 MB.', ['status' => 413]);
+                    }
 
-                        if (is_wp_error($response)) {
-                            return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
+                    $body = wp_remote_retrieve_body($response);
+                    $type = wp_remote_retrieve_header($response, 'content-type');
+                    // Safe Image Mime Types Whitelist
+                    $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
+                    $clean_type = '';
+                    foreach ( $allowed_mime_types as $mime ) {
+                        if ( strpos( strtolower( $type ), $mime ) !== false ) {
+                            $clean_type = $mime;
+                            break;
                         }
-
-                        if (strlen(wp_remote_retrieve_body($response)) > $max_bytes) {
-                            return new WP_Error('image_too_large', 'The image is larger than 25 MB.', ['status' => 413]);
-                        }
-
-                        $body = wp_remote_retrieve_body($response);
-                        $type = wp_remote_retrieve_header($response, 'content-type');
-                        // Safe Image Mime Types Whitelist
-                        $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
-                        $clean_type = '';
-                        foreach ( $allowed_mime_types as $mime ) {
-                            if ( strpos( strtolower( $type ), $mime ) !== false ) {
-                                $clean_type = $mime;
-                                break;
-                            }
-                        }
-                        if ( empty( $clean_type ) ) {
-                            return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
-                        }
-
-                        // Cache the safe image data for 12 hours
-                        set_transient($cache_key, [
-                            'body' => $body,
-                            'type' => $clean_type
-                        ], 12 * HOUR_IN_SECONDS);
+                    }
+                    if ( empty( $clean_type ) ) {
+                        return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
                     }
                     //?method 2 rest_pre_serve_request filter use kore response send korteci
                     // Use $clean_type instead of raw $type in headers

@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
-import { Label } from "../../../../../bpl-tools/Components";
+import Label from "../../../../../bpl-tools/Components/Label/Label";
 
 const Pano = ({ attributes, setAttributes }) => {
   const { autoRotate, rotateSpeed, hideControl } = attributes;

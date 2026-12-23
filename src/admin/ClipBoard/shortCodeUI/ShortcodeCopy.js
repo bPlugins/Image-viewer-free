@@ -22,7 +22,7 @@ const ClipBoard = ({ shortCode }) => {
       setCopied(true);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = __("Copied Successfully!", "image-viewer");
+        tooltip.current.textContent = __("Copied Successfully!", "image-viewer");
         tooltip.current.classList.add("copied");
       }
 
@@ -30,7 +30,7 @@ const ClipBoard = ({ shortCode }) => {
         setCopied(false);
 
         if (tooltip.current) {
-          tooltip.current.innerHTML = __("Copy To Clipboard", "image-viewer");
+          tooltip.current.textContent = __("Copy To Clipboard", "image-viewer");
           tooltip.current.classList.remove("copied");
         }
       }, 1500);
@@ -62,14 +62,14 @@ const ClipBoard = ({ shortCode }) => {
   };
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
+    <div className="bpivbShortCode">
+      <div className="bpivbShortCodeInner">
+        <div className="bpivbShortCodeInputWrapper">
+          <span ref={tooltip} className="bpivb-tooltip">
             {__("Copy To Clipboard", "image-viewer")}
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="bpivbShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -78,7 +78,7 @@ const ClipBoard = ({ shortCode }) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="bpivbShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -98,7 +98,7 @@ const ClipBoard = ({ shortCode }) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
+        <div className="bpivbShortCodeHeader">
           <span>{__("Copy the shortcode and use it anywhere.", "image-viewer")}</span>
         </div>
       </div>

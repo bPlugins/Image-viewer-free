@@ -1,5 +1,5 @@
 
-export const blockIcon = <svg xmlns="http://www.w3.org/2000/svg" className="bPlBlockIcon" width="18px" height="18px" viewBox="0 0 16 16">
+export const blockIcon = <svg xmlns="http://www.w3.org/2000/svg" className="bpivb-block-icon" width="18px" height="18px" viewBox="0 0 16 16">
 	<g color="#000000" fill="#136EF5">
 		<path d="M11.5 3c-.696 0-1.276.476-1.445 1.12 1 .18 1.919.61 2.683 1.226A1.5 1.5 0 0 0 11.5 3z" overflow="visible" style={{ marker: 'none' }} />
 		<path d="M1 1v14h4.738a6.04 6.04 0 0 1-2.365-3H2V2h12v4.738c.618.94.98 2.061.98 3.262.02 0 .02-1.254.02-9zm5.793 11c.543.6 1.322.98 2.207.98.885 0 1.664-.38 2.207-.98z" overflow="visible" style={{ marker: 'none' }} />

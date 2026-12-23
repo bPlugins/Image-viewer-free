@@ -51,3 +51,4 @@ delete_option( 'bpivb_activation_redirect' );
 delete_option( 'bpivb_redirected_once' );
 delete_option( 'bpivb_sdk_entry_cleared' );
 delete_option( 'bpivb_old_leftovers_cleaned' );
+delete_option( 'bpivb_proxy_cache_cleared' );

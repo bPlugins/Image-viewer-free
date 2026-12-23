@@ -33,11 +33,11 @@
     "bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
   },
   "dependencies": {
-    "@panzoom/panzoom": "^4.5.1",
+    "@panzoom/panzoom": "^4.6.2",
     "@photo-sphere-viewer/autorotate-plugin": "^5.15.1",
     "@photo-sphere-viewer/core": "^5.15.1",
-    "immer": "^11.2.16",
-    "react-router-dom": "^7.18.7",
+    "immer": "^11.2.26",
+    "react-router-dom": "^7.18.8",
     "three": "^0.185.1"
   },
   "devDependencies": {

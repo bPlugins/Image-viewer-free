@@ -69,8 +69,8 @@ class bpivbFreeShortcode {
 			$is_published = 'publish' === get_post_status( $post_ID );
 
 			echo '<div class="bpivbAdminShortcode' . ( $is_published ? '' : ' bpivbAdminShortcode--unpublished' ) . '" id="bpivbAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input readonly value="[bpivb id=' . esc_attr( $post_ID ) . ']" onclick="copybpivbAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
-				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'image-viewer' ) . '</span>
+				<input readonly value="[bpivb id=' . esc_attr( $post_ID ) . ']" onclick="bpivbCopyAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+				<span class="bpivb-tooltip">' . esc_html__( 'Copy To Clipboard', 'image-viewer' ) . '</span>
 			</div>';
 
 			if ( ! $is_published ) {

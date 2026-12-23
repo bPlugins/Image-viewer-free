@@ -11,7 +11,8 @@ import {
 import { __, sprintf } from "@wordpress/i18n";
 import { targetShape } from "../../../utils/options";
 import { isPixelMaps } from "../../../utils/mapUnit";
-import { ColorControl } from "../../../../../bpl-tools/Components";
+import { safeStyle } from "../../../utils/safeStyle";
+import { ColorControl } from "../../../../../bpl-tools/Components/ColorControl/ColorControl";
 
 //device
 const Map = ({
@@ -53,7 +54,7 @@ const Map = ({
       >
         <Spacer />
         <ToggleControl
-          className="mt-20"
+          className="mt20"
           label={__("Show Map Area On Frontend", "image-viewer")}
           checked={mapShow}
           __nextHasNoMarginBottom={true}
@@ -66,11 +67,11 @@ const Map = ({
           <>
             <BorderControl
               label={
-                <span className="my-border-control-label">
+                <span className="bpivb-border-label">
                   {__("Border :", "image-viewer")}
                 </span>
               }
-              value={mapBorder}
+              value={{ ...mapBorder, color: safeStyle(mapBorder?.color) }}
               onChange={(val) => {
                 updateItem(activeIndex, val, "mapBorder");
               }}
@@ -181,10 +182,10 @@ const Map = ({
           onChange={(val) => updateSize(val, "left")}
         />
 
-        <div className="itemAction bsbButtonArea mt20">
+        <div className="itemAction mt20">
           {1 < maps.length && (
             <Button
-              className="removeItem bsb-general-button"
+              className="removeItem"
               onClick={() => removePosition(activeIndex)}
             >
               {__("Remove", "image-viewer")}
@@ -195,7 +196,7 @@ const Map = ({
 
       {/* Slide Add Button  */}
       <div className="addItem">
-        <Button className="bsb-general-button" onClick={addPosition}>
+        <Button onClick={addPosition}>
           {__("Add New Map", "image-viewer")}
         </Button>
       </div>

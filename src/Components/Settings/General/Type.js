@@ -1,7 +1,9 @@
 import { PanelBody, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { allStyles, viewerTypeOpt } from '../../../utils/options';
-import { InlineDetailMediaUpload, Label, Notice } from '../../../../../bpl-tools/Components';
+import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import Notice from '../../../../../bpl-tools/Components/Notice';
 import { perUnit, pxUnit } from '../../../../../bpl-tools/utils/options';
 import { updateStyle } from '../../../utils/functions';
 

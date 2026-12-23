@@ -1,6 +1,7 @@
 import { PanelBody, RangeControl, SelectControl, ToggleControl, __experimentalBorderControl as BorderControl, __experimentalSpacer as Spacer } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { zoomContainOpt } from '../../../utils/options';
+import { safeStyle } from '../../../utils/safeStyle';
 
 const Zoom = ({ updateObject, zoom }) => {
   //zoom
@@ -16,7 +17,7 @@ const Zoom = ({ updateObject, zoom }) => {
       <ToggleControl label={__('Disable Y Axis', 'image-viewer')} className="mt10" checked={disableYAxis} onChange={val => updateObject('zoom', 'disableYAxis', val)} __nextHasNoMarginBottom={true} />
 
       <Spacer />
-      <BorderControl label={<span className="my-border-control-label">{__('Border :', 'image-viewer')}</span>} value={border} onChange={val => updateObject('zoom', 'border', val)} />
+      <BorderControl label={<span className="bpivb-border-label">{__('Border :', 'image-viewer')}</span>} value={{ ...border, color: safeStyle(border?.color) }} onChange={val => updateObject('zoom', 'border', val)} />
       <Spacer />
       <RangeControl label={__('Start Scale', 'image-viewer')} className="mt10" value={startScale} onChange={val => updateObject('zoom', 'startScale', val)} />
 

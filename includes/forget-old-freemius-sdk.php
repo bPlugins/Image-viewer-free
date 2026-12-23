@@ -51,3 +51,16 @@ if ( is_admin() && ! get_option( 'bpivb_old_leftovers_cleaned' ) ) {
 	unset( $bpivb_accounts, $bpivb_changed, $bpivb_key, $bpivb_list );
 	update_option( 'bpivb_old_leftovers_cleaned', 1, false );
 }
+
+// 1.1.4 and older cached proxied panoramas in transients that were never read
+// back and left one row per address behind.
+if ( is_admin() && ! get_option( 'bpivb_proxy_cache_cleared' ) ) {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time removal of this plugin's own rows; core has no delete by prefix.
+	$wpdb->query( $wpdb->prepare(
+		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+		$wpdb->esc_like( '_transient_bpivb_img_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_bpivb_img_' ) . '%'
+	) );
+	update_option( 'bpivb_proxy_cache_cleared', 1, false );
+}

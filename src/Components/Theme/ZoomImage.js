@@ -206,7 +206,7 @@ const ZoomImage = ({ attributes }) => {
       // cursor image-এর বাইরে গেলেও drag চলতে থাকবে
     >
       <div
-        id={`panzoom-${cId}`}
+        id={`bpivb-panzoom-${cId}`}
         ref={wrapperRef}
         style={
           isEditor

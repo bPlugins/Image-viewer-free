@@ -2,9 +2,7 @@ html.bpivb-magnifying > body {
   overflow-x: hidden !important;
 }
 .bpivb-magnify,
-.bpivb-magnify > .bpivb-magnify-lens,
-.bpivb-magnify-mobile,
-.bpivb-lens-mobile { /* Reset */
+.bpivb-magnify > .bpivb-magnify-lens { /* Reset */
   min-width: 0;
   min-height: 0;
   animation: none;

@@ -15,7 +15,7 @@ class Pricing {
 
     function __construct() {
         add_action( 'admin_menu', [ $this, 'addMenu' ], 20 );
-        add_action( 'admin_head', [ $this, 'menuStyle' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'menuStyle' ] );
     }
 
     function addMenu() {
@@ -30,9 +30,9 @@ class Pricing {
     }
 
     /** Yellow-green for the "Upgrade" link. */
-    function menuStyle() { ?>
-        <style>
-            #adminmenu .bpivb-upgrade-menu { color: greenyellow; }
-        </style>
-    <?php }
+    function menuStyle() {
+        wp_register_style( 'bpivb-upgrade-menu', false, [], BPIVB_PLUGIN_VERSION );
+        wp_enqueue_style( 'bpivb-upgrade-menu' );
+        wp_add_inline_style( 'bpivb-upgrade-menu', '#adminmenu .bpivb-upgrade-menu { color: greenyellow; }' );
+    }
 }

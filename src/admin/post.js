@@ -1,15 +1,15 @@
 // !Adjusted with post.scss
 import './post.scss';
 
-window.copybpivbAdminShortcode = id => {
+window.bpivbCopyAdminShortcode = id => {
 	var input = document.querySelector('#bpivbAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bpivbAdminShortcode-' + id + ' .tooltip');
+	var tooltip = document.querySelector('#bpivbAdminShortcode-' + id + ' .bpivb-tooltip');
 	
 	if (navigator.clipboard) {
 		navigator.clipboard.writeText(input.value).then(() => {
-			tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'image-viewer');
+			tooltip.textContent = wp.i18n.__('Copied Successfully!', 'image-viewer');
 			setTimeout(() => {
-				tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'image-viewer');
+				tooltip.textContent = wp.i18n.__('Copy To Clipboard', 'image-viewer');
 			}, 1500);
 		});
 	} else {
@@ -17,9 +17,9 @@ window.copybpivbAdminShortcode = id => {
 		input.select();
 		input.setSelectionRange(0, 30);
 		document.execCommand('copy');
-		tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'image-viewer');
+		tooltip.textContent = wp.i18n.__('Copied Successfully!', 'image-viewer');
 		setTimeout(() => {
-			tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'image-viewer');
+			tooltip.textContent = wp.i18n.__('Copy To Clipboard', 'image-viewer');
 		}, 1500);
 	}
 }

@@ -11,7 +11,7 @@ export default () => ({
       "title": "Free",
       "features": [
         {
-          "title": __("4 Image Viewer Modes (Zoom, Map, Rotate)", "image-viewer")
+          "title": __("4 Image Viewer Modes (Zoom, Magnify, Map, 360°)", "image-viewer")
         },
         {
           "title": __("Advanced Zoom & Pan Controls", "image-viewer")
@@ -56,7 +56,7 @@ export default () => ({
       ],
       "features": [
         {
-          "title": __("4 Image Viewer Modes (Zoom, Map, Rotate)", "image-viewer")
+          "title": __("4 Image Viewer Modes (Zoom, Magnify, Map, 360°)", "image-viewer")
         },
         {
           "title": __("Advanced Zoom & Pan Controls", "image-viewer")
@@ -80,19 +80,19 @@ export default () => ({
           "title": __("Lightweight & Optimized Performance", "image-viewer")
         },
         {
-          "title": __("8 Premium Image Viewer Styles", "image-viewer")
+          "title": __("9 Premium Image Viewer Styles", "image-viewer")
         },
         {
-          "title": __("Fully Responsive Pro Layouts", "image-viewer")
+          "title": __("Pro Viewer Layouts", "image-viewer")
         },
         {
-          "title": __("Custom Borders, Shadows & Spacing", "image-viewer")
+          "title": __("Padding & Spacing Controls", "image-viewer")
         },
         {
           "title": __("Advanced Typography Controls", "image-viewer")
         },
         {
-          "title": __("Zoom & Pan Image Viewer", "image-viewer")
+          "title": __("Zoom & Pan Viewer Style with Toolbar", "image-viewer")
         },
         {
           "title": __("Rotate, Flip & Adjust Images", "image-viewer")
@@ -110,7 +110,7 @@ export default () => ({
           "title": __("Multi-Image Overlay Layers", "image-viewer")
         },
         {
-          "title": __("Interactive Hotspot Annotations", "image-viewer")
+          "title": __("Numbered Hotspot Annotation Style", "image-viewer")
         },
         {
           "title": __("Aspect Ratio & Object-Fit Control", "image-viewer")
