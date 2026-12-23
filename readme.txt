@@ -92,7 +92,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. The request uses WordPress's usual user agent, which includes your site address. If your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
 = Plugin dashboard (Help & Demos) =
@@ -118,7 +118,7 @@ They make no requests on their own: the plans and features on the Pricing pages 
 
 The non-minified source code for this plugin is on our public repository: [https://github.com/bPlugins/Image-viewer-free](https://github.com/bPlugins/Image-viewer-free)
 
-Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
+Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
 
 The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
@@ -187,7 +187,13 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 == Changelog ==
 
 = 1.1.5 =
-* Security: The panorama image proxy signs images only for published content, and without a signature only editors and administrators can use it.
+* Security: The panorama image proxy serves visitors only for published content written by an editor or administrator, and without a signature only editors and administrators can use it.
+* Security: The list of image viewers in the REST API is only for people who can edit them.
+* Fix: Opening a post with the block no longer marks it as changed.
+* Fix: The same viewer can be shown twice on one page.
+* Fix: One block with broken settings no longer stops the other viewers on the page.
+* Fix: Images use their alt text.
+* Fix: Editor settings panels of other blocks are left alone.
 * Fix: The plugin no longer keeps unused panorama cache rows in the database.
 * Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks.
 * Tweak: Updated Immer, Panzoom and React Router.

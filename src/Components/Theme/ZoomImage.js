@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { zoomInt } from "../../utils/functions";
 
 const ZoomImage = ({ attributes }) => {
-  const { zoom, cId, img, viewerType } = attributes;
+  const { zoom, img, viewerType } = attributes;
   const {
     disablePan = false,
     disableZoom = false,
@@ -206,7 +206,6 @@ const ZoomImage = ({ attributes }) => {
       // cursor image-এর বাইরে গেলেও drag চলতে থাকবে
     >
       <div
-        id={`bpivb-panzoom-${cId}`}
         ref={wrapperRef}
         style={
           isEditor
@@ -214,7 +213,7 @@ const ZoomImage = ({ attributes }) => {
             : { width: "100%", height: "100%" }
         }
       >
-        <img src={img?.url} alt={img?.title || __("Zoomable image", "image-viewer")} />
+        <img src={img?.url} alt={img?.alt || img?.title || __("Zoomable image", "image-viewer")} />
       </div>
     </div>
   );

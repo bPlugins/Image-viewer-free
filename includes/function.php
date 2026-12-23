@@ -24,19 +24,39 @@ function bpivb_proxy_signature( $url ) {
 }
 
 /**
- * Drafts, previews and REST renders can be made by people who may not publish,
- * so only published content gets a signature.
+ * A signature lets visitors make the server fetch the address, so only published
+ * content written by someone who manages everyone's content gets one. Drafts,
+ * previews and REST renders can be made by people who may not publish.
  *
+ * @param string $url Image URL saved in the block.
  * @return bool
  */
-function bpivb_can_sign_image() {
+function bpivb_can_sign_image( $url ) {
     if ( wp_is_serving_rest_request() || is_preview() ) {
         return false;
     }
 
-    $post = get_post();
+    // The shortcode passes the viewer post, which is where its image comes from.
+    $post = apply_filters( 'bpivb_image_source_post', get_post() );
 
-    return ! $post || in_array( $post->post_status, array( 'publish', 'private' ), true );
+    // No post: templates and widgets, which only administrators edit.
+    if ( ! $post ) {
+        return true;
+    }
+
+    if ( ! in_array( $post->post_status, array( 'publish', 'private' ), true ) ) {
+        return false;
+    }
+
+    /**
+     * Image hosts that are proxied whoever wrote the post.
+     *
+     * @param string[] $hosts Host names, such as "images.example.com".
+     */
+    $hosts = (array) apply_filters( 'bpivb_proxy_allowed_hosts', array() );
+
+    return user_can( (int) $post->post_author, 'edit_others_posts' )
+        || in_array( wp_parse_url( $url, PHP_URL_HOST ), $hosts, true );
 }
 
 /**

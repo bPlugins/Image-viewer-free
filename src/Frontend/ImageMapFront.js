@@ -32,8 +32,9 @@ const clampBox = ({ top, left, width, height }) => {
   return { top: t, left: l, width: w, height: h };
 };
 
-const ImageMapFront = ({ attributes }) => {
-  const { maps, img, cId } = attributes;
+const ImageMapFront = ({ attributes, clientId }) => {
+  // clientId is unique on the page, also when one viewer is shown twice.
+  const { maps, img } = attributes;
   // Tracks which hotspot is hovered/focused so its tooltip can be shown
   // instantly via React state — the native `title` attribute only shows
   // after the browser's own ~1s hover delay, which is what this replaces.
@@ -65,7 +66,7 @@ const ImageMapFront = ({ attributes }) => {
 
   return (
     <div className="bpivbImageMap" style={{ position: "relative" }}>
-      <img src={img?.url} alt={img?.title || ""} />
+      <img src={img?.url} alt={img?.alt || img?.title || ""} />
 
       {/* CLICKABLE HOTSPOT — an absolutely-positioned link sized/positioned
           in percentages, so it scales with the responsive image instead of
@@ -78,7 +79,7 @@ const ImageMapFront = ({ attributes }) => {
       {maps.map((map, index) => {
         const { link, title, target, mapColor, mapBorder, shape, mapShow } = map;
         const { top, left, width, height } = boxOf(map);
-        const descId = `bpivb-map-area-desc-${cId}-${index}`;
+        const descId = `bpivb-map-area-desc-${clientId}-${index}`;
         return (
           <a
             key={"hotspot-" + index}
@@ -144,7 +145,7 @@ const ImageMapFront = ({ attributes }) => {
         return (
           <span
             key={"area-desc-" + index}
-            id={`bpivb-map-area-desc-${cId}-${index}`}
+            id={`bpivb-map-area-desc-${clientId}-${index}`}
             role="tooltip"
             style={
               isActive

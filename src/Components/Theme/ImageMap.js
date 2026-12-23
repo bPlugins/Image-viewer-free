@@ -6,7 +6,7 @@ const ImageMap = ({attributes,setActiveIndex,updateItem}) => {
   const pixel = isPixelMaps(maps);
   return (
   <div className="bpivbImageMap">
-      <img src={img?.url} alt={img?.title} />
+      <img src={img?.url} alt={img?.alt || img?.title} />
       {maps?.map((image, index) => {
         return (
           <ResizableDraggable

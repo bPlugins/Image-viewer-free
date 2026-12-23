@@ -11,8 +11,8 @@ const Style = ({ attributes: savedAttributes, id }) => {
 	const bpivbImageViewer = `${mainEl} .bpivbImageViewer`;
 
 	//magnify Function
-	const shadows = magnify?.shadow || [];
-	const boxShadowValue  = shadows?.map((data) =>{
+	const shadows = Array.isArray(magnify?.shadow) ? magnify.shadow.filter(Boolean) : [];
+	const boxShadowValue  = shadows.map((data) =>{
 		const { hOffset = '0px', vOffset = '0px', blur = '0px', spreed = '7px', color = 'rgba(255, 255, 255, 0.85)', isInset = false } = data;
 		let shadowStr = `${hOffset} ${vOffset} ${blur} ${spreed} ${color}`;
       if (isInset) {

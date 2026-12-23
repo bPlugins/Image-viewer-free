@@ -3,9 +3,30 @@ name: Checks
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
 
 jobs:
+  build:
+    name: Build with the readme steps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: image-viewer
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2
+          path: bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: image-viewer
+      - run: npm run build
+        working-directory: image-viewer
+
   phpcs:
     name: PHPCS (WordPress, PHP 7.4+)
     runs-on: ubuntu-latest

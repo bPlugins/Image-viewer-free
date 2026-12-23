@@ -12,7 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ".wp-block-bpivb-image-viewer-directory",
   );
   allBlockDirectory.forEach((directory) => {
-    const attributes = JSON.parse(directory.dataset.attributes);
+    let attributes;
+    try {
+      attributes = JSON.parse(directory.dataset.attributes);
+    } catch (err) {
+      return; // The other viewers on the page still load.
+    }
 
     createRoot(directory).render(
       <>

@@ -57,7 +57,7 @@ class bpivbFreeBlock
                     $url = $data->get_param('url');
 
                     if (!$url) {
-                        return new WP_Error('no_url', 'No URL provided', ['status' => 400]);
+                        return new WP_Error('no_url', __('No URL provided', 'image-viewer'), ['status' => 400]);
                     }
 
                     // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
@@ -66,11 +66,11 @@ class bpivbFreeBlock
                     $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1]);
 
                     if (is_wp_error($response)) {
-                        return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
+                        return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 500]);
                     }
 
                     if (strlen(wp_remote_retrieve_body($response)) > $max_bytes) {
-                        return new WP_Error('image_too_large', 'The image is larger than 25 MB.', ['status' => 413]);
+                        return new WP_Error('image_too_large', __('The image is larger than 25 MB.', 'image-viewer'), ['status' => 413]);
                     }
 
                     $body = wp_remote_retrieve_body($response);
@@ -85,7 +85,7 @@ class bpivbFreeBlock
                         }
                     }
                     if ( empty( $clean_type ) ) {
-                        return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
+                        return new WP_Error('invalid_mime', __('The requested file is not a valid image format.', 'image-viewer'), ['status' => 400]);
                     }
                     //?method 2 rest_pre_serve_request filter use kore response send korteci
                     // Use $clean_type instead of raw $type in headers

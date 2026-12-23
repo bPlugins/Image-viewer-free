@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 const $ = jQuery;
 
 const ImageMagnify = ({ attributes }) => {
   const { viewerType, magnify, cId, img } = attributes;
   const [magnifyEle, setMagnifyEle] = useState(null);
+  const wrapper = useRef(null);
 
   // block.json ships finalWidth/finalHeight defaulted to 500/500 (a
   // placeholder, not a real size) on every block instance. This block is
@@ -30,8 +31,7 @@ const ImageMagnify = ({ attributes }) => {
     // সবসময় নতুন করে init করো (else if → if)
     // তাহলে settings change হলে destroy + reinit দুটোই হবে
     if (viewerType === 'magnify') {
-      const doc = document.querySelector('iframe[name="editor-canvas"]')?.contentWindow?.document || document;
-      const imgEle = doc.querySelector(`.bpivb-magnify-${cId} img`) || document.querySelector(`.bpivb-magnify-${cId} img`);
+      const imgEle = wrapper.current?.querySelector('img');
 
       if (imgEle) {
         const magnifyInstance = $(imgEle).bpivbMagnify();
@@ -42,10 +42,10 @@ const ImageMagnify = ({ attributes }) => {
 
   return (
     <div>
-      <div className={`bpivb-magnify-${cId}`}>
+      <div className={`bpivb-magnify-${cId}`} ref={wrapper}>
         <img
           src={img?.url}
-          alt={img?.title}
+          alt={img?.alt || img?.title}
           data-magnify-src={img?.url}
           data-magnify-speed={magnify?.speed}
           data-magnify-timeout={magnify?.timeOut} //ata just  frontend aer tablete aer mobile kaj kore

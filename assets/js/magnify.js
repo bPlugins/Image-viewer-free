@@ -17,8 +17,7 @@
       'magnifiedWidth': null,
       'magnifiedHeight': null,
       'limitBounds': false,
-      'mobileCloseEvent': 'touchstart',
-      'afterLoad': function () { }
+      'mobileCloseEvent': 'touchstart'
     }, oOptions);
 
     var $that = this, // Preserve scope
@@ -158,7 +157,6 @@
         if (!isNaN(+oDataAttr['magnifiedWidth'])) oOptions['magnifiedWidth'] = +oDataAttr['magnifiedWidth'];
         if (!isNaN(+oDataAttr['magnifiedHeight'])) oOptions['magnifiedHeight'] = +oDataAttr['magnifiedHeight'];
         if (oDataAttr['limitBounds'] === 'true') oOptions['limitBounds'] = true;
-        if (typeof window[oDataAttr['afterLoad']] === 'function') oOptions.afterLoad = window[oDataAttr['afterLoad']];
 
         // Implement touch point bottom offset only on mobile devices
         if (/\b(Android|BlackBerry|IEMobile|iPad|iPhone|Mobile|Opera Mini)\b/.test(navigator.userAgent)) {
@@ -227,8 +225,6 @@
             $container.data('mobileCloseEvent', oDataAttr['mobileCloseEvent'] || oOptions['mobileCloseEvent']);
             // Clean up
             elZoomImage = null;
-            // Execute callback
-            oOptions.afterLoad();
             // Simulate a lens move to update positioning if magnifiedWidth/magnifiedHeight is
             // updated while the lens is visible
             if ($lens.is(':visible')) moveLens();
@@ -248,39 +244,9 @@
                 setTimeout(hideLens, oOptions['timeout']);
               });
             }
-            // Ensure lens is closed when tapping outside of it
-            $('body').not($container).on('touchstart', hideLens);
-
-            // Support image map click-throughs while zooming
-            var sUsemap = $image.attr('usemap');
-            if (sUsemap) {
-              var $map = $('map[name=' + sUsemap.slice(1) + ']');
-              // Image map needs to be on the same DOM level as image source
-              $image.after($map);
-              $container.click(function (e) {
-                // Trigger click on image below lens at current cursor position
-                if (e.clientX || e.clientY) {
-                  $lens.hide();
-                  var elPoint = document.elementFromPoint(
-                    e.clientX || e.originalEvent.touches[0].clientX,
-                    e.clientY || e.originalEvent.touches[0].clientY
-                  );
-                  if (elPoint.nodeName === 'AREA') {
-                    elPoint.click();
-                  } else {
-                    // Workaround for buggy implementation of elementFromPoint()
-                    // See https://bugzilla.mozilla.org/show_bug.cgi?id=1227469
-                    $('area', $map).each(function () {
-                      var a = $(this).attr('coords').split(',');
-                      if (nX >= a[0] && nX <= a[2] && nY >= a[1] && nY <= a[3]) {
-                        this.click();
-                        return false;
-                      }
-                    });
-                  }
-                }
-              });
-            }
+            // Ensure lens is closed when tapping outside of it. One listener per image.
+            $('body').off('touchstart', $image.data('hideLens')).on('touchstart', hideLens);
+            $image.data('hideLens', hideLens);
 
             if ($anchor.length) {
               // Make parent anchor inline-block to have correct dimensions
@@ -323,6 +289,7 @@
         var $this = $(this),
           $lens = $this.prev('div.bpivb-magnify-lens'),
           sStyle = $this.data('originalStyle');
+        if ($this.data('hideLens')) $('body').off('touchstart', $this.data('hideLens'));
         if ($this.parent('div.bpivb-magnify').length && $lens.length) {
           if (sStyle) $this.attr('style', sStyle);
           else $this.removeAttr('style');

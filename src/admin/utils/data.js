@@ -194,7 +194,13 @@ export const welcomeInfo = adminUrl => ({
       version: '1.1.5',
       type: 'update',
       list: [
-        __("Security: The panorama image proxy signs images only for published content, and without a signature only editors and administrators can use it.", "image-viewer"),
+        __("Security: The panorama image proxy serves visitors only for published content written by an editor or administrator, and without a signature only editors and administrators can use it.", "image-viewer"),
+        __("Security: The list of image viewers in the REST API is only for people who can edit them.", "image-viewer"),
+        __("Fix: Opening a post with the block no longer marks it as changed.", "image-viewer"),
+        __("Fix: The same viewer can be shown twice on one page.", "image-viewer"),
+        __("Fix: One block with broken settings no longer stops the other viewers on the page.", "image-viewer"),
+        __("Fix: Images use their alt text.", "image-viewer"),
+        __("Fix: Editor settings panels of other blocks are left alone.", "image-viewer"),
         __("Fix: The plugin no longer keeps unused panorama cache rows in the database.", "image-viewer"),
         __("Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks.", "image-viewer"),
         __("Tweak: Updated Immer, Panzoom and React Router.", "image-viewer"),
@@ -305,7 +311,7 @@ export const welcomeInfo = adminUrl => ({
     {
       type: 'new',
       version: '1.0.3',
-      list: [' Added New Eight Style', ' Added ShortCode and Admin Dashboard.'],
+      list: [' Added New Eight Style (Pro)', ' Added ShortCode and Admin Dashboard.'],
     },
     {
       type: 'new',

@@ -11,7 +11,7 @@
   // visitors cannot call using a capability check. Sign the URL this block already
   // stores so the front end can fetch that one image and nothing else.
   $bpivb_attributes = $attributes;
-  if ( ! empty( $bpivb_attributes['img']['url'] ) && bpivb_can_sign_image() ) {
+  if ( ! empty( $bpivb_attributes['img']['url'] ) && is_string( $bpivb_attributes['img']['url'] ) && bpivb_can_sign_image( $bpivb_attributes['img']['url'] ) ) {
     $bpivb_attributes['panoSig'] = bpivb_proxy_signature( $bpivb_attributes['img']['url'] );
   }
 
@@ -46,5 +46,5 @@
   <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
   <?php echo get_block_wrapper_attributes(); ?> 
   id='<?php echo esc_attr( $bpivb_id ); ?>' 
-  data-attributes='<?php echo esc_attr( wp_json_encode( $bpivb_attributes ) ); ?>'>
+  data-attributes='<?php echo esc_attr( wp_json_encode( $bpivb_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'>
 </div>

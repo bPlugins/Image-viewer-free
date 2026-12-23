@@ -194,7 +194,6 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
     <div
       ref={resizable}
       className="bpivb-resizable"
-      id="bpivb-resize-box"
       style={{
         width: box.width,
         height: box.height,

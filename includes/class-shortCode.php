@@ -8,6 +8,7 @@ class bpivbFreeShortcode {
 			add_action( 'init', [$this, 'bpivb_Register_PostType']);
 			add_filter( 'manage_bpivb_posts_columns', [$this, 'manage_bpivb_postsColumns'], 10 );
 			add_action( 'manage_bpivb_posts_custom_column', [$this, 'manage_bpivb_postsCustomColumns'], 10, 2 );
+			add_filter( 'rest_pre_dispatch', [$this, 'bpivb_protectRestList'], 10, 3 );
 			add_shortcode( 'bpivb', [$this, 'bpivb_onAddShortcode'] ); //image-viewer aey text ta  manage_bpivb_postsCustomColumns aer input fild aer sate mil rakte hobe
 	}
 
@@ -51,6 +52,15 @@ class bpivbFreeShortcode {
 			'supports'				    => [ 'title', 'editor' ],
 			'template'            => [ [ 'bpivb/image-viewer-directory' ] ],
 		] );
+	}
+
+	// Viewers have no public pages, so their REST routes are for people who can edit them.
+	public function bpivb_protectRestList( $result, $server, $request ) {
+		if ( preg_match( '#^/wp/v2/bpivb(/|$)#', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
+			return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to view Image Viewers.', 'image-viewer' ), [ 'status' => rest_authorization_required_code() ] );
+		}
+
+		return $result;
 	}
 
 	//*shortcode list create this function.
@@ -106,7 +116,14 @@ class bpivbFreeShortcode {
 
 		foreach ( parse_blocks( $post->post_content ) as $block ) {
 			if ( 'bpivb/image-viewer-directory' === $block['blockName'] ) {
-				return render_block( $block );
+				$source = static function () use ( $post ) {
+					return $post;
+				};
+				add_filter( 'bpivb_image_source_post', $source );
+				$html = render_block( $block );
+				remove_filter( 'bpivb_image_source_post', $source );
+
+				return $html;
 			}
 		}
 

@@ -3,7 +3,7 @@ import { InspectorControls, BlockControls } from '@wordpress/block-editor';
 import { TabPanel, Dashicon, ToolbarGroup, ToolbarButton } from '@wordpress/components';
 
 // Settings Components
-import { tabController } from '../../../../bpl-tools/utils/functions';
+import { tabController } from '../../utils/tabController';
 import { allStyles, generalStyleTabs, themePreview } from '../../utils/options';
 import Zoom from './General/Zoom';
 import Magnify from './General/Magnify';

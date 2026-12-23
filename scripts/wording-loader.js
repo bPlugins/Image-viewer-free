@@ -19,6 +19,9 @@ const REPLACEMENTS = {
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
 	"href='#pricing'": "href='#/pricing'",
+	// Uninstall keeps the data while the Pro version is installed.
+	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.":
+		"When enabled, %s data is deleted when the plugin is uninstalled, unless its Pro version is still installed.",
 };
 
 module.exports = function wordingLoader(source) {

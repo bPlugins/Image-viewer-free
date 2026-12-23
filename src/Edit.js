@@ -1,8 +1,8 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import { useState, useEffect, useRef } from "react";
 import { produce } from "immer";
-import {withSelect } from '@wordpress/data';
-import { tabController } from "../../bpl-tools/utils/functions";
+import { select, withSelect } from '@wordpress/data';
+import { tabController } from "./utils/tabController";
 import Style from "./Style";
 import Viewer from "./Viewer";
 import ClipBoard from "./admin/ClipBoard/shortCodeUI/ShortcodeCopy";
@@ -14,9 +14,15 @@ const Edit = (props) => {
 
   const { maps} = attributes;
 
-  //akne Attributes aer cId ta update korteci
+  // Saved only when missing or shared with a copy of this block, so opening a post does not change it.
   useEffect(() => {
-    clientId && setAttributes({ cId: clientId.substring(0, 10) });
+    const { getClientIdsWithDescendants, getBlockAttributes } = select('core/block-editor');
+    const shared = getClientIdsWithDescendants().some(
+      (other) => other !== clientId && getBlockAttributes(other)?.cId === getBlockAttributes(clientId)?.cId
+    );
+    if (!attributes.cId || shared) {
+      setAttributes({ cId: clientId.substring(0, 10) });
+    }
   }, [clientId]);
 
   useEffect(() => tabController(), [isSelected]);
