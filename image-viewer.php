@@ -3,7 +3,7 @@
  * Plugin Name: All In One Image Viewer
  * Plugin URI: https://bplugins.com/
  * Description: Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -59,7 +59,7 @@ if ( $bpivb_pro_active ) {
 }
 
     // Constant
-    define( 'BPIVB_PLUGIN_VERSION', '1.1.4' );
+    define( 'BPIVB_PLUGIN_VERSION', '1.1.5' );
     define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
