@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import Button from '../../../../bpl-tools/Components/Button/Button';
-import '../../../../bpl-tools/ProControls/AdvertiseCard/style.scss';
+import '../../../../bpl-tools/Components/AdvertiseCard/style.scss';
 
 const ProCard = ({ planLink }) => <div className='bPlAdvertiseCard getPro'>
 	<div className='badge'>{__('Recommended', 'image-viewer')}</div>

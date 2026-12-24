@@ -23,12 +23,12 @@ const Type = ({ attributes, setAttributes }) => {
         </Notice>
       </PanelBody>
       <PanelBody className="bPlPanelBody" title={__('Image Source & Type', 'image-viewer')} initialOpen={true}>
-        <Label className="mb5">{__('Image:', 'image-viewer')}</Label>
+        <Label className="bPlMB5">{__('Image:', 'image-viewer')}</Label>
         <InlineDetailMediaUpload value={img} types={['image']} onChange={val => setAttributes({ img: val })} placeholder={__('Enter Image URL', 'image-viewer')} />
         {viewerType === 'pano' && (
           <>
-            <UnitControl className="mt20" label={__('Width:', 'image-viewer')} labelPosition="left" value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
-            <UnitControl className="mt10" label={__('Height:', 'image-viewer')} labelPosition="left" value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
+            <UnitControl className="bPlMT20" label={__('Width:', 'image-viewer')} labelPosition="left" value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
+            <UnitControl className="bPlMT10" label={__('Height:', 'image-viewer')} labelPosition="left" value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
           </>
         )}
       </PanelBody>

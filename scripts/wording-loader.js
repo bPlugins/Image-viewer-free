@@ -7,17 +7,11 @@
  */
 const REPLACEMENTS = {
 	"Remove barriers and unlock premium features.": "See what the Pro version adds.",
-	"Go %s Pro & Unlock Everything!": "Get %s Pro",
-	"Ready to unlock everything?": "Want more from the plugin?",
-	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
-	"Unlock More with Plugin Pro!": "See what Pro adds",
-	"Unlock Now": "See Pro",
 	" Upgrade or downgrade any time.": "",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
-	// The upgrade links go to the Pricing tab (a bare #pricing never matched a
-	// route of the hash router).
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
+	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 	// Uninstall keeps the data while the Pro version is installed.
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.":

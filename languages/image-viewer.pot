@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T07:05:14+00:00\n"
+"POT-Creation-Date: 2026-12-24T09:43:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -682,50 +682,6 @@ msgid "Fixed naming consistency issues across the plugin for improved clarity an
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "9 Premium Viewer Styles for modern and visual image presentation."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Padding and spacing controls for the Pro styles."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Advanced Typography Controls for titles, labels, and captions."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Zoom and Pan Viewer style with toolbar buttons."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Image Transformation including rotation, flipping, brightness, and contrast."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Creative Image Masking with custom shapes and positioning."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Interactive Comparison Slider with before/after labels and icons."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Device-based Viewport Control for screen-specific dimensions."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Multi Image Overlay with layering, opacity, and visibility toggles."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Hotspot Annotations style with numbered pins and description cards."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Custom Aspect Ratios and Object-Fit modes for perfect proportions."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "See All Demos"
 msgstr ""
 
@@ -1243,66 +1199,6 @@ msgctxt "block keyword"
 msgid "panorama"
 msgstr ""
 
-#: build/admin/dashboard.js
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Dismiss"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pro"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Unlimited Sites"
-msgstr ""
-
-#. translators: %d: Number of sites.
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin/dashboard.js
-msgid "Monthly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Yearly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Lifetime"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Included"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Feature"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free"
-msgstr ""
-
-#. translators: %d: Number of features in the free version.
-msgid "Show %d feature Free already has"
-msgid_plural "Show %d features Free already has"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin/dashboard.js
-msgid "Loading the latest pricing…"
-msgstr ""
-
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
@@ -1365,11 +1261,23 @@ msgid "Open demo"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Monthly"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "/mo · billed monthly"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Yearly"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Lifetime"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1444,6 +1352,18 @@ msgid "Clear filter"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Feature"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "No features match your search."
 msgstr ""
 
@@ -1452,12 +1372,28 @@ msgid "Pro only"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Included"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Not included"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Loading feature comparison…"
+msgid "Close"
 msgstr ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
 
 #: build/admin/dashboard.js
 msgid "/mo"
@@ -1469,6 +1405,18 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1504,6 +1452,10 @@ msgid "Secure checkout"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
@@ -1532,11 +1484,33 @@ msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-ba
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Most Popular"
+msgid "Unlimited Sites"
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Most Popular"
 msgstr ""
 
 #. translators: %s: Price per site.
@@ -1562,84 +1536,11 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Frequently asked questions"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Close"
-msgstr ""
-
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin/dashboard.js
-msgid "Need any Assistance?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Our Expert Support Team is always ready to help you out promptly."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Contact Support"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Join Our Community"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Join Now →"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "Welcome to %s"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Read Documentation"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Same on every plan"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Everything you get, on every license"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For agencies & enterprise"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For solo creators"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For freelancers"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "No plans available right now."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Frequently asked questions"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1728,6 +1629,10 @@ msgid "Saving…"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
@@ -1790,6 +1695,30 @@ msgid "Watch Tutorial"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Request a Feature"
 msgstr ""
 
@@ -1817,6 +1746,11 @@ msgstr ""
 msgid "Plugin active"
 msgstr ""
 
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "Welcome to %s"
+msgstr ""
+
 #. translators: %s: Current user's first name.
 #: build/admin/dashboard.js
 msgid "Hi <strong>%s</strong>,"
@@ -1831,6 +1765,10 @@ msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "View Demos"
 msgstr ""
 
@@ -1839,12 +1777,7 @@ msgid "Free Plan"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "View Pricing Plan"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "%s Pro features"
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js

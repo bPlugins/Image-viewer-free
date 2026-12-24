@@ -54,7 +54,7 @@ const Map = ({
       >
         <Spacer />
         <ToggleControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Show Map Area On Frontend", "image-viewer")}
           checked={mapShow}
           __nextHasNoMarginBottom={true}
@@ -92,7 +92,7 @@ const Map = ({
         <Spacer />
         <SelectControl
           label={__("Shape Type", "image-viewer")}
-          className="mt10"
+          className="bPlMT10"
           value={shape}
           onChange={(val) => updateItem(activeIndex, val, "shape")}
           options={targetShape}
@@ -106,7 +106,7 @@ const Map = ({
         <TextControl
           __nextHasNoMarginBottom={true}
           label={__("Link", "image-viewer")}
-          className="mt10"
+          className="bPlMT10"
           value={link}
           onChange={(val) => {
             updateItem(activeIndex, val, "link");
@@ -115,7 +115,7 @@ const Map = ({
         />
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Open link in new tab", "image-viewer")}
           checked={target === "_blank"}
           onChange={(val) =>
@@ -126,7 +126,7 @@ const Map = ({
         <TextControl
           __nextHasNoMarginBottom={true}
           label={__("Title", "image-viewer")}
-          className="mt10"
+          className="bPlMT10"
           value={title}
           onChange={(val) => {
             updateItem(activeIndex, val, "title");
@@ -137,7 +137,7 @@ const Map = ({
         <NumberControl
           label={pixel ? __("Width (px)", "image-viewer") : __("Width (%)", "image-viewer")}
           labelPosition="side"
-          className="mt10"
+          className="bPlMT10"
           min={0}
           max={max}
           value={mapWidth}
@@ -155,7 +155,7 @@ const Map = ({
         <NumberControl
           label={pixel ? __("Height (px)", "image-viewer") : __("Height (%)", "image-viewer")}
           labelPosition="side"
-          className="mt10"
+          className="bPlMT10"
           min={0}
           max={max}
           value={mapHeight}
@@ -165,7 +165,7 @@ const Map = ({
         <NumberControl
           label={pixel ? __("Top (px)", "image-viewer") : __("Top (%)", "image-viewer")}
           labelPosition="side"
-          className="mt10"
+          className="bPlMT10"
           min={0}
           max={max}
           value={top}
@@ -175,14 +175,14 @@ const Map = ({
         <NumberControl
           label={pixel ? __("Left (px)", "image-viewer") : __("Left (%)", "image-viewer")}
           labelPosition="side"
-          className="mt10"
+          className="bPlMT10"
           min={0}
           max={max}
           value={left}
           onChange={(val) => updateSize(val, "left")}
         />
 
-        <div className="itemAction mt20">
+        <div className="itemAction bPlMT20">
           {1 < maps.length && (
             <Button
               className="removeItem"

@@ -26,7 +26,7 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
       <NumberControl
         label={__("TimeOut-(ms)", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.timeOut}
         onChange={(val) => updateObject("magnify", "timeOut", val)}
         help={__("Applies on the frontend only.", "image-viewer")}
@@ -35,7 +35,7 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
       <NumberControl
         label={__("LensSize", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.height}
         onChange={(val) => updateObject("magnify", "height", val)}
       />
@@ -44,14 +44,14 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
       <NumberControl
         label={__("Final Width-(px)", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.finalWidth}
         onChange={(val) => updateObject("magnify", "finalWidth", val)}
       />
       <NumberControl
         label={__("Final Height-(px)", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.finalHeight}
         onChange={(val) => updateObject("magnify", "finalHeight", val)}
         help={__(
@@ -64,14 +64,14 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
       <NumberControl
         label={__("Magnified Width-(px)", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.magnifieWidth}
         onChange={(val) => updateObject("magnify", "magnifieWidth", val)}
       />
       <NumberControl
         label={__("Magnified Height-(px)", "image-viewer")}
         labelPosition="side"
-        className="mt10"
+        className="bPlMT10"
         value={magnify?.magnifieHeight}
         onChange={(val) => updateObject("magnify", "magnifieHeight", val)}
         help={__(
@@ -83,7 +83,7 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
       <Spacer />
       <ToggleControl
         label={__("Limit Bounds", "image-viewer")}
-        className="mt10"
+        className="bPlMT10"
         checked={!!magnify?.limitBounds}
         onChange={(val) => updateObject("magnify", "limitBounds", val)}
         __nextHasNoMarginBottom={true}
@@ -95,7 +95,7 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
 
       <Spacer />
       <ShadowControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Shadow:", "image-viewer")}
         value={magnify?.shadow}
         onChange={(newShadow) => {

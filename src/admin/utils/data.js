@@ -329,19 +329,6 @@ export const welcomeInfo = adminUrl => ({
       list: [' Initial Release'],
     },
   ],
-  proFeatures: [
-    __('9 Premium Viewer Styles for modern and visual image presentation.', "image-viewer"),
-    __('Padding and spacing controls for the Pro styles.', "image-viewer"),
-    __('Advanced Typography Controls for titles, labels, and captions.', "image-viewer"),
-    __('Zoom and Pan Viewer style with toolbar buttons.', "image-viewer"),
-    __('Image Transformation including rotation, flipping, brightness, and contrast.', "image-viewer"),
-    __('Creative Image Masking with custom shapes and positioning.', "image-viewer"),
-    __('Interactive Comparison Slider with before/after labels and icons.', "image-viewer"),
-    __('Device-based Viewport Control for screen-specific dimensions.', "image-viewer"),
-    __('Multi Image Overlay with layering, opacity, and visibility toggles.', "image-viewer"),
-    __('Hotspot Annotations style with numbered pins and description cards.', "image-viewer"),
-    __('Custom Aspect Ratios and Object-Fit modes for perfect proportions.', "image-viewer"),
-  ],
 });
 
 // ─── Demos page ───────────────────────────────────────────────────────────────

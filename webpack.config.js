@@ -22,51 +22,10 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
-// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
-// rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
-// and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-const OWN_PANELS = ":is(.bpivbTabPanel, .bPlDropdownPopover)";
-const scopeBplToolsStyles = {
-  postcssPlugin: "scope-bpl-tools-styles",
-  Once(root, { result }) {
-    const file = String(root.source?.input?.file || result.opts?.from || "");
-    if (!/bpl-tools[\\/]Components[\\/]style\.scss/.test(file)) {
-      return;
-    }
-    root.each((node) => {
-      if (node.type !== "rule") {
-        return;
-      }
-      const selectors = node.selectors.map((selector) => {
-        // The core canvas rule, and the shared icon class that recolours other plugins' icons.
-        if (selector === ".edit-post-visual-editor .editor-styles-wrapper" || selector.includes("svg.bPlBlockIcon")) {
-          return null;
-        }
-        if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
-          return OWN_PANELS + " " + selector;
-        }
-        if (/^(\.block-editor-block-list__block|\.wp-block)\[data-align=.?full.?\]$/.test(selector)) {
-          return '.wp-block[data-type^="bpivb/"][data-align=full]';
-        }
-        if (selector === ".components-button.has-icon .dashicon") {
-          return OWN_PANELS + " " + selector;
-        }
-        return selector;
-      }).filter(Boolean);
-      if (!selectors.length) {
-        node.remove();
-        return;
-      }
-      node.selectors = Array.from(new Set(selectors));
-    });
-  },
-};
-
 // bpl-tools styles for controls this plugin never renders (media area, popovers, url
-// input, rate box, video modal, demos gallery). Only selectors with these names are dropped.
+// input, rate box, demos gallery, block icon colours). Only selectors with these names are dropped.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -99,7 +58,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropUnusedBplStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropUnusedBplStyles],
       },
     },
   };
@@ -109,11 +68,6 @@ const rules = [
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
   ),
-  {
-    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
-    enforce: "pre",
-    use: path.resolve(__dirname, "scripts/local-product-loader.js"),
-  },
   // Listed before the wording rule, so it runs after it and sees the final strings.
   {
     test: /bpl-tools[\\/].*\.jsx?$/,
