@@ -9,6 +9,11 @@ const REPLACEMENTS = {
 	"Remove barriers and unlock premium features.": "See what the Pro version adds.",
 	" Upgrade or downgrade any time.": "",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
+	// Refund texts follow https://bplugins.com/refund-policy/.
+	"14 days money back": "14-day refund policy",
+	"Risk-free purchase": "For full-price purchases",
+	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
+	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
 	// A bare #pricing does not match a route of the hash router.

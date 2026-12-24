@@ -210,6 +210,7 @@ export const welcomeInfo = adminUrl => ({
         __('Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.', "image-viewer"),
         __('Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.', "image-viewer"),
         __('Tweak: The old Freemius cleanup now runs once instead of on every admin page.', "image-viewer"),
+        __("Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.", "image-viewer"),
       ],
     },
     {
@@ -431,6 +432,7 @@ export const pricingInfo = {
   },
   featured: {
     selected: 3,
+    text: __('Recommended', "image-viewer"),
   }
 };
 
