@@ -67,18 +67,6 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 ✔ Display professional photography portfolios
 
 
-### Why is All In One Image Viewer such a game-changer?
-
-* **Configure** - You can easily modify the Image Viewer plugin to suit your needs. Your work will go more quickly thanks to the Image Viewer plugin's features and simplicity of use.
-
-* **There are four different viewer types** - zoom, magnify, map, and pano/rotation.
-
-* **Customer Service** - You can <a href="https://bplugins.com/support/" target="_blank">**ask questions**</a> on our support page or in the WordPress.org forum.
-
-* **Updates** - With frequent updates, we bring the functionality and performance of the plugin up to date. Upgrading to newer versions is also easy, ensuring uninterrupted service.
-
-
-
 ###  How to use
 - First, install the All In One Image Viewer plugin.
 - Add the Image viewer block from the block category called "Image Viewer" in the Gutenberg editor.
@@ -96,8 +84,9 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
 = Plugin dashboard (Help And Demo) =
-They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+The dashboard pages make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only when you click **View Demos** on the Welcome tab or a demo card on the **Demos** tab. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Facebook group** (`https://facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
@@ -111,6 +100,8 @@ The license texts are in `assets/third-party-licenses.txt`.
 * [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help And Demo page script).
 * [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
+
+= bpl-tools =
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
