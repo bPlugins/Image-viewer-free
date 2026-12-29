@@ -120,14 +120,9 @@ class bpivbFreeShortcode {
 			return $this->bpivb_shortcodeNotice( __( 'This Image Viewer has no viewer block to display.', 'image-viewer' ) );
 		}
 
-		$source = static function () use ( $post ) {
-			return $post;
-		};
-		add_filter( 'bpivb_image_source_post', $source );
-		$html = render_block( $block );
-		remove_filter( 'bpivb_image_source_post', $source );
-
-		return $html;
+		return bpivb_with_image_source( $post, static function () use ( $block ) {
+			return render_block( $block );
+		} );
 	}
 
 	// The first viewer block, also when it sits inside a group or a column.

@@ -16,10 +16,6 @@
   ],
   "textdomain": "image-viewer",
   "attributes": {
-    "align": {
-      "type": "string",
-      "default": ""
-    },
     "cId": {
       "type": "string",
       "default": ""

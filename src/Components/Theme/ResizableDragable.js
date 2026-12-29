@@ -19,6 +19,9 @@ import { safeBorder, safeStyle } from '../../utils/safeStyle';
 // get out of sync when idle. Local state (`liveBox`) is only used for the
 // duration of an active drag/resize gesture, and is cleared (committing via
 // onChange) on mouseup.
+// Dragging the handle past the left or top edge stops here, in pixels.
+const MIN_SIZE = 12;
+
 const round2 = n => Math.round(n * 100) / 100;
 
 // Keeps the box fully inside the image — including the block.json factory
@@ -105,7 +108,7 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
         if (parent.offsetHeight < height + (boundingRect.top - parentBoundingRect.top)) {
           height = current.height;
         }
-        current = { ...startBox, width, height };
+        current = { ...startBox, width: Math.max(width, MIN_SIZE), height: Math.max(height, MIN_SIZE) };
         setLiveBox(current);
       };
 

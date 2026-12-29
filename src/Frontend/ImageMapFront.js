@@ -24,7 +24,8 @@ const visuallyHiddenStyle = {
 
 // top/left/width/height are percentages (0-100) of the image's rendered
 // box (see ResizableDragable.js for why). Clamp so a hotspot never renders
-// outside the image. Old pixel hotspots are drawn as saved.
+// outside the image. Old pixel hotspots are drawn as saved, and the layer they
+// sit in cuts off what is outside the image.
 const clampBox = ({ top, left, width, height }) => {
   const w = Math.min(Math.max(width, 0), 100);
   const h = Math.min(Math.max(height, 0), 100);
@@ -45,6 +46,8 @@ const ImageMapFront = ({ attributes, clientId }) => {
   const pixel = isPixelMaps(maps);
   const unit = pixel ? "px" : "%";
   const boxOf = pixel ? (map) => map : clampBox;
+  // Where a title may start: an old pixel area can lie outside the image.
+  const withinImage = (offset) => `clamp(0px, ${offset}${unit}, 100%)`;
 
   const getShapeStyle = (shape) => {
     switch (shape) {
@@ -67,6 +70,29 @@ const ImageMapFront = ({ attributes, clientId }) => {
     }
   };
 
+  // Hotspot markers: a small pulsing dot at each area's center, shown only when
+  // "Show Map Area On Frontend" is off. Without it, a visitor has no visual cue a
+  // hotspot exists until they stumble onto it by randomly hovering the image; when
+  // mapShow is on, the colored area already serves that purpose, so this is skipped.
+  const markers = maps.map((map, index) => {
+    const { mapShow } = map;
+    if (mapShow) return null;
+    const { top, left, width, height } = boxOf(map);
+    return (
+      <span
+        key={"marker-" + index}
+        className="bpivbMapMarker"
+        style={{
+          top: `calc(${top}${unit} + ${height / 2}${unit})`,
+          left: `calc(${left}${unit} + ${width / 2}${unit})`,
+        }}
+      >
+        <span className="bpivbMapMarkerPulse"></span>
+        <span className="bpivbMapMarkerDot"></span>
+      </span>
+    );
+  });
+
   return (
     <div className="bpivbImageMap" style={{ position: "relative" }}>
       <img src={img?.url} alt={img?.alt || img?.title || ""} />
@@ -79,64 +105,45 @@ const ImageMapFront = ({ attributes, clientId }) => {
           landed on the wrong part of the image at any other width, most
           visibly on mobile). Doubles as the visible colored overlay when
           "Show Map Area On Frontend" is on; transparent otherwise. */}
-      {maps.map((map, index) => {
-        const { link, target, mapColor, mapBorder, shape, mapShow } = map;
-        const title = textOf(map.title);
-        const { top, left, width, height } = boxOf(map);
-        const href = safeLink(link);
-        const descId = `bpivb-map-area-desc-${clientId}-${index}`;
-        return (
-          <a
-            key={"hotspot-" + index}
-            className="bpivbMapArea"
-            href={href}
-            target={target === "_blank" ? "_blank" : undefined}
-            rel={target === "_blank" ? "noopener noreferrer" : undefined}
-            aria-label={title || (href ? sprintf(/* translators: %d: number of the map area. */ __("Map area %d", "image-viewer"), index + 1) : undefined)}
-            aria-describedby={title ? descId : undefined}
-            onMouseEnter={() => setActiveIndex(index)}
-            onMouseLeave={() => setActiveIndex(null)}
-            onFocus={() => setActiveIndex(index)}
-            onBlur={() => setActiveIndex(null)}
-            style={{
-              position: "absolute",
-              top: top + unit,
-              left: left + unit,
-              width: width + unit,
-              height: height + unit,
-              display: "block",
-              zIndex: 20,
-              background: mapShow ? safeStyle(mapColor) : "transparent",
-              border: mapShow ? safeBorder(mapBorder) : "none",
-              ...(mapShow ? getShapeStyle(shape) : {}),
-            }}
-          ></a>
-        );
-      })}
-
-      {/* Hotspot markers — a small pulsing dot at each area's center, shown
-          only when "Show Map Area On Frontend" is off. Without it, a visitor
-          has no visual cue a hotspot exists until they stumble onto it by
-          randomly hovering the image; when mapShow is on, the colored
-          overlay above already serves that purpose, so this is skipped. */}
-      {maps.map((map, index) => {
-        const { mapShow } = map;
-        if (mapShow) return null;
-        const { top, left, width, height } = boxOf(map);
-        return (
-          <span
-            key={"marker-" + index}
-            className="bpivbMapMarker"
-            style={{
-              top: `calc(${top}${unit} + ${height / 2}${unit})`,
-              left: `calc(${left}${unit} + ${width / 2}${unit})`,
-            }}
-          >
-            <span className="bpivbMapMarkerPulse"></span>
-            <span className="bpivbMapMarkerDot"></span>
-          </span>
-        );
-      })}
+      <div className="bpivbMapLayer">
+        {maps.map((map, index) => {
+          const { link, target, mapColor, mapBorder, shape, mapShow } = map;
+          const title = textOf(map.title);
+          const { top, left, width, height } = boxOf(map);
+          const href = safeLink(link);
+          const descId = `bpivb-map-area-desc-${clientId}-${index}`;
+          return (
+            <a
+              key={"hotspot-" + index}
+              className="bpivbMapArea"
+              href={href}
+              target={target === "_blank" ? "_blank" : undefined}
+              rel={target === "_blank" ? "noopener noreferrer" : undefined}
+              aria-label={title || (href ? sprintf(/* translators: %d: number of the map area. */ __("Map area %d", "image-viewer"), index + 1) : undefined)}
+              aria-describedby={title ? descId : undefined}
+              onMouseEnter={() => setActiveIndex(index)}
+              onMouseLeave={() => setActiveIndex(null)}
+              onFocus={() => setActiveIndex(index)}
+              onBlur={() => setActiveIndex(null)}
+              style={{
+                position: "absolute",
+                top: top + unit,
+                left: left + unit,
+                width: width + unit,
+                height: height + unit,
+                display: "block",
+                zIndex: 20,
+                background: mapShow ? safeStyle(mapColor) : "transparent",
+                border: mapShow ? safeBorder(mapBorder) : "none",
+                ...(mapShow ? getShapeStyle(shape) : {}),
+              }}
+            ></a>
+          );
+        })}
+        {pixel && markers}
+      </div>
+      {/* A percentage area is always inside the image, so its dot may reach over the edge. */}
+      {!pixel && markers}
 
       {/* Tooltip / aria-describedby text — kept in the DOM regardless of
           hover state so screen readers can always reach it. Visually
@@ -156,8 +163,8 @@ const ImageMapFront = ({ attributes, clientId }) => {
               isActive
                 ? {
                     position: "absolute",
-                    top: top + unit,
-                    left: left + unit,
+                    top: withinImage(top),
+                    left: withinImage(left),
                     transform: "translateY(-100%) translateY(-6px)",
                     background: "rgba(0,0,0,0.85)",
                     color: "#fff",

@@ -1,7 +1,7 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import { useState, useEffect, useRef } from "react";
 import { produce } from "immer";
-import { select, withSelect } from '@wordpress/data';
+import { dispatch, select, withSelect } from '@wordpress/data';
 import { tabController } from "./utils/tabController";
 import Style from "./Style";
 import Viewer from "./Viewer";
@@ -20,15 +20,19 @@ const Edit = (props) => {
     const shared = getClientIdsWithDescendants().some(
       (other) => other !== clientId && getBlockAttributes(other)?.cId === getBlockAttributes(clientId)?.cId
     );
+    // Saved together with the insertion of the block, so Undo and Redo do not stop at it.
+    const markNotPersistent = dispatch('core/block-editor').__unstableMarkNextChangeAsNotPersistent;
     if (!attributes.cId) {
       // A new block. Its lens measures the image instead of assuming 500 by 500 pixels.
       // Blocks saved before keep the numbers they have.
       const sizes = ["finalWidth", "finalHeight", "magnifieWidth", "magnifieHeight"];
+      markNotPersistent?.();
       setAttributes({
         cId: clientId.substring(0, 10),
         magnify: { ...attributes.magnify, ...Object.fromEntries(sizes.map((size) => [size, ""])) },
       });
     } else if (shared) {
+      markNotPersistent?.();
       setAttributes({ cId: clientId.substring(0, 10) });
     }
   }, [clientId]);
@@ -137,8 +141,8 @@ useEffect(() => {
         device={device}
       />
 
-      <div id={id}>
-        <Style attributes={attributes} id={id} device={device} />
+      <div id={id} data-bpivb-scope={clientId}>
+        <Style attributes={attributes} scope={clientId} device={device} />
 
         {isBlockEditor && bpivbType === "bpivb" && (
           <ClipBoard shortCode={`[bpivb id=${currentPostId}]`} />

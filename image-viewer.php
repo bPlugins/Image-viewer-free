@@ -53,6 +53,10 @@ $bpivb_step_aside = static function ( $pro ) {
 
 	$just_activated = false;
 	add_action( 'admin_init', static function () use ( &$just_activated ) {
+		// A background request shows no message, so the next page does it.
+		if ( wp_doing_ajax() ) {
+			return;
+		}
 		// Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
 		if ( get_transient( 'bpivb_just_activated' ) ) {
 			delete_transient( 'bpivb_just_activated' );
@@ -60,10 +64,13 @@ $bpivb_step_aside = static function ( $pro ) {
 			unset( $_GET['activate'] );
 		}
 		deactivate_plugins( plugin_basename( __FILE__ ), true );
+		// The deactivation hook does not run here.
+		require_once __DIR__ . '/includes/image-cache.php';
+		bpivb_image_cache_delete();
 	} );
 
 	// Says why the plugin is not active. Shown once, on the request that switches it off.
-	add_action( 'admin_notices', static function () use ( &$just_activated ) {
+	$notice = static function () use ( &$just_activated ) {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
@@ -71,7 +78,9 @@ $bpivb_step_aside = static function ( $pro ) {
 			? __( 'All In One Image Viewer was not activated because its Pro version is active and already includes all of its features.', 'image-viewer' )
 			: __( 'All In One Image Viewer was turned off because its Pro version is active and already includes all of its features.', 'image-viewer' );
 		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
-	} );
+	};
+	add_action( 'admin_notices', $notice );
+	add_action( 'network_admin_notices', $notice );
 };
 
 if ( $bpivb_pro ) {
@@ -95,6 +104,11 @@ if ( ! function_exists( 'iv_fs' ) ) {
 				if ( $is_premium ) {
 					do_action( 'bpivb_pro_loaded', plugin_basename( $file ) );
 				}
+			}
+
+			// Any other call must not stop the site while Pro is being switched on.
+			public function __call( $name, $arguments ) {
+				return false;
 			}
 		};
 	}
@@ -120,5 +134,8 @@ require_once __DIR__ . '/includes/patterns.php';
 // Opens the Help & Demo page on first activation.
 require_once __DIR__ . '/includes/activation-redirect.php';
 register_activation_hook( __FILE__, 'bpivb_on_activation' );
+
+// Deletes the kept panorama images, see includes/image-cache.php.
+register_deactivation_hook( __FILE__, 'bpivb_image_cache_delete' );
 
 new bpivbFreePlugin();

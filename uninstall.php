@@ -20,13 +20,17 @@ if ( ! $bpivbDeleteData ) {
     return;
 }
 
+// The copies of panorama images belong to this plugin alone.
+require_once __DIR__ . '/includes/image-cache.php';
+bpivb_image_cache_delete();
+
 // Pro uses the same posts and options, and so does a second copy of this plugin.
-// Keep everything while another plugin with this text domain is installed, whatever its folder is called.
+// Keep everything while one of them is installed, whatever its folder is called.
 if ( ! function_exists( 'get_plugins' ) ) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 foreach ( get_plugins() as $bpivb_file => $bpivb_data ) {
-    if ( WP_UNINSTALL_PLUGIN !== $bpivb_file && in_array( $bpivb_data['TextDomain'] ?? '', array( 'image-viewer' ), true ) ) {
+    if ( WP_UNINSTALL_PLUGIN !== $bpivb_file && ( 'image-viewer-pro/image-viewer.php' === $bpivb_file || in_array( $bpivb_data['TextDomain'] ?? '', array( 'image-viewer', 'image-viewer-pro' ), true ) ) ) {
         return;
     }
 }

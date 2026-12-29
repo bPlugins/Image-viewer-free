@@ -1,4 +1,3 @@
-import { __ } from "@wordpress/i18n";
 import ZoomImage from "../Components/Theme/ZoomImage";
 import ImageMagnify from "../Components/Theme/ImageMagnify";
 import ImagePano from "../Components/Theme/ImagePano";
@@ -14,14 +13,16 @@ const themeMap = {
 
 const Viewer = ({ attributes: saved, clientId }) => {
   const attributes = withDefaultImage(saved);
-  const { viewerType } = attributes;
+  const { viewerType, img } = attributes;
+  if (!img.url) return null;
 
   const SelectedComponent = themeMap[viewerType];
 
   if (SelectedComponent) {
     return <SelectedComponent attributes={attributes} clientId={clientId} />;
   }
-  return <p>{__("No viewer found for type:", "image-viewer")} {viewerType}</p>;
+  // A viewer made with the Pro version, now shown without it.
+  return saved.img?.isDefault ? null : <img src={img.url} alt={img.alt || img.title || ""} />;
 };
 
 export default Viewer;

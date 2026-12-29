@@ -42,7 +42,7 @@ const Map = ({
   const updateSize = (val, key) => {
     const size = parseFloat(val);
     if (!Number.isNaN(size)) {
-      updateItem(activeIndex, pixel ? size : Math.min(size, 100), key);
+      updateItem(activeIndex, pixel ? size : Math.min(Math.max(size, 0), 100), key);
     }
   };
 
@@ -187,10 +187,10 @@ const Map = ({
           onChange={(val) => updateSize(val, "left")}
         />
 
-        <div className="itemAction bPlMT20">
+        <div className="bpivb-item-action bPlMT20">
           {1 < maps.length && (
             <Button
-              className="removeItem"
+              className="bpivb-remove-item"
               onClick={() => removePosition(activeIndex)}
             >
               {__("Remove", "image-viewer")}
@@ -200,7 +200,7 @@ const Map = ({
       </PanelBody>
 
       {/* Slide Add Button  */}
-      <div className="addItem">
+      <div className="bpivb-add-item">
         <Button onClick={addPosition}>
           {__("Add New Map", "image-viewer")}
         </Button>

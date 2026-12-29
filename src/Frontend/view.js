@@ -14,11 +14,15 @@ const mountViewers = () => {
       return; // The other viewers on the page still load.
     }
 
+    // Not the id: a page can show one viewer twice, and ids can be typed into a page.
+    const scope = Math.random().toString(36).slice(2);
+    directory.dataset.bpivbScope = scope;
+
     createRoot(directory).render(
       <>
-        <Style attributes={attributes} id={directory.id} />
+        <Style attributes={attributes} scope={scope} />
         <div className="bpivbImageViewer">
-          <Viewer attributes={attributes} clientId={directory.id} />
+          <Viewer attributes={attributes} clientId={scope} />
         </div>
       </>,
     );

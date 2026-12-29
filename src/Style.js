@@ -1,11 +1,14 @@
 import { sanitizeStyleTag } from './utils/sanitizeStyleTag';
 import { cssSafeAttributes } from './utils/cssSafeAttributes';
-import { cssSafeId } from './utils/cssSafeId';
+import { safeBorder } from './utils/safeStyle';
+import { panoHeight } from './utils/panoHeight';
 
-const Style = ({ attributes: savedAttributes, id }) => {
+const Style = ({ attributes: savedAttributes, scope }) => {
 	const { width, height, magnify, zoom } = cssSafeAttributes(savedAttributes);
 
-	const mainEl = `#${cssSafeId(id)}`;
+	// Set by our scripts, so markup typed into a page cannot share it. The :not() gives the
+	// selector the weight of an id, which themes do not override by accident.
+	const mainEl = `[data-bpivb-scope="${scope}"]:not(#_)`;
 	const magnifyp = `${mainEl} .bpivb-magnify`;
 	const magnifyLens = `${magnifyp} .bpivb-magnify-lens`;
 	const bpivbImageViewer = `${mainEl} .bpivbImageViewer`;
@@ -32,11 +35,11 @@ const Style = ({ attributes: savedAttributes, id }) => {
 			text-align:center;
 		}
    ${bpivbZoomWapper}{
-	    border: ${zoom?.border?.width} ${zoom?.border?.style} ${zoom?.border?.color};
+	    border: ${safeBorder(zoom?.border)};
 	  }
 
 		${mainEl} .bpivbPanorama{
-			height:${height};
+			height:${panoHeight(height)};
 			width:${width};
 		}
 		${magnifyLens}{

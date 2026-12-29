@@ -374,8 +374,8 @@ function bpivb_register_patterns() {
 					'height'      => '480px',
 					'autoRotate'  => true,
 					'rotateSpeed' => 2,
-					// true hides the viewer's control bar.
-					'hideControl' => true,
+					// Shows the zoom and fullscreen buttons.
+					'hideControl' => false,
 					'autoPlay'    => true,
 					// A 360° view read at content width is mostly sky; it needs
 					// the room the group already gives it.

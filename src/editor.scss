@@ -72,6 +72,6 @@ $primaryColor: #4527a4;
 }
 
 // WordPress puts a margin on dashicons inside icon buttons.
-:is(.bpivbTabPanel, .bPlDropdownPopover) .components-button.has-icon .dashicon {
+:is(.bpivbTabPanel, .bpivbPopover) .components-button.has-icon .dashicon {
   margin: 0;
 }

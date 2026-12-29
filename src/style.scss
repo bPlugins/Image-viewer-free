@@ -55,10 +55,20 @@ $primaryColor: #4527a4;
 				}
 			}
 
+			// Cuts off the areas at the image edge. "clip" cannot be scrolled by a focused link.
+			.bpivbMapLayer {
+				position: absolute;
+				inset: 0;
+				overflow: hidden;
+				overflow: clip;
+				pointer-events: none;
+			}
+
 			// The ring is only for people who move with the keyboard. It is drawn
 			// inside, because the shapes cut off whatever is outside.
 			.bpivbMapArea {
 				outline: none;
+				pointer-events: auto;
 
 				&:focus-visible {
 					outline: 3px solid #fff;
@@ -95,6 +105,10 @@ $primaryColor: #4527a4;
 					border-radius: 50%;
 					background: rgba(255, 255, 255, 0.7);
 					animation: bpivbMapMarkerPulse 1.8s ease-out infinite;
+
+					@media (prefers-reduced-motion: reduce) {
+						animation: none;
+					}
 				}
 			}
 		}

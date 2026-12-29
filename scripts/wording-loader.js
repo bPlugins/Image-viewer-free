@@ -1,5 +1,5 @@
 /**
- * Build-time wording for the shared bpl-tools sources.
+ * Build-time wording and icons for the shared bpl-tools sources.
  *
  * bpl-tools stays untouched. The free plugin must not promise "locked" or
  * "unlocked" features, so the few lines that say so are replaced here while the
@@ -16,6 +16,12 @@ const REPLACEMENTS = {
 	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
+	"import { crownIcon, arrowRightIcon }": "import { arrowRightIcon }",
+	// Nor a padlock beside "Secure checkout".
+	"chatIcon, lockIcon }": "chatIcon, shieldIcon }",
+	"icon: lockIcon": "icon: shieldIcon",
+	// The popups open outside the settings panel, so they get a class of this plugin.
+	"contentClassName='bPlDropdownPopover'": "contentClassName='bPlDropdownPopover bpivbPopover'",
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 	// Uninstall keeps the data while the Pro version is installed.
@@ -23,10 +29,13 @@ const REPLACEMENTS = {
 		"When enabled, %s data is deleted when the plugin is uninstalled, unless its Pro version is still installed.",
 };
 
+// Icons nobody uses any more.
+const UNUSED_ICONS = /export const (?:lock|key|crown)Icon = [\s\S]*?<\/svg>;/g;
+
 module.exports = function wordingLoader(source) {
 	let out = source;
 	for (const [from, to] of Object.entries(REPLACEMENTS)) {
 		out = out.split(from).join(to);
 	}
-	return out;
+	return out.replace(UNUSED_ICONS, "");
 };

@@ -52,62 +52,84 @@ class bpivbFreeBlock
                     ],
                 ],
 
-                'callback' => function ($data) {
-                    $url = $data->get_param('url');
-
-                    if (!$url) {
-                        return new WP_Error('no_url', __('No URL provided', 'image-viewer'), ['status' => 400]);
-                    }
-
-                    // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
-                    // that was cut short can be told apart from one that just fits.
-                    $max_bytes = 25 * MB_IN_BYTES;
-                    $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1]);
-
-                    if (is_wp_error($response)) {
-                        return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 500]);
-                    }
-
-                    if (strlen(wp_remote_retrieve_body($response)) > $max_bytes) {
-                        return new WP_Error('image_too_large', __('The image is larger than 25 MB.', 'image-viewer'), ['status' => 413]);
-                    }
-
-                    if (200 !== wp_remote_retrieve_response_code($response)) {
-                        return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 502]);
-                    }
-
-                    $body = wp_remote_retrieve_body($response);
-                    // A server that sends the header twice gives a list.
-                    $type = (string) current((array) wp_remote_retrieve_header($response, 'content-type'));
-                    // Safe Image Mime Types Whitelist
-                    $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
-                    $clean_type = '';
-                    foreach ( $allowed_mime_types as $mime ) {
-                        if ( strpos( strtolower( $type ), $mime ) !== false ) {
-                            $clean_type = $mime;
-                            break;
-                        }
-                    }
-                    if ( empty( $clean_type ) ) {
-                        return new WP_Error('invalid_mime', __('The requested file is not a valid image format.', 'image-viewer'), ['status' => 400]);
-                    }
-                    // Use $clean_type instead of raw $type in headers
-                    add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $clean_type) {
-                        // WordPress way to send headers (no direct header())
-                        $server->send_headers([
-                            'Content-Type'              => $clean_type, // Safely use the whitelisted MIME type
-                            'Cache-Control'             => 'max-age=3600',
-                            'Content-Length'            => strlen($body),
-                            'X-Content-Type-Options'    => 'nosniff',
-                        ]);
-                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- raw image bytes of a whitelisted image type, sent with nosniff; escaping would corrupt them.
-                        echo $body;
-                        return true;
-                    }, 10, 4);
-                    return new WP_REST_Response(null, 200);
-                },
+                'callback' => [$this, 'proxyImage'],
             ]);
         });
+    }
+
+    // Sends the image of the address, from the kept copy when there is one.
+    public function proxyImage($request)
+    {
+        $url = $request->get_param('url');
+
+        if (!$url) {
+            return new WP_Error('no_url', __('No URL provided', 'image-viewer'), ['status' => 400]);
+        }
+
+        $body = bpivb_image_cache_get($url);
+        if ('' === $body) {
+            return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 502]);
+        }
+
+        if (false === $body) {
+            $body = $this->fetchImage($url);
+            bpivb_image_cache_set($url, is_wp_error($body) ? '' : $body);
+            if (is_wp_error($body)) {
+                return $body;
+            }
+        }
+
+        $type = $this->imageType($body);
+        add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $type) {
+            // WordPress way to send headers (no direct header())
+            $server->send_headers([
+                'Content-Type'              => $type,
+                'Cache-Control'             => 'max-age=3600',
+                'Content-Length'            => strlen($body),
+                'X-Content-Type-Options'    => 'nosniff',
+            ]);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- raw image bytes of a whitelisted image type, sent with nosniff; escaping would corrupt them.
+            echo $body;
+            return true;
+        }, 10, 4);
+        return new WP_REST_Response(null, 200);
+    }
+
+    // Image bytes from another website, or an error.
+    private function fetchImage($url)
+    {
+        // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
+        // that was cut short can be told apart from one that just fits.
+        $max_bytes = 25 * MB_IN_BYTES;
+        $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1, 'timeout' => 20]);
+
+        if (is_wp_error($response)) {
+            return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 500]);
+        }
+
+        $body = wp_remote_retrieve_body($response);
+        if (strlen($body) > $max_bytes) {
+            return new WP_Error('image_too_large', __('The image is larger than 25 MB.', 'image-viewer'), ['status' => 413]);
+        }
+
+        if (200 !== wp_remote_retrieve_response_code($response)) {
+            return new WP_Error('fetch_failed', __('Failed to fetch image', 'image-viewer'), ['status' => 502]);
+        }
+
+        if (!$this->imageType($body)) {
+            return new WP_Error('invalid_mime', __('The requested file is not a valid image format.', 'image-viewer'), ['status' => 400]);
+        }
+
+        return $body;
+    }
+
+    // The type is read from the file itself, whatever the other server calls it.
+    private function imageType($body)
+    {
+        $size = getimagesizefromstring($body);
+        $type = $size ? $size['mime'] : '';
+
+        return in_array($type, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true) ? $type : '';
     }
 
     // Data both the editor and the page script read. `build` is where the panorama files

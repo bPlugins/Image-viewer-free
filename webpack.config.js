@@ -25,7 +25,7 @@ const dropGoogleFontImports = {
 // bpl-tools styles for controls this plugin never renders (media area, popovers, url
 // input, rate box, demos gallery, block icon colours). Only selectors with these names are dropped.
 const UNUSED_BPL =
-  /\.(actions|bPlDashboardPricingLoading|pricingLoadingSpinner|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|bPlDashboardFeatureCompareLoading|fcSpinner|fcPlanPro|bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
+  /\.(actions|bPlDashboardPricingLoading|pricingLoadingSpinner|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|bPlDashboardFeatureCompareLoading|fcSpinner|fcPlanPro|bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|playBtn|bannerCaption|videoBtn|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -35,6 +35,16 @@ const dropUnusedBplStyles = {
     } else if (kept.length !== rule.selectors.length) {
       rule.selectors = kept;
     }
+  },
+  // An animation whose rule was dropped above goes too.
+  OnceExit(root) {
+    const used = [];
+    root.walkDecls(/^animation(-name)?$/, (decl) => used.push(...decl.value.split(/[\s,]+/)));
+    root.walkAtRules(/keyframes$/, (atRule) => {
+      if (!used.includes(atRule.params)) {
+        atRule.remove();
+      }
+    });
   },
   // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
   // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
@@ -47,7 +57,29 @@ const dropUnusedBplStyles = {
   },
 };
 
-const withFontImportsDropped = (loader) => {
+// The panorama library and the shared bpl-tools controls name their classes for everybody.
+// Their rules are limited to this plugin's own block, panels and dashboard here. :where()
+// keeps the weight of every rule as it was.
+const SCOPES = [
+  { file: /@photo-sphere-viewer[\\/]/, scope: ":where(.wp-block-bpivb-image-viewer-directory)" },
+  { file: /bpl-tools[\\/]Components[\\/]/, scope: ":where(.bpivbTabPanel, .bpivbPopover, .bpivbProCard, .bPlDashboard)" },
+];
+const scopeSharedStyles = {
+  postcssPlugin: "scope-shared-styles",
+  Once(root) {
+    const { scope } = SCOPES.find(({ file }) => file.test(root.source?.input?.file)) || {};
+    if (!scope) {
+      return;
+    }
+    root.walkRules((rule) => {
+      if (!/keyframes$/.test(rule.parent.name)) {
+        rule.selectors = rule.selectors.map((selector) => `${scope} ${selector.replace(/\.badge\b/, ".bpivbProBadge")}`);
+      }
+    });
+  },
+};
+
+const withOwnPostcssPlugins = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
   }
@@ -58,7 +90,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropUnusedBplStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeSharedStyles, dropUnusedBplStyles],
       },
     },
   };
@@ -66,7 +98,7 @@ const withFontImportsDropped = (loader) => {
 
 const rules = [
   ...defaultConfig.module.rules.map((rule) =>
-    Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
+    Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withOwnPostcssPlugins) } : rule,
   ),
   // Listed before the wording rule, so it runs after it and sees the final strings.
   {

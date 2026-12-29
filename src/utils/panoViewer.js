@@ -22,7 +22,8 @@ class WholeImageAdapter extends EquirectangularAdapter {
 }
 
 // Loaded on demand from pano() so the other viewer modes don't carry three.js.
-export const createPanoViewer = ({ container, src, autoRotate, rotateSpeed, hideControl, lang }) => {
+export const createPanoViewer = ({ container, src, autoRotate: rotates, rotateSpeed, hideControl, lang }) => {
+  const autoRotate = rotates && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const viewer = new Viewer({
     container,
     adapter: [WholeImageAdapter, { useXmpData: false }],

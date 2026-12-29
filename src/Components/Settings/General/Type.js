@@ -3,7 +3,8 @@ import { __ } from '@wordpress/i18n';
 import { viewerTypeOpt } from '../../../utils/options';
 import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
 import Label from '../../../../../bpl-tools/Components/Label/Label';
-import { perUnit, pxUnit } from '../../../../../bpl-tools/utils/options';
+import { perUnit, pxUnit, vhUnit } from '../../../../../bpl-tools/utils/options';
+import { panoHeight } from '../../../utils/panoHeight';
 
 const Type = ({ attributes, setAttributes }) => {
   const { img, viewerType, width, height } = attributes;
@@ -20,7 +21,7 @@ const Type = ({ attributes, setAttributes }) => {
         {viewerType === 'pano' && (
           <>
             <UnitControl className="bPlMT20" label={__('Width:', 'image-viewer')} labelPosition="left" value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
-            <UnitControl className="bPlMT10" label={__('Height:', 'image-viewer')} labelPosition="left" value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
+            <UnitControl className="bPlMT10" label={__('Height:', 'image-viewer')} labelPosition="left" value={/%$/.test(height) ? panoHeight(height) : height} placeholder="320" onChange={val => setAttributes({ height: val })} units={[pxUnit(), vhUnit()]} />
           </>
         )}
       </PanelBody>

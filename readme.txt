@@ -80,7 +80,8 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator, and in your templates and widgets. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* Your server keeps a copy of a downloaded panorama for up to 12 hours in `uploads/bpivb-image-cache`, at most 100 MB in total. The copies are deleted when they expire and when you deactivate the plugin.
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
 = Plugin dashboard (Help And Demo) =
@@ -111,14 +112,14 @@ The license texts are in `assets/third-party-licenses.txt`.
 
 The non-minified source code for this plugin is on our public repository: [https://github.com/bPlugins/Image-viewer-free](https://github.com/bPlugins/Image-viewer-free)
 
-Releases since 1.1.2 are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
+Releases before 1.1.2 can be untagged or differ from the git tag with the same number; their exact code is in the WordPress.org SVN tags (https://plugins.svn.wordpress.org/image-viewer/tags/). Releases since 1.1.2 are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
 
-The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0 (commit d320866)). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build them yourself:
 
 1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.5`
-2. Clone bpl-tools next to it and check out its tag: `git checkout v3.2.0`. Do not run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it and check out the same version: `git checkout d320866` (tag v3.2.0). Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
@@ -169,11 +170,15 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 = Does deleting the plugin remove my viewers? =
 
-Only if you turn that on in the plugin's Settings tab first. On a multisite network only the current site is cleaned.
+Only if you turn that on in the plugin's Settings tab first. While the Pro version is installed they stay, because Pro uses the same viewers. On a multisite network only the current site is cleaned.
 
 = Can I use the zoom viewer with the keyboard? =
 
 Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the arrow keys to move around.
+
+= Why does a panorama from another website not show in an author's post? =
+
+For visitors, your server fetches images from other websites only for content written by an editor or administrator. In other posts the browser asks the other website directly, and many websites refuse that. Upload the image to your Media Library, or let a developer allow a website with the `bpivb_proxy_allowed_hosts` filter.
 
 == Screenshots ==
 
@@ -204,7 +209,7 @@ Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the 
 == Changelog ==
 
 = 1.1.5 =
-* Security: The panorama image proxy serves visitors only for published content written by an editor or administrator, and without a signature only editors and administrators can use it.
+* Security: The panorama image proxy serves visitors only for published content written by an editor or administrator and for your templates and widgets. Without a signature only editors and administrators can use it.
 * Security: The list of image viewers in the REST API is only for people who can edit them.
 * Fix: Opening a post with the block no longer marks it as changed.
 * Fix: The same viewer can be shown twice on one page.
@@ -236,12 +241,21 @@ Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the 
 * Fix: Switching the viewer type keeps the settings of every type.
 * Fix: The magnifier no longer stops the touch menus of themes and other plugins.
 * Fix: Viewers work when a speed plugin joins or delays the scripts, and panoramas from other sites load on cached pages and with plain permalinks.
-* Fix: The page scrolls over an image that has zoom turned off.
+* Fix: The page scrolls over an image that has zoom and pan turned off.
 * Fix: The shortcode shows a viewer that sits inside a group or column.
 * New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is.
 * Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are.
 * Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
+* Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours.
+* Fix: Links and titles of map areas can no longer cover the page outside the image, and image borders are at most 100px wide.
+* Fix: Map area links to page anchors, relative addresses and text message (sms) numbers work.
+* Fix: A panorama with a height in percent, or without a height, is shown instead of staying empty.
+* Fix: Redo works again after undoing a change in a new block.
+* Fix: A text written in square brackets in a title or alt text is shown as it is.
+* Fix: Text typed into a post can no longer change how another viewer on the page looks.
+* Tweak: Panoramas and map markers do not move on their own for visitors who asked their device for less motion.
+* Tweak: The 360° panorama tour pattern shows its zoom and full screen buttons.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
@@ -314,4 +328,4 @@ Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the 
 == Upgrade Notice ==
 
 = 1.1.5 =
-Security fixes for the panorama image proxy. Please update.
+Security fixes for the panorama image proxy. Please update. Clear your page cache after the update.

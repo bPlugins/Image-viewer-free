@@ -4,7 +4,7 @@ export const safeLink = (link) => {
   if (typeof link !== "string" || !link) return undefined;
   try {
     const { protocol } = new URL(link, window.location.href);
-    return ["http:", "https:", "mailto:", "tel:"].includes(protocol) ? link : undefined;
+    return ["http:", "https:", "mailto:", "tel:", "sms:"].includes(protocol) ? link : undefined;
   } catch (err) {
     return undefined;
   }

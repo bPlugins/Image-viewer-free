@@ -194,11 +194,9 @@
               $container.children('.bpivb-magnify-lens').css('background-image', sBgUrl);
             } else {
               // Built as an element, not an HTML string, so a quote in the address cannot add attributes.
-              $image.before($('<div class="bpivb-magnify-lens loading"></div>').css('background', sBgUrl + ' 0 0 no-repeat'));
+              $image.before($('<div class="bpivb-magnify-lens"></div>').css('background', sBgUrl + ' 0 0 no-repeat'));
             }
             $lens = $container.children('.bpivb-magnify-lens');
-            // Remove the "Loading..." text
-            $lens.removeClass('loading');
             // Cache dimensions and offsets for improved performance
             // NOTE: This code is inside the load() function, which is important. The width and
             // height of the object would return 0 if accessed before the image is fully loaded.
@@ -300,6 +298,8 @@
         if ($this.parent('div.bpivb-magnify').length && $lens.length) {
           if (sStyle) $this.attr('style', sStyle);
           else $this.removeAttr('style');
+          // An open lens goes away without its fade out, which would do this.
+          if ($lens.is(':visible')) $html.removeClass('bpivb-magnifying');
           $this.unwrap();
           $lens.remove();
         }

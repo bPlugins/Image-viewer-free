@@ -88,10 +88,16 @@ const unescapeJs = (s) => {
 	}
 	return out;
 };
+// Plural and context texts are not right before the domain, so the whole file is searched.
+const usedAnywhere = (text) => {
+	const forms = [text, JSON.stringify(text).slice(1, -1)];
+	return new Set(built.filter((f) => forms.some((form) => sources.get(f).includes(form))));
+};
 const needles = [',"' + name + '"', ",'" + name + "'", ', "' + name + '"', ", '" + name + "'"];
+const sources = new Map(built.map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]));
 const usedBy = new Map(); // string -> Set(build file)
 for (const f of built) {
-	const s = fs.readFileSync(path.join(root, f), 'utf8');
+	const s = sources.get(f);
 	for (const needle of needles) {
 		let i = -1;
 		while ((i = s.indexOf(needle, i + 1)) !== -1) {
@@ -136,7 +142,8 @@ const out = entries.map((entry) => {
 	const isSrcRef = (l) => l.startsWith('#: ') && l.slice(3).split(' ').some(isJsSrc);
 	if (!lines.some(isSrcRef)) return entry;
 
-	const files = usedBy.get(text);
+	const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
+	const files = special ? usedAnywhere(text) : usedBy.get(text);
 	const kept = [];
 	for (const l of lines) {
 		if (!l.startsWith('#: ')) {
@@ -153,11 +160,9 @@ const out = entries.map((entry) => {
 		kept.splice(at < 0 ? kept.length : at, 0, '#: ' + [...files].join(' '));
 	} else {
 		fallback++;
-		// A plain string that no built file uses and no PHP file uses is dead. Plural and
-		// context strings are kept: their text is not the literal before the domain.
+		// A string that no built file uses and no PHP file uses is dead.
 		const hasOther = kept.some((l) => l.startsWith('#: '));
-		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
-		if (!hasOther && !special) {
+		if (!hasOther) {
 			dropped++;
 			return null;
 		}

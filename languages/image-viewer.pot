@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T04:15:57+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:23:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -37,28 +37,29 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#: image-viewer-block.php:59
+#: image-viewer-block.php:66
 msgid "No URL provided"
 msgstr ""
 
-#: image-viewer-block.php:68
-#: image-viewer-block.php:76
+#: image-viewer-block.php:71
+#: image-viewer-block.php:107
+#: image-viewer-block.php:116
 msgid "Failed to fetch image"
 msgstr ""
 
-#: image-viewer-block.php:72
+#: image-viewer-block.php:112
 msgid "The image is larger than 25 MB."
 msgstr ""
 
-#: image-viewer-block.php:92
+#: image-viewer-block.php:120
 msgid "The requested file is not a valid image format."
 msgstr ""
 
-#: image-viewer.php:71
+#: image-viewer.php:78
 msgid "All In One Image Viewer was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: image-viewer.php:72
+#: image-viewer.php:79
 msgid "All In One Image Viewer was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -511,7 +512,7 @@ msgid "Paste the code where the viewer should appear and replace <code>YOUR_ID</
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Security: The panorama image proxy serves visitors only for published content written by an editor or administrator, and without a signature only editors and administrators can use it."
+msgid "Security: The panorama image proxy serves visitors only for published content written by an editor or administrator and for your templates and widgets. Without a signature only editors and administrators can use it."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -599,7 +600,7 @@ msgid "Fix: Viewers work when a speed plugin joins or delays the scripts, and pa
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: The page scrolls over an image that has zoom turned off."
+msgid "Fix: The page scrolls over an image that has zoom and pan turned off."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -620,6 +621,42 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Links and titles of map areas can no longer cover the page outside the image, and image borders are at most 100px wide."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Map area links to page anchors, relative addresses and text message (sms) numbers work."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A panorama with a height in percent, or without a height, is shown instead of staying empty."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Redo works again after undoing a change in a new block."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A text written in square brackets in a title or alt text is shown as it is."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Text typed into a post can no longer change how another viewer on the page looks."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Panoramas and map markers do not move on their own for visitors who asked their device for less motion."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The 360° panorama tour pattern shows its zoom and full screen buttons."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1176,10 +1213,6 @@ msgstr ""
 msgid "Map area %d"
 msgstr ""
 
-#: build/Frontend/view.js
-msgid "No viewer found for type:"
-msgstr ""
-
 #: build/Frontend/view.js build/index.js
 msgid "Zoomable image. Plus and minus zoom, zero resets."
 msgstr ""
@@ -1244,6 +1277,10 @@ msgstr ""
 msgid "Map"
 msgstr ""
 
+#: build/index.js
+msgid "Choose an image in the block settings."
+msgstr ""
+
 #: src/block.json
 msgctxt "block title"
 msgid "Image Viewer"
@@ -1290,24 +1327,28 @@ msgid "panorama"
 msgstr ""
 
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin/dashboard.js
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
@@ -1395,6 +1436,7 @@ msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
@@ -1468,18 +1510,6 @@ msgstr ""
 #: build/admin/dashboard.js
 msgid "Close"
 msgstr ""
-
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
 
 #: build/admin/dashboard.js
 msgid "/mo"
@@ -1566,6 +1596,7 @@ msgid "Single Site"
 msgstr ""
 
 #. translators: %d: Number of sites.
+#: build/admin/dashboard.js
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""

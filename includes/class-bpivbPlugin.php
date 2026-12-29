@@ -13,6 +13,7 @@ class bpivbFreePlugin
     public function bpivb_Load_Dependencies()
     {
         require_once BPIVB_PLUGIN_PATH . 'includes/function.php';
+        require_once BPIVB_PLUGIN_PATH . 'includes/image-cache.php';
         require_once BPIVB_PLUGIN_PATH . 'image-viewer-block.php';
         require_once BPIVB_PLUGIN_PATH . 'includes/class-shortCode.php';
         require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbOptions.php';
