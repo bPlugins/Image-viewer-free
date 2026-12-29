@@ -12,14 +12,14 @@ const themeMap = {
   map: ImageMapFront,
 };
 
-const Viewer = ({ attributes: saved, clientId, imageMapEle }) => {
+const Viewer = ({ attributes: saved, clientId }) => {
   const attributes = withDefaultImage(saved);
   const { viewerType } = attributes;
 
   const SelectedComponent = themeMap[viewerType];
 
   if (SelectedComponent) {
-    return <SelectedComponent attributes={attributes} clientId={clientId} imageMapEle={imageMapEle} />;
+    return <SelectedComponent attributes={attributes} clientId={clientId} />;
   }
   return <p>{__("No viewer found for type:", "image-viewer")} {viewerType}</p>;
 };

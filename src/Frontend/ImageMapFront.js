@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { __, sprintf } from "@wordpress/i18n";
 import { isPixelMaps } from "../utils/mapUnit";
 import { safeLink } from "../utils/safeLink";
 import { safeBorder, safeStyle } from "../utils/safeStyle";
@@ -31,6 +32,8 @@ const clampBox = ({ top, left, width, height }) => {
   const t = Math.min(Math.max(top, 0), 100 - h);
   return { top: t, left: l, width: w, height: h };
 };
+
+const textOf = (title) => (typeof title === "string" ? title : "");
 
 const ImageMapFront = ({ attributes, clientId }) => {
   // clientId is unique on the page, also when one viewer is shown twice.
@@ -77,16 +80,19 @@ const ImageMapFront = ({ attributes, clientId }) => {
           visibly on mobile). Doubles as the visible colored overlay when
           "Show Map Area On Frontend" is on; transparent otherwise. */}
       {maps.map((map, index) => {
-        const { link, title, target, mapColor, mapBorder, shape, mapShow } = map;
+        const { link, target, mapColor, mapBorder, shape, mapShow } = map;
+        const title = textOf(map.title);
         const { top, left, width, height } = boxOf(map);
+        const href = safeLink(link);
         const descId = `bpivb-map-area-desc-${clientId}-${index}`;
         return (
           <a
             key={"hotspot-" + index}
-            href={safeLink(link)}
+            className="bpivbMapArea"
+            href={href}
             target={target === "_blank" ? "_blank" : undefined}
             rel={target === "_blank" ? "noopener noreferrer" : undefined}
-            aria-label={title}
+            aria-label={title || (href ? sprintf(/* translators: %d: number of the map area. */ __("Map area %d", "image-viewer"), index + 1) : undefined)}
             aria-describedby={title ? descId : undefined}
             onMouseEnter={() => setActiveIndex(index)}
             onMouseLeave={() => setActiveIndex(null)}
@@ -99,7 +105,6 @@ const ImageMapFront = ({ attributes, clientId }) => {
               width: width + unit,
               height: height + unit,
               display: "block",
-              outline: "none",
               zIndex: 20,
               background: mapShow ? safeStyle(mapColor) : "transparent",
               border: mapShow ? safeBorder(mapBorder) : "none",
@@ -138,7 +143,7 @@ const ImageMapFront = ({ attributes, clientId }) => {
           hidden by default; shown instantly (no native title delay) when
           its hotspot is hovered or focused. */}
       {maps.map((map, index) => {
-        const { title } = map;
+        const title = textOf(map.title);
         if (!title) return null;
         const { top, left } = boxOf(map);
         const isActive = activeIndex === index;

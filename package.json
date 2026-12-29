@@ -1,6 +1,6 @@
 {
   "name": "image-viewer",
-  "version": "1.0.10",
+  "version": "1.1.5",
   "description": "A Gutenberg block to embed images with few advance options such as zoom, pin, magnify, map and Pano.",
   "author": "The WordPress Contributors",
   "license": "GPL-3.0-or-later",
@@ -10,7 +10,6 @@
     "build",
     "includes",
     "languages",
-    "vendor",
     "image-viewer.php",
     "image-viewer-block.php",
     "uninstall.php",

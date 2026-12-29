@@ -4,13 +4,12 @@ import { TabPanel, Dashicon, ToolbarGroup, ToolbarButton } from '@wordpress/comp
 
 // Settings Components
 import { tabController } from '../../utils/tabController';
-import { allStyles, generalStyleTabs, themePreview } from '../../utils/options';
+import { generalStyleTabs, themePreview } from '../../utils/options';
 import Zoom from './General/Zoom';
 import Magnify from './General/Magnify';
 import Pano from './General/Pano';
 import Map from './General/Map';
 import Type from './General/Type';
-import { updateStyle } from '../../utils/functions';
 import ThemeSwitcher from '../themeSwitcher/ThemeSwitcher';
 import ProCard from './ProCard';
 
@@ -63,7 +62,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, addPosition, removeP
         )}
 
         {/* ThemeSwitcher  */}
-        <ThemeSwitcher themes={themePreview} value={viewerType} isTooltip={true} visibleCount={7} buttonLabel={__("More Themes", "image-viewer")} onChange={val => updateStyle(val, attributes, setAttributes, allStyles)} />
+        <ThemeSwitcher themes={themePreview} value={viewerType} onChange={val => setAttributes({ viewerType: val })} />
       </BlockControls>
     </>
   );

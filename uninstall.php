@@ -4,6 +4,7 @@
  *
  * Cleans up plugin data when the plugin is deleted from the admin.
  * Only runs if the user has opted in via the "Delete data on uninstall" setting.
+ * On a network it cleans the site WordPress runs it on, the other sites keep their data.
  *
  * @package image-viewer
  */

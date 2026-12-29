@@ -42,52 +42,6 @@ export const themePreview = [
   },
 ];
 
-// All StyleCSS
-export const allStyles = {
-  zoom: {
-    disablePan: false,
-    disableZoom: false,
-    disableXAxis: false,
-    disableYAxis: false,
-    duration: 200,
-    panOnlyWhenZoomed: false,
-    startScale: 1,
-    step: 0.3,
-    contain: 'null',
-    border: {
-      color: '#11d67400',
-      width: '2px',
-      style: 'solid',
-    },
-  },
-  magnify: {
-    shadow: [
-      {
-        hOffset: '0px',
-        vOffset: '0px',
-        blur: '0px',
-        spreed: '7px',
-        color: 'rgba(255, 255, 255, 0.85)',
-        isInset: true,
-      },
-    ],
-    speed: 200,
-    timeOut: -1,
-    finalWidth: 500,
-    finalHeight: 500,
-    magnifieWidth: 500,
-    magnifieHeight: 500,
-    limitBounds: true,
-    height: 200,
-  },
-  width: '100%',
-  height: '320px',
-  autoRotate: true,
-  rotateSpeed: 2,
-  hideControl: true,
-  autoPlay: true,
-};
-
 //All Theme Style Options
 export const viewerTypeOpt = [
   { label: __("Zoom", "image-viewer"), value: "zoom" },

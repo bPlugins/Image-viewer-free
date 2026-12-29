@@ -127,14 +127,12 @@ function bpivb_pattern_panorama() {
 /**
  * One image-map hotspot.
  *
- * Coordinates are pixels measured inside the image container, not percentages,
- * so these are placed for the height each pattern sets and are meant to be
- * nudged once a real image is in.
+ * Numbers are percentages of the image, meant to be nudged once a real image is in.
  *
- * @param int    $left   Left offset in pixels.
- * @param int    $top    Top offset in pixels.
- * @param int    $width  Width in pixels.
- * @param int    $height Height in pixels.
+ * @param int    $left   Left offset.
+ * @param int    $top    Top offset.
+ * @param int    $width  Width.
+ * @param int    $height Height.
  * @param string $title  Tooltip title.
  * @param string $link   Destination.
  * @return array
@@ -293,8 +291,6 @@ function bpivb_register_patterns() {
 					array(
 						'viewerType' => 'zoom',
 						'img'        => array( 'id' => null, 'url' => $detail, 'alt' => __( 'Survey readings, 2019 to 2026', 'image-viewer' ), 'title' => '' ),
-						'width'      => '100%',
-						'height'     => '460px',
 						'zoom'       => array(
 							'disablePan'         => false,
 							'disableZoom'        => false,
@@ -328,8 +324,6 @@ function bpivb_register_patterns() {
 				array(
 					'viewerType' => 'magnify',
 					'img'        => array( 'id' => null, 'url' => $detail, 'alt' => __( 'Survey readings, 2019 to 2026', 'image-viewer' ), 'title' => '' ),
-					'width'      => '100%',
-					'height'     => '520px',
 				)
 			),
 			'wide'
@@ -349,8 +343,6 @@ function bpivb_register_patterns() {
 				array(
 					'viewerType' => 'map',
 					'img'        => array( 'id' => null, 'url' => $plan, 'alt' => __( 'Floor plan of the building', 'image-viewer' ), 'title' => '' ),
-					'width'      => '100%',
-					'height'     => 'auto',
 					'maps'       => array(
 						bpivb_pattern_hotspot( 3, 6, 33, 51, __( 'Studio', 'image-viewer' ) ),
 						bpivb_pattern_hotspot( 37, 6, 60, 51, __( 'Workshop', 'image-viewer' ) ),

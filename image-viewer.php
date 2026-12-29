@@ -16,17 +16,34 @@
 // ABS PATH
 if (!defined('ABSPATH')) { exit; }
 
-// Do nothing while the Pro plugin is active, and switch this one off.
-$bpivb_pro_active = ( static function ( $self ) {
-	$pro    = array_diff( array( 'image-viewer-pro/image-viewer.php', 'image-viewer/image-viewer.php' ), array( $self ) );
+// The Pro plugin's file while Pro is on, or '' when it is not.
+$bpivb_pro = ( static function ( $self ) {
+	// Pro has already loaded, whatever its folder is called.
+	if ( defined( 'BPIVB_HAS_PRO' ) && defined( 'BPIVB_PLUGIN_PATH' ) ) {
+		return plugin_basename( BPIVB_PLUGIN_PATH . 'image-viewer.php' );
+	}
+
 	$active = (array) get_option( 'active_plugins', array() );
 	if ( is_multisite() ) {
 		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
 	}
-	return (bool) array_intersect( $pro, $active );
+	foreach ( array( 'image-viewer-pro/image-viewer.php', 'image-viewer/image-viewer.php' ) as $file ) {
+		// Only Pro ships the full Freemius SDK, so a second copy of this plugin is not taken for it.
+		if ( $file !== $self && in_array( $file, $active, true ) && is_file( WP_PLUGIN_DIR . '/' . dirname( $file ) . '/vendor/freemius/start.php' ) ) {
+			return $file;
+		}
+	}
+	return '';
 } )( plugin_basename( __FILE__ ) );
 
-if ( $bpivb_pro_active ) {
+// Switches this plugin off, because Pro already has all of its features.
+$bpivb_step_aside = static function ( $pro ) {
+	// Network active here but Pro only on this site: stay idle, or every other site would lose its viewers.
+	$network = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
+	if ( isset( $network[ plugin_basename( __FILE__ ) ] ) && ! isset( $network[ $pro ] ) ) {
+		return;
+	}
+
 	// Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
 	add_action( 'activated_plugin', static function ( $plugin ) {
 		if ( plugin_basename( __FILE__ ) === $plugin ) {
@@ -34,88 +51,74 @@ if ( $bpivb_pro_active ) {
 		}
 	} );
 
-	$bpivb_just_activated = false;
-	add_action( 'admin_init', static function () use ( &$bpivb_just_activated ) {
+	$just_activated = false;
+	add_action( 'admin_init', static function () use ( &$just_activated ) {
 		// Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
 		if ( get_transient( 'bpivb_just_activated' ) ) {
 			delete_transient( 'bpivb_just_activated' );
-			$bpivb_just_activated = true;
+			$just_activated = true;
 			unset( $_GET['activate'] );
 		}
 		deactivate_plugins( plugin_basename( __FILE__ ), true );
 	} );
 
 	// Says why the plugin is not active. Shown once, on the request that switches it off.
-	add_action( 'admin_notices', static function () use ( &$bpivb_just_activated ) {
+	add_action( 'admin_notices', static function () use ( &$just_activated ) {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
-		$message = $bpivb_just_activated
+		$message = $just_activated
 			? __( 'All In One Image Viewer was not activated because its Pro version is active and already includes all of its features.', 'image-viewer' )
 			: __( 'All In One Image Viewer was turned off because its Pro version is active and already includes all of its features.', 'image-viewer' );
 		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 	} );
+};
+
+if ( $bpivb_pro ) {
+	$bpivb_step_aside( $bpivb_pro );
 	return;
 }
 
-    // Constant
-    define( 'BPIVB_PLUGIN_VERSION', '1.1.5' );
-    define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
-    define('BPIVB_DIR', plugin_dir_url(__FILE__));
-    define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
+// Another copy of this plugin has already loaded.
+if ( defined( 'BPIVB_PLUGIN_PATH' ) || function_exists( 'iv_fs' ) ) {
+	return;
+}
 
-    // Clears this plugin's old entry from the fs_active_plugins option.
-    require_once BPIVB_PLUGIN_PATH . 'includes/forget-old-freemius-sdk.php';
+// Pro looks for this function when it is switched on beside this plugin, or loads after it.
+// It then leaves the request to this plugin, which switches itself off for the next one.
+add_action( 'bpivb_pro_loaded', $bpivb_step_aside );
+if ( ! function_exists( 'iv_fs' ) ) {
+	// The released Pro versions check for this exact name.
+	function iv_fs() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+		return new class() {
+			public function set_basename( $is_premium = false, $file = '' ) {
+				if ( $is_premium ) {
+					do_action( 'bpivb_pro_loaded', plugin_basename( $file ) );
+				}
+			}
+		};
+	}
+}
 
-    // Main file logic
-    require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbPlugin.php';
-    require_once __DIR__ . '/includes/plugin-links.php';
-    require_once __DIR__ . '/includes/block-category.php';
+// Constant
+define( 'BPIVB_PLUGIN_VERSION', '1.1.5' );
+define( 'BPIVB_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
+define( 'BPIVB_DIR', plugin_dir_url( __FILE__ ) );
+define( 'BPIVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 
-    // Ready-made sections for the inserter.
-    require_once BPIVB_PLUGIN_PATH . 'includes/patterns.php';
+// Clears this plugin's old entry from the fs_active_plugins option.
+require_once __DIR__ . '/includes/forget-old-freemius-sdk.php';
 
-    new bpivbFreePlugin();
+// Main file logic
+require_once __DIR__ . '/includes/class-bpivbPlugin.php';
+require_once __DIR__ . '/includes/plugin-links.php';
+require_once __DIR__ . '/includes/block-category.php';
 
-    // Redirect to the Help & Demo page on first activation.
-    register_activation_hook( __FILE__, 'bpivb_on_activation' );
-    add_action( 'admin_init', 'bpivb_maybe_redirect_after_activation' );
+// Ready-made sections for the inserter.
+require_once __DIR__ . '/includes/patterns.php';
 
-    /**
-     * Set a flag so we know a redirect is needed on the next admin page load.
-     */
-    function bpivb_on_activation( $network_wide = false ) {
-        // Only the first single-site activation redirects.
-        if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || get_option( 'bpivb_redirected_once' ) ) {
-            return;
-        }
-        update_option( 'bpivb_activation_redirect', true );
-    }
+// Opens the Help & Demo page on first activation.
+require_once __DIR__ . '/includes/activation-redirect.php';
+register_activation_hook( __FILE__, 'bpivb_on_activation' );
 
-    /**
-     * Redirect to the Help & Demo dashboard page once after activation.
-     */
-    function bpivb_maybe_redirect_after_activation() {
-        if ( ! get_option( 'bpivb_activation_redirect', false ) ) {
-            return;
-        }
-
-        // Wait for a real admin page load, so a background request cannot use up the redirect.
-        if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || is_network_admin() ) {
-            return;
-        }
-
-        delete_option( 'bpivb_activation_redirect' );
-        update_option( 'bpivb_redirected_once', true );
-
-        // Don't redirect on bulk activate or WP-CLI.
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
-            return;
-        }
-
-        wp_safe_redirect( admin_url( 'edit.php?post_type=bpivb&page=image_viewer_block' ) );
-        exit;
-    }
-
+new bpivbFreePlugin();

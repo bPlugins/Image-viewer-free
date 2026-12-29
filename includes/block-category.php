@@ -10,10 +10,10 @@ add_filter( 'block_categories_all', function ( $categories ) {
 			return $categories;
 		}
 	}
-	array_unshift( $categories, [
+	$categories[] = [
 		'slug'  => 'bpivb-image-viewer',
 		'title' => __( 'Image Viewer', 'image-viewer' ),
 		'icon'  => 'categories-icon dashicons dashicons-visibility',
-	] );
+	];
 	return $categories;
 } );

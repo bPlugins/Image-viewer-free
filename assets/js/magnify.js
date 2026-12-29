@@ -22,6 +22,7 @@
 
     var $that = this, // Preserve scope
       $html = $('html'),
+      bDestroyed = false,
 
       // Initiate
       init = function (el) {
@@ -179,6 +180,7 @@
         $(elZoomImage).on({
           'load': function () {
             // [2] Got image dimensions OK.
+            if (bDestroyed) return;
 
             // Fix overlap bug at the edges during magnification
             $image.css('display', 'block');
@@ -245,7 +247,9 @@
               });
             }
             // Ensure lens is closed when tapping outside of it. One listener per image.
-            $('body').off('touchstart', $image.data('hideLens')).on('touchstart', hideLens);
+            // Without a stored function .off() would remove the touch handlers of every other script.
+            if ($image.data('hideLens')) $('body').off('touchstart', $image.data('hideLens'));
+            $('body').on('touchstart', hideLens);
             $image.data('hideLens', hideLens);
 
             if ($anchor.length) {
@@ -285,11 +289,14 @@
 
     // Turn off zoom and reset to original state
     this.destroy = function () {
+      bDestroyed = true;
+      clearTimeout(nTimer);
       this.each(function () {
         var $this = $(this),
           $lens = $this.prev('div.bpivb-magnify-lens'),
           sStyle = $this.data('originalStyle');
         if ($this.data('hideLens')) $('body').off('touchstart', $this.data('hideLens'));
+        $this.removeData('hideLens');
         if ($this.parent('div.bpivb-magnify').length && $lens.length) {
           if (sStyle) $this.attr('style', sStyle);
           else $this.removeAttr('style');

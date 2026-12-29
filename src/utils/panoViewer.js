@@ -1,10 +1,31 @@
-import { Viewer } from "@photo-sphere-viewer/core";
+import { EquirectangularAdapter, Viewer } from "@photo-sphere-viewer/core";
 import { AutorotatePlugin } from "@photo-sphere-viewer/autorotate-plugin";
+
+// The library takes an image that is not 2:1 for a part of a panorama and leaves the rest
+// black. This block has always wrapped the whole image around, whatever its shape.
+class WholeImageAdapter extends EquirectangularAdapter {
+  async loadTexture(...args) {
+    const loaded = await super.loadTexture(...args);
+    const width = loaded.panoData.croppedWidth;
+    const height = width / 2;
+    loaded.panoData = {
+      ...loaded.panoData,
+      fullWidth: width,
+      fullHeight: height,
+      croppedWidth: width,
+      croppedHeight: height,
+      croppedX: 0,
+      croppedY: 0,
+    };
+    return loaded;
+  }
+}
 
 // Loaded on demand from pano() so the other viewer modes don't carry three.js.
 export const createPanoViewer = ({ container, src, autoRotate, rotateSpeed, hideControl, lang }) => {
   const viewer = new Viewer({
     container,
+    adapter: [WholeImageAdapter, { useXmpData: false }],
     panorama: src,
     // The old viewer opened a quarter turn to the left of the image centre.
     // Keep that so saved blocks open on the same view.

@@ -1,44 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-const $ = jQuery;
+import { useEffect, useRef } from 'react';
+import $ from 'jquery';
 
 const ImageMagnify = ({ attributes }) => {
-  const { viewerType, magnify, cId, img } = attributes;
-  const [magnifyEle, setMagnifyEle] = useState(null);
+  const { magnify, cId, img } = attributes;
   const wrapper = useRef(null);
 
-  // block.json ships finalWidth/finalHeight defaulted to 500/500 (a
-  // placeholder, not a real size) on every block instance. This block is
-  // responsive (width: 100%), so its actual rendered size is almost never
-  // 500x500 — and magnify.js uses finalWidth/finalHeight, not the image's
-  // real size, to compute the area where the lens can even appear. Left at
-  // 500/500, that mismatch makes large parts of the real image (whatever
-  // falls outside the assumed 500x500 box) never trigger the lens at all —
-  // verified live: with an image rendered at 645x361, hovering the right
-  // ~40% and top ~30% of the image showed nothing. Omitting the data
-  // attribute makes magnify.js fall back to measuring the image's actual
-  // on-screen size instead — correct for the untouched default. A user who
-  // deliberately sets a different Final Width/Height is still honored as-is.
+  // 500 is only block.json's placeholder. Left out, the lens uses the size the image has on screen.
   const finalWidthIsDefault = !magnify?.finalWidth || magnify.finalWidth === 500;
   const finalHeightIsDefault = !magnify?.finalHeight || magnify.finalHeight === 500;
 
   useEffect(() => {
-    // আগের instance destroy করো
-    if (magnifyEle) {
-      magnifyEle.destroy();
-      setMagnifyEle(null); // state clear করো
-    }
+    const imgEle = wrapper.current?.querySelector('img');
+    if (!imgEle) return;
 
-    // সবসময় নতুন করে init করো (else if → if)
-    // তাহলে settings change হলে destroy + reinit দুটোই হবে
-    if (viewerType === 'magnify') {
-      const imgEle = wrapper.current?.querySelector('img');
-
-      if (imgEle) {
-        const magnifyInstance = $(imgEle).bpivbMagnify();
-        setMagnifyEle(magnifyInstance);
-      }
-    }
-  }, [viewerType, magnify, img?.url]);
+    const lens = $(imgEle).bpivbMagnify();
+    return () => lens.destroy();
+  }, [magnify, img?.url]);
 
   return (
     <div>

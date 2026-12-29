@@ -1,11 +1,9 @@
 import { PanelBody, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { allStyles, viewerTypeOpt } from '../../../utils/options';
+import { viewerTypeOpt } from '../../../utils/options';
 import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
 import Label from '../../../../../bpl-tools/Components/Label/Label';
-import Notice from '../../../../../bpl-tools/Components/Notice';
 import { perUnit, pxUnit } from '../../../../../bpl-tools/utils/options';
-import { updateStyle } from '../../../utils/functions';
 
 const Type = ({ attributes, setAttributes }) => {
   const { img, viewerType, width, height } = attributes;
@@ -14,13 +12,7 @@ const Type = ({ attributes, setAttributes }) => {
     <>
       {/* Theme Style Control */}
       <PanelBody className="bPlPanelBody" title={__('Style Type ', 'image-viewer')} initialOpen={true}>
-        <SelectControl label={__('Type :', 'image-viewer')} value={viewerType} __next40pxDefaultSize={true} labelPosition="side" options={viewerTypeOpt} onChange={val => updateStyle(val, attributes, setAttributes, allStyles)} />
-        <Notice status="info" isIcon={false}>
-          {__(
-            '💡 Note : When you change a style and save it, then switch to another style and come back to the previous one, the settings may temporarily revert to their default values. But don’t worry your saved changes aren’t lost, and everything will return to how it was when you reload the page.',
-            'image-viewer'
-          )}
-        </Notice>
+        <SelectControl label={__('Type :', 'image-viewer')} value={viewerType} __next40pxDefaultSize={true} labelPosition="side" options={viewerTypeOpt} onChange={val => setAttributes({ viewerType: val })} />
       </PanelBody>
       <PanelBody className="bPlPanelBody" title={__('Image Source & Type', 'image-viewer')} initialOpen={true}>
         <Label className="bPlMB5">{__('Image:', 'image-viewer')}</Label>

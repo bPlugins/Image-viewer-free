@@ -55,8 +55,9 @@ class bpivbFreeShortcode {
 	}
 
 	// Viewers have no public pages, so their REST routes are for people who can edit them.
+	// WordPress matches routes without looking at letter case, so this does too.
 	public function bpivb_protectRestList( $result, $server, $request ) {
-		if ( preg_match( '#^/wp/v2/bpivb(/|$)#', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
+		if ( preg_match( '#^/wp/v2/bpivb(/|$)#i', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
 			return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to view Image Viewers.', 'image-viewer' ), [ 'status' => rest_authorization_required_code() ] );
 		}
 
@@ -114,20 +115,31 @@ class bpivbFreeShortcode {
 			return '';
 		}
 
-		foreach ( parse_blocks( $post->post_content ) as $block ) {
-			if ( 'bpivb/image-viewer-directory' === $block['blockName'] ) {
-				$source = static function () use ( $post ) {
-					return $post;
-				};
-				add_filter( 'bpivb_image_source_post', $source );
-				$html = render_block( $block );
-				remove_filter( 'bpivb_image_source_post', $source );
+		$block = $this->bpivb_findViewer( parse_blocks( $post->post_content ) );
+		if ( ! $block ) {
+			return $this->bpivb_shortcodeNotice( __( 'This Image Viewer has no viewer block to display.', 'image-viewer' ) );
+		}
 
-				return $html;
+		$source = static function () use ( $post ) {
+			return $post;
+		};
+		add_filter( 'bpivb_image_source_post', $source );
+		$html = render_block( $block );
+		remove_filter( 'bpivb_image_source_post', $source );
+
+		return $html;
+	}
+
+	// The first viewer block, also when it sits inside a group or a column.
+	private function bpivb_findViewer( $blocks ) {
+		foreach ( $blocks as $block ) {
+			$found = 'bpivb/image-viewer-directory' === $block['blockName'] ? $block : $this->bpivb_findViewer( $block['innerBlocks'] );
+			if ( $found ) {
+				return $found;
 			}
 		}
 
-		return $this->bpivb_shortcodeNotice( __( 'This Image Viewer has no viewer block to display.', 'image-viewer' ) );
+		return null;
 	}
 
 	/**

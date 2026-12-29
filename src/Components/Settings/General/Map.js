@@ -38,8 +38,13 @@ const Map = ({
   const pixel = isPixelMaps(maps);
   const max = pixel ? undefined : 100;
   // Kept within the image, so a typed number never turns the block into a pixel one.
-  const updateSize = (val, key) =>
-    updateItem(activeIndex, pixel ? parseFloat(val) : Math.min(parseFloat(val), 100), key);
+  // An emptied field keeps the last number.
+  const updateSize = (val, key) => {
+    const size = parseFloat(val);
+    if (!Number.isNaN(size)) {
+      updateItem(activeIndex, pixel ? size : Math.min(size, 100), key);
+    }
+  };
 
   return (
     <PanelBody
@@ -56,7 +61,7 @@ const Map = ({
         <ToggleControl
           className="bPlMT20"
           label={__("Show Map Area On Frontend", "image-viewer")}
-          checked={mapShow}
+          checked={!!mapShow}
           __nextHasNoMarginBottom={true}
           onChange={(val) => {
             updateItem(activeIndex, val, "mapShow");
@@ -107,7 +112,7 @@ const Map = ({
           __nextHasNoMarginBottom={true}
           label={__("Link", "image-viewer")}
           className="bPlMT10"
-          value={link}
+          value={link || ""}
           onChange={(val) => {
             updateItem(activeIndex, val, "link");
           }}
@@ -127,7 +132,7 @@ const Map = ({
           __nextHasNoMarginBottom={true}
           label={__("Title", "image-viewer")}
           className="bPlMT10"
-          value={title}
+          value={title || ""}
           onChange={(val) => {
             updateItem(activeIndex, val, "title");
           }}

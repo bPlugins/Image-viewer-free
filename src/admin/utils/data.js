@@ -202,7 +202,7 @@ export const welcomeInfo = adminUrl => ({
         __("Fix: Images use their alt text.", "image-viewer"),
         __("Fix: Editor settings panels of other blocks are left alone.", "image-viewer"),
         __("Fix: The plugin no longer keeps unused panorama cache rows in the database.", "image-viewer"),
-        __("Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks.", "image-viewer"),
+        __("Fix: The plugin no longer changes how your theme scrolls, except sideways while the magnifier lens is open, or the icons of other blocks.", "image-viewer"),
         __("Tweak: Updated Immer, Panzoom and React Router.", "image-viewer"),
         __('Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.', "image-viewer"),
         __('Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.', "image-viewer"),
@@ -210,6 +210,17 @@ export const welcomeInfo = adminUrl => ({
         __('Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.', "image-viewer"),
         __('Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.', "image-viewer"),
         __('Tweak: The old Freemius cleanup now runs once instead of on every admin page.', "image-viewer"),
+        __("Fix: The Pro version can be switched on while this plugin is active, and a Pro folder with another name no longer stops the site.", "image-viewer"),
+        __("Fix: Panoramas that are not twice as wide as high fill the whole view again, as in 1.1.4.", "image-viewer"),
+        __("Fix: Selecting, moving or adding a map area no longer undoes the link, title or place of another area.", "image-viewer"),
+        __("Fix: Switching the viewer type keeps the settings of every type.", "image-viewer"),
+        __("Fix: The magnifier no longer stops the touch menus of themes and other plugins.", "image-viewer"),
+        __("Fix: Viewers work when a speed plugin joins or delays the scripts, and panoramas from other sites load on cached pages and with plain permalinks.", "image-viewer"),
+        __("Fix: The page scrolls over an image that has zoom turned off.", "image-viewer"),
+        __("Fix: The shortcode shows a viewer that sits inside a group or column.", "image-viewer"),
+        __("New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is.", "image-viewer"),
+        __("Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are.", "image-viewer"),
+        __("Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.", "image-viewer"),
         __("Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.", "image-viewer"),
       ],
     },
@@ -297,37 +308,54 @@ export const welcomeInfo = adminUrl => ({
     {
       type: 'update',
       version: '1.0.6',
-      list: ['Updated shortcode UI for better usability', 'Removed block preview and added Theme Switcher'],
+      list: [
+        __('Updated shortcode UI for better usability', "image-viewer"),
+        __('Removed block preview and added Theme Switcher', "image-viewer"),
+      ],
     },
     {
       type: 'new',
       version: '1.0.5',
-      list: [' Maintenance update.'],
+      list: [
+        __('Maintenance update.', "image-viewer"),
+      ],
     },
     {
       type: 'update',
       version: '1.0.4',
-      list: [' Fixed the scroll wheel issue.', ' Fixed the image cropping issue.'],
+      list: [
+        __('Fixed the scroll wheel issue.', "image-viewer"),
+        __('Fixed the image cropping issue.', "image-viewer"),
+      ],
     },
     {
       type: 'new',
       version: '1.0.3',
-      list: [' Added New Eight Style (Pro)', ' Added ShortCode and Admin Dashboard.'],
+      list: [
+        __('Added New Eight Style (Pro)', "image-viewer"),
+        __('Added ShortCode and Admin Dashboard.', "image-viewer"),
+      ],
     },
     {
       type: 'new',
       version: '1.0.2',
-      list: [' Added default image.'],
+      list: [
+        __('Added default image.', "image-viewer"),
+      ],
     },
     {
       type: 'update',
       version: '1.0.1',
-      list: ['Changed plugin display name, block name, updated banner, and updated feature map.'],
+      list: [
+        __('Changed plugin display name, block name, updated banner, and updated feature map.', "image-viewer"),
+      ],
     },
     {
       type: 'new',
       version: '1.0.0',
-      list: [' Initial Release'],
+      list: [
+        __('Initial Release', "image-viewer"),
+      ],
     },
   ],
 });

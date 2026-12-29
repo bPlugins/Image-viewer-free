@@ -6,11 +6,11 @@ This standardized prefix is used across the plugin for block namespaces (`bpivb/
 
 ## Free-only plugin
 
-This plugin ships **one edition and it is free**. There is no Pro build, no license layer, and no upsell UI:
+This repository ships **one free edition with nothing locked in it**. A separate Pro plugin exists. This one links to it from the block sidebar and from the Pricing and Feature Comparison pages, and holds no Pro code and no license layer:
 
 * The nine Pro-only viewer styles (Transform, Masking, Viewport, Multi Image Overlay, Aspect Ratio, Hotspot Annotations, Zoom Pan Viewer, Comparison Slider, Interactive Image Accordion) and their attributes, settings panels, theme components, and CSS were removed.
 * The Freemius SDK (`vendor/freemius/` and `vendor/freemius-lite/`) and `includes/LicenseActivation.php` were removed. There is no opt-in screen and no licensing code.
-* `BPIVB_HAS_PRO`, `bpivbIsPremium()`, and the `bpivbPipecheck` JS global are gone, along with the `BControlPro` / `ProModal` gating, the "Pro" badges in the theme switcher, the frontend "Upgrade now" overlay, and the Pricing / Feature Comparison / Activation dashboard routes.
+* `BPIVB_HAS_PRO`, `bpivbIsPremium()`, and the `bpivbPipecheck` JS global are gone, along with the `BControlPro` / `ProModal` gating, the "Pro" badges in the theme switcher, the frontend "Upgrade now" overlay, and the Activation dashboard route.
 
 When editing this plugin, do **not** reintroduce Pro gating or the Freemius SDK.
 

@@ -20,14 +20,24 @@ const Edit = (props) => {
     const shared = getClientIdsWithDescendants().some(
       (other) => other !== clientId && getBlockAttributes(other)?.cId === getBlockAttributes(clientId)?.cId
     );
-    if (!attributes.cId || shared) {
+    if (!attributes.cId) {
+      // A new block. Its lens measures the image instead of assuming 500 by 500 pixels.
+      // Blocks saved before keep the numbers they have.
+      const sizes = ["finalWidth", "finalHeight", "magnifieWidth", "magnifieHeight"];
+      setAttributes({
+        cId: clientId.substring(0, 10),
+        magnify: { ...attributes.magnify, ...Object.fromEntries(sizes.map((size) => [size, ""])) },
+      });
+    } else if (shared) {
       setAttributes({ cId: clientId.substring(0, 10) });
     }
   }, [clientId]);
 
   useEffect(() => tabController(), [isSelected]);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setActiveIndex] = useState(0);
+  // Undo can take the selected area away.
+  const activeIndex = Math.max(0, Math.min(selectedIndex, maps.length - 1));
 
   const [overly, setOverly] = useState(false);
   const mainArea = useRef();
@@ -141,7 +151,6 @@ useEffect(() => {
         >
           <Viewer
             attributes={attributes}
-            clientId={id}
             setActiveIndex={setActiveIndex}
             updateItem={updateItem}
             setAttributes={setAttributes}

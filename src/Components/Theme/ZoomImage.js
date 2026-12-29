@@ -72,6 +72,7 @@ const ZoomImage = ({ attributes }) => {
               "wheel",
               panZoomRef.current.zoomWithWheel,
             );
+            panZoomRef.current.parent.removeEventListener("keydown", panZoomRef.current.onKey);
           }
           panZoomRef.current.destroy();
         } catch (e) {

@@ -25,7 +25,7 @@ class bpivbFreePlugin
     {
         global $pagenow;
         //Load CSS/JS for my  plugin’s  only just condition diye load hosche akne bptb_page_b-pricing-table-block sudu load hosche
-        // The dashboard page and the sale page under it (its slug starts with the dashboard slug)
+        // The dashboard page
         if (false !== strpos($screen, 'bpivb_page_image_viewer_block')) {
             $dashboardAsset = $this->bpivb_AssetMeta('build/admin/dashboard.asset.php', ['react', 'react-dom', 'wp-util', 'wp-core-data']);
 

@@ -25,7 +25,7 @@ const dropGoogleFontImports = {
 // bpl-tools styles for controls this plugin never renders (media area, popovers, url
 // input, rate box, demos gallery, block icon colours). Only selectors with these names are dropped.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
+  /\.(actions|bPlDashboardPricingLoading|pricingLoadingSpinner|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|bPlDashboardFeatureCompareLoading|fcSpinner|fcPlanPro|bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingFeatureCheck|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|helpTooltip|bPlBtnGroup|bPlNotice\.premium|bPlButton\.upgrade|bPlNowEditing|bplItemTitle|CalendarDay\w*|DayPickerNavigation\w*|bPlTabPanel\.(?:mini|small))(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -127,7 +127,7 @@ module.exports = {
 	},
 	entry: {
     ...defaultConfig.entry(),
-		'admin/dashboard': './src/admin/dashboard.js',
+    'admin/dashboard': './src/admin/dashboard.js',
     'admin-post': './src/admin/post.js'
   },
 	plugins: [
@@ -135,5 +135,10 @@ module.exports = {
 		new ESLintPlugin(),
 		new AssetPhpGuard()
 	],
+	output: {
+		...defaultConfig.output,
+		// A new build gets a new address, so no browser keeps an old panorama file.
+		chunkFilename: '[name].js?ver=[chunkhash]'
+	},
 	optimization: {}
 };

@@ -40,9 +40,9 @@ Every viewer mode and setting in this plugin is included for free.
 
 - **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
 
-- **Theme Compatibility**: Fully compatible with all standard WordPress themes.
+- **Theme Compatibility**: Works with standard WordPress themes, classic and block.
 
-- **Lightweight & Performance Optimized**: Clean and optimized code ensures fast loading and smooth interaction.
+- **Lightweight & Performance Optimized**: The 360° panorama library loads only on pages that use it.
 
 ### Why Choose All In One Image Viewer?
 
@@ -62,7 +62,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 
 ✔ Improve image engagement and user interaction
 
-✔ Enhance WooCommerce product image presentation
+✔ Show product photos with the block or the shortcode
 
 ✔ Display professional photography portfolios
 
@@ -73,7 +73,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 
 * **There are four different viewer types** - zoom, magnify, map, and pano/rotation.
 
-* **Customer Service** - Our staff is always available to assist you. It's easy for users to <a href="https://bplugins.com/support/" target="_blank">**ask questions**</a> and get quick answers.
+* **Customer Service** - You can <a href="https://bplugins.com/support/" target="_blank">**ask questions**</a> on our support page or in the WordPress.org forum.
 
 * **Updates** - With frequent updates, we bring the functionality and performance of the plugin up to date. Upgrading to newer versions is also easy, ensuring uninterrupted service.
 
@@ -95,19 +95,21 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
-= Plugin dashboard (Help & Demos) =
+= Plugin dashboard (Help And Demo) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only when you click **View Demos** on the Welcome tab or a demo card on the **Demos** tab. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
+The license texts are in `assets/third-party-licenses.txt`.
+
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets` of the GitHub repository; shown in a new block until you pick an image).
 * [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/) 5 - MIT License (the 360° panorama view; bundled in `build`, loaded only on pages with a panorama).
 * [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; compiled into the block scripts).
 * jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
 * [three.js](https://threejs.org/) - MIT License (3D drawing used by Photo Sphere Viewer; bundled in `build`).
-* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help And Demo page script).
 * [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -118,7 +120,7 @@ They make no requests on their own: the plans and features on the Pricing pages 
 
 The non-minified source code for this plugin is on our public repository: [https://github.com/bPlugins/Image-viewer-free](https://github.com/bPlugins/Image-viewer-free)
 
-Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
+Releases since 1.1.2 are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
 
 The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
@@ -174,14 +176,38 @@ You can use unlimited times as you want.
 
 No, this block is beginner-friendly and does not require any coding knowledge to use.
 
+= Does deleting the plugin remove my viewers? =
+
+Only if you turn that on in the plugin's Settings tab first. On a multisite network only the current site is cleaned.
+
+= Can I use the zoom viewer with the keyboard? =
+
+Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the arrow keys to move around.
+
 == Screenshots ==
 
 1. Zoom Preview
 2. Zoom Settings
 3. Magnify Preview & Settings
-4. Map Preview & Settings
+4. Map Preview
 5. Map Settings
 6. Pano or Rotation Preview & Settings
+7. Transform Image Preview & Settings (Pro)
+8. Masking Preview & Settings (Pro)
+9. Viewport Preview & Settings (Pro)
+10. Multi Image Overlay Preview (Pro)
+11. Multi Image Overlay Settings (Pro)
+12. Aspect Ratio Preview (Pro)
+13. Aspect Ratio Settings (Pro)
+14. Hotspot Annotations Preview (Pro)
+15. Hotspot Annotations General Settings (Pro)
+16. Hotspot Annotations Style Settings (Pro)
+17. Zoom & Pan Viewer Preview (Pro)
+18. Zoom & Pan Viewer Settings (Pro)
+19. Image Comparison Slider Preview (Pro)
+20. Image Comparison Slider Settings (Pro)
+21. Interactive Image Accordion Preview (Pro)
+22. Interactive Image Accordion Settings (Pro)
 
 
 == Changelog ==
@@ -195,7 +221,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fix: Images use their alt text.
 * Fix: Editor settings panels of other blocks are left alone.
 * Fix: The plugin no longer keeps unused panorama cache rows in the database.
-* Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks.
+* Fix: The plugin no longer changes how your theme scrolls, except sideways while the magnifier lens is open, or the icons of other blocks.
 * Tweak: Updated Immer, Panzoom and React Router.
 * Security: Text typed into block markup can no longer add its own CSS to the page, and map areas open only in the same or a new tab.
 * Security: Image map links accept only web, email and phone addresses.
@@ -213,6 +239,17 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Tweak: The magnifier script no longer takes over the jQuery magnify method of other plugins.
 * Tweak: Removed unused styles and the unused Panzoom and wp-api scripts, so pages load less.
 * Tweak: The old Freemius cleanup now runs once instead of on every admin page.
+* Fix: The Pro version can be switched on while this plugin is active, and a Pro folder with another name no longer stops the site.
+* Fix: Panoramas that are not twice as wide as high fill the whole view again, as in 1.1.4.
+* Fix: Selecting, moving or adding a map area no longer undoes the link, title or place of another area.
+* Fix: Switching the viewer type keeps the settings of every type.
+* Fix: The magnifier no longer stops the touch menus of themes and other plugins.
+* Fix: Viewers work when a speed plugin joins or delays the scripts, and panoramas from other sites load on cached pages and with plain permalinks.
+* Fix: The page scrolls over an image that has zoom turned off.
+* Fix: The shortcode shows a viewer that sits inside a group or column.
+* New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is.
+* Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are.
+* Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 
 = 1.1.4 - 2 December 2026 =

@@ -1,9 +1,9 @@
 // Hotspot colours and borders come from saved attributes. A value that could load
-// a remote file is left out; everything else is passed through as before.
+// a remote file, or that is not text or a number, is left out.
 const LOADS_FILE = /\\|\/\*|(url|image|image-set|cross-fade|src|element)\s*\(/i;
 
 export const safeStyle = (value) =>
-  typeof value === "string" && LOADS_FILE.test(value) ? undefined : value;
+  "number" === typeof value || ("string" === typeof value && !LOADS_FILE.test(value)) ? value : undefined;
 
-export const safeBorder = ({ width, style, color } = {}) =>
-  [width, style, color].map(safeStyle).join(" ");
+export const safeBorder = (border) =>
+  [border?.width, border?.style, border?.color].map(safeStyle).join(" ");

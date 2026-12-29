@@ -1,27 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { pano } from "../../utils/functions";
 
-const ImagePano = ({attributes,clientId}) => {
-  const { viewerType,  magnify,  img, autoRotate, rotateSpeed, hideControl, width, height, panoSig } = attributes;
+const ImagePano = ({ attributes }) => {
+  const { img, autoRotate, rotateSpeed, hideControl, width, height, panoSig } = attributes;
+  const container = useRef(null);
 
-  useEffect(() => {
-      if (viewerType === 'pano') {
-          // pano() returns a teardown — required so a stale invocation (the
-          // block editor's React 18 StrictMode runs this effect twice per
-          // mount) can't still insert a second panorama canvas after a
-          // newer one has already built its own. See functions.js.
-          return pano(clientId, img, autoRotate, rotateSpeed, hideControl, panoSig);
-      }
+  // pano() returns its own clean-up, so an older call can never leave a second panorama behind.
+  useEffect(
+    () => pano(container.current, img?.url, autoRotate, rotateSpeed, hideControl, panoSig),
+    [img?.url, autoRotate, rotateSpeed, hideControl, width, height, panoSig],
+  );
 
-    }, [ viewerType, magnify,autoRotate,img,rotateSpeed,hideControl, width, height, panoSig]);
+  const alt = img?.alt || img?.title;
+  // An "img" hides what is inside it from screen readers, so with buttons it is a group.
+  const label = alt ? { role: hideControl ? "img" : "group", "aria-label": alt } : {};
 
-  return (
-        <div className="bpivbPanorama">
-            {/* Render Panorama viewer */}
-        </div>
-  )
-}
+  return <div className="bpivbPanorama" ref={container} {...label}></div>;
+};
 
 export default ImagePano;
-
-

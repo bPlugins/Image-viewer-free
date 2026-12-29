@@ -1,14 +1,5 @@
 import Panzoom from "@panzoom/panzoom";
 import { __ } from "@wordpress/i18n";
-//helper functions
-export const getEditorDoc = () => {
-  return (
-    document.querySelector('iframe[name="editor-canvas"]')?.contentDocument ||
-    document.querySelector("iframe.editor-canvas__iframe")?.contentDocument ||
-    document
-  );
-};
-
 export const zoomInt = (zoom, elem, setPanZoom) => {
   const {disablePan, disableZoom,disableXAxis, disableYAxis,duration, startScale, step, panOnlyWhenZoomed, contain} = zoom;
   // block.json stores 'null' as the string "null" (a real `null` can't round-trip
@@ -57,7 +48,8 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
       startScale, // ok
       step, // ok
       contain: resolvedContain,
-      touchAction: "none",
+      // With both off the page must scroll as usual over the image.
+      touchAction: disableZoom && disablePan ? "auto" : "none",
     });
 
     // ── Dynamic cursor: zoom-in → grab → grabbing ────────────────────────
@@ -94,86 +86,109 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
     setPanZoom(pan);
     const parent = elem.parentElement;
     pan.parent = parent;
+    if (disableZoom) return;
     parent.addEventListener("wheel", pan.zoomWithWheel, { passive: false });
+
+    // The same with the keyboard: + and - zoom, 0 resets, arrows move a zoomed image.
+    const keys = {
+      "+": () => pan.zoomIn(),
+      "=": () => pan.zoomIn(),
+      "-": () => pan.zoomOut(),
+      0: () => pan.reset(),
+    };
+    const moves = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] };
+    pan.onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (keys[e.key]) {
+        keys[e.key]();
+      } else if (moves[e.key] && !disablePan && pan.getScale() > 1) {
+        pan.pan(...moves[e.key], { relative: true });
+      } else {
+        return;
+      }
+      e.preventDefault();
+    };
+    parent.addEventListener("keydown", pan.onKey);
+    parent.tabIndex = 0;
+    parent.setAttribute("role", "group");
+    parent.setAttribute("aria-label", __("Zoomable image. Plus and minus zoom, zero resets.", "image-viewer"));
   } catch (err) {
     console.warn("[ZoomImage] Panzoom init failed:", err.message);
   }
 };
 
-/**
- * Builds the panorama viewer inside the block's .bpivbPanorama container.
- *
- * Returns a teardown function the caller MUST invoke from its effect's
- * cleanup. Without it, two invocations of this function for the same mount
- * (which the block editor's React 18 StrictMode deliberately triggers once
- * per block, to surface exactly this kind of bug) each start their own
- * fetch()-based image load; if the first invocation's fetch resolves after
- * the second has already built its viewer, its `build()` call still fires
- * and adds a second panorama canvas into the same container — two panoramas
- * stacked in the DOM for what is a single block. The teardown marks the
- * call stale (so a late `build()` becomes a no-op) and destroys any viewer
- * it already created (so its render loop doesn't keep running after the
- * effect that started it has been cleaned up).
- */
-export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl, panoSig) => {
-  const doc = getEditorDoc();
-  const panoContainer =
-    doc.querySelector(`#${clientId} .bpivbPanorama`) ||
-    document.querySelector(`#${clientId} .bpivbPanorama`);
-  if (!panoContainer) return () => {};
+// An image from another website cannot be read by the viewer, so it goes through our proxy.
+// The media library, a data URI and a blob are loaded directly.
+const needsProxy = (url) => {
+  if (/^(data|blob):/i.test(url)) return false;
+  try {
+    return new URL(url, window.location.href).origin !== window.location.origin;
+  } catch (err) {
+    return false;
+  }
+};
 
-  panoContainer.innerHTML = "";
+const proxyRequest = (url, panoSig) => {
+  const { root, nonce } = window.BPIVB_REST;
+  // With plain permalinks the address already has a "?".
+  const address = new URL(`${root}bpivb/v1/image-proxy`, window.location.href);
+  address.searchParams.set("url", url);
+
+  // render.php signs the image of a published block. The editor has no signature and
+  // sends the nonce. Never both: a cached page has an old nonce, and WordPress refuses it.
+  if (panoSig) {
+    address.searchParams.set("sig", panoSig);
+    return fetch(address, { credentials: "same-origin" });
+  }
+  return fetch(address, { headers: { "X-WP-Nonce": nonce }, credentials: "same-origin" });
+};
+
+// The editor canvas is an iframe, but the viewer listens for the end of a drag on the outer page.
+const FORWARDED_EVENTS = ["mousemove", "mouseup", "pointermove", "pointerup"];
+const forwardEvent = (e) => document.dispatchEvent(new e.constructor(e.type, e));
+
+/**
+ * Builds the panorama viewer inside the container.
+ *
+ * Returns a clean-up function the caller must run. It destroys the viewer, and it also stops
+ * a call whose image is still loading, which would otherwise add a second panorama later.
+ */
+export const pano = (container, url, autoRotate, rotateSpeed, hideControl, panoSig) => {
+  if (!container) return undefined;
+  container.innerHTML = "";
 
   let stale = false;
-  let activeViewer = null;
+  let viewer = null;
+  let blobUrl = "";
+  const doc = container.ownerDocument;
+  const inFrame = doc !== document;
+
   const teardown = () => {
     stale = true;
-    if (activeViewer) {
-      try {
-        activeViewer.destroy();
-      } catch (err) {
-        // Already gone (container removed, viewer already disposed).
-      }
-      activeViewer = null;
-    }
-  };
-
-  if (!img?.url) return teardown;
-
-  /*
-   * The proxy is a CORS workaround for cross-origin images (see
-   * image-viewer-block.php for why its permission_callback must stay public).
-   * It rejects anything that is not an http(s) URL, and only passes
-   * jpeg/png/gif/webp.
-   *
-   * None of that is needed for an image the browser can already load itself —
-   * a data URI, a blob, or a file from this site's own media library, which is
-   * where a panorama almost always comes from. Those go straight to the
-   * viewer. Only a genuinely cross-origin image still needs the proxy, and if
-   * that request fails we try the URL directly rather than showing nothing.
-   */
-  const needsProxy = (url) => {
-    if (/^(data|blob):/i.test(url)) {
-      return false;
+    if (inFrame) {
+      FORWARDED_EVENTS.forEach((name) => doc.removeEventListener(name, forwardEvent));
     }
     try {
-      return new URL(url, window.location.href).origin !== window.location.origin;
+      viewer?.destroy();
     } catch (err) {
-      return false;
+      // Already gone.
     }
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
   };
 
-  const build = (imageSource) => {
-      // A superseded call (see the teardown docs above) must not touch the
-      // DOM once it's stale — its fetch can still resolve after a newer
-      // call already built its own viewer here.
-      if (stale) return;
+  if (!url) return teardown;
 
-      import(/* webpackChunkName: "panorama" */ "./panoViewer").then(({ createPanoViewer }) => {
+  const loadError = __("The panorama cannot be loaded", "image-viewer");
+
+  const build = (src) => {
+    if (stale) return;
+
+    import(/* webpackChunkName: "panorama" */ "./panoViewer")
+      .then(({ createPanoViewer }) => {
         if (stale) return;
-        activeViewer = createPanoViewer({
-          container: panoContainer,
-          src: imageSource,
+        viewer = createPanoViewer({
+          container,
+          src,
           autoRotate,
           rotateSpeed,
           hideControl,
@@ -183,123 +198,58 @@ export const pano = (clientId, img, autoRotate, rotateSpeed, hideControl, panoSi
             zoomIn: __("Zoom in", "image-viewer"),
             fullscreen: __("Fullscreen", "image-viewer"),
             loading: __("Loading...", "image-viewer"),
-            loadError: __("The panorama cannot be loaded", "image-viewer"),
+            loadError,
             webglError: __("Your browser does not seem to support WebGL", "image-viewer"),
           },
         });
+      })
+      .catch(() => {
+        if (!stale) container.textContent = loadError;
       });
-
-      const isEditor =
-        !!document.querySelector('iframe[name="editor-canvas"]') ||
-        !!document.querySelector('iframe.editor-canvas__iframe') ||
-        !!window?.wp?.blockEditor;
-
-      if (isEditor) {
-        const iframeDoc = panoContainer.ownerDocument;
-        if (iframeDoc && iframeDoc !== document) {
-          const eventsToForward = [
-            "mousemove",
-            "mouseup",
-            "pointermove",
-            "pointerup"
-          ];
-
-          eventsToForward.forEach((eventName) => {
-            iframeDoc.addEventListener(eventName, (e) => {
-              const clonedEvent = new e.constructor(e.type, e);
-              document.dispatchEvent(clonedEvent);
-            }, { passive: true });
-          });
-        }
-      }
   };
+
+  const buildFromBlob = (blob) => {
+    if (stale) return;
+    blobUrl = URL.createObjectURL(blob);
+    build(blobUrl);
+  };
+
+  if (inFrame) {
+    FORWARDED_EVENTS.forEach((name) => doc.addEventListener(name, forwardEvent, { passive: true }));
+  }
+
+  if (needsProxy(url)) {
+    if (!window.BPIVB_REST) {
+      build(url);
+      return teardown;
+    }
+    proxyRequest(url, panoSig)
+      .then((res) => {
+        if (!res.ok) throw new Error("Image proxy request failed");
+        return res.blob();
+      })
+      .then(buildFromBlob)
+      // The proxy refused it (an unsupported format, a network error). It may still load directly.
+      .catch(() => build(url));
+    return teardown;
+  }
 
   // The viewer reads the image as an untyped blob and browsers only draw SVG
   // with its MIME type, so an SVG (like the pattern placeholder) becomes a PNG.
-  const isSvg = /^data:image\/svg\+xml/i.test(img.url) || /\.svg([?#]|$)/i.test(img.url);
-  if (isSvg && !needsProxy(img.url)) {
+  if (/^data:image\/svg\+xml/i.test(url) || /\.svg([?#]|$)/i.test(url)) {
     const svg = new Image();
     svg.onload = () => {
       const canvas = document.createElement("canvas");
       canvas.width = svg.naturalWidth || 2048;
       canvas.height = svg.naturalHeight || 1024;
       canvas.getContext("2d").drawImage(svg, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((png) => build(png ? URL.createObjectURL(png) : img.url), "image/png");
+      canvas.toBlob((png) => (png ? buildFromBlob(png) : build(url)), "image/png");
     };
-    svg.onerror = () => build(img.url);
-    svg.src = img.url;
+    svg.onerror = () => build(url);
+    svg.src = url;
     return teardown;
   }
 
-  if (!needsProxy(img.url)) {
-    build(img.url);
-    return teardown;
-  }
-
-  if (!window.BPIVB_REST) {
-    build(img.url);
-    return teardown;
-  }
-
-  // On the front end there is no capability to check, so render.php ships a
-  // signature for this block's own image URL. In the editor it is absent and the
-  // REST nonce plus the upload_files check authorise the request instead.
-  const signature = panoSig
-    ? `&sig=${encodeURIComponent(panoSig)}`
-    : "";
-
-  const apiUrl = `${
-    window.BPIVB_REST.root
-  }bpivb/v1/image-proxy?url=${encodeURIComponent(img.url)}${signature}`;
-  fetch(apiUrl, {
-    method: "GET",
-    headers: { "X-WP-Nonce": window.BPIVB_REST.nonce },
-    credentials: "same-origin",
-  })
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error("Image proxy request failed");
-      }
-      return res.blob();
-    })
-    .then((blob) => build(URL.createObjectURL(blob)))
-    .catch(() => {
-      // The proxy refused it (an unsupported format, a network error).
-      // The image may still load directly, so try before giving up.
-      build(img.url);
-    });
-
+  build(url);
   return teardown;
-};
-
-export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
-  const newData = allStyles[newStyle] || {};
-  if (newStyle === "zoom") {
-    setAttributes({
-      viewerType: newStyle,
-      [newStyle]: {
-        ...attributes[newStyle],
-        ...newData,
-      },
-    });
-  } else if (newStyle === "magnify") {
-    setAttributes({
-      viewerType: newStyle,
-      [newStyle]: {
-        ...attributes[newStyle],
-        ...newData,
-      },
-    });
-  } else if (newStyle === "map") {
-    setAttributes({ viewerType: newStyle });
-  } else if (newStyle === "pano") {
-    setAttributes({
-      viewerType: newStyle,
-      width: allStyles?.width || "100%",
-      height: allStyles?.height || "320px",
-      autoRotate: allStyles?.autoRotate || true,
-      rotateSpeed: allStyles?.rotateSpeed || 2,
-      hideControl: allStyles?.hideControl || true,
-    });
-  }
 };

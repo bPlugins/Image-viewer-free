@@ -19,9 +19,9 @@ const Zoom = ({ updateObject, zoom }) => {
       <Spacer />
       <BorderControl label={<span className="bpivb-border-label">{__('Border :', 'image-viewer')}</span>} value={{ ...border, color: safeStyle(border?.color) }} onChange={val => updateObject('zoom', 'border', val)} />
       <Spacer />
-      <RangeControl label={__('Start Scale', 'image-viewer')} className="bPlMT10" value={startScale} onChange={val => updateObject('zoom', 'startScale', val)} />
+      <RangeControl label={__('Start Scale', 'image-viewer')} className="bPlMT10" value={startScale} min={0.5} max={12} step={0.1} onChange={val => updateObject('zoom', 'startScale', val)} />
 
-      <RangeControl label={__('Step', 'image-viewer')} className="bPlMT10" value={step} onChange={val => updateObject('zoom', 'step', val)} />
+      <RangeControl label={__('Step', 'image-viewer')} className="bPlMT10" value={step} min={0.1} max={Math.max(3, step || 0)} step={0.1} onChange={val => updateObject('zoom', 'step', val)} />
 
       <SelectControl
         label={__('Contain', 'image-viewer')}
@@ -30,7 +30,7 @@ const Zoom = ({ updateObject, zoom }) => {
         options={zoomContainOpt}
         onChange={val => updateObject('zoom', 'contain', val)}
         __next40pxDefaultSize={true}
-        help={__('Null: no panning limit. In Side: keeps the image fully inside the viewer. Out Side: keeps the viewer fully covered by the image (no empty space at the edges when zoomed).', 'image-viewer')}
+        help={__('Null: no panning limit. In Side: keeps the image fully inside the viewer, so it cannot be zoomed in. Out Side: keeps the viewer fully covered by the image (no empty space at the edges when zoomed).', 'image-viewer')}
       />
     </PanelBody>
   );

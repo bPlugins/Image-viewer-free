@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T10:50:21+00:00\n"
+"POT-Creation-Date: 2026-12-29T04:15:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -37,27 +37,28 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#: image-viewer-block.php:60
+#: image-viewer-block.php:59
 msgid "No URL provided"
 msgstr ""
 
-#: image-viewer-block.php:69
+#: image-viewer-block.php:68
+#: image-viewer-block.php:76
 msgid "Failed to fetch image"
 msgstr ""
 
-#: image-viewer-block.php:73
+#: image-viewer-block.php:72
 msgid "The image is larger than 25 MB."
 msgstr ""
 
-#: image-viewer-block.php:88
+#: image-viewer-block.php:92
 msgid "The requested file is not a valid image format."
 msgstr ""
 
-#: image-viewer.php:54
+#: image-viewer.php:71
 msgid "All In One Image Viewer was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: image-viewer.php:55
+#: image-viewer.php:72
 msgid "All In One Image Viewer was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -121,154 +122,154 @@ msgstr ""
 msgid "Sorry, we couldn't find the Image viewers you are looking for."
 msgstr ""
 
-#: includes/class-shortCode.php:60
+#: includes/class-shortCode.php:61
 msgid "Sorry, you are not allowed to view Image Viewers."
 msgstr ""
 
-#: includes/class-shortCode.php:69
+#: includes/class-shortCode.php:70
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-shortCode.php:70
+#: includes/class-shortCode.php:71
 msgid "Date"
 msgstr ""
 
-#: includes/class-shortCode.php:83
+#: includes/class-shortCode.php:84
 #: build/admin-post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-shortCode.php:87
+#: includes/class-shortCode.php:88
 msgid "Publish to make this shortcode work."
 msgstr ""
 
-#: includes/class-shortCode.php:99
+#: includes/class-shortCode.php:100
 msgid "No Image Viewer ID given. Use [bpivb id=123]."
 msgstr ""
 
 #. translators: %d: the ID used in the shortcode.
-#: includes/class-shortCode.php:104
+#: includes/class-shortCode.php:105
 msgid "No Image Viewer found with ID %d."
 msgstr ""
 
-#: includes/class-shortCode.php:110
+#: includes/class-shortCode.php:111
 msgid "This Image Viewer is not published yet."
 msgstr ""
 
-#: includes/class-shortCode.php:130
+#: includes/class-shortCode.php:120
 msgid "This Image Viewer has no viewer block to display."
 msgstr ""
 
-#: includes/patterns.php:276
+#: includes/patterns.php:274
 msgid "Image Viewers"
 msgstr ""
 
-#: includes/patterns.php:287
+#: includes/patterns.php:285
 msgid "Product detail with zoom"
 msgstr ""
 
-#: includes/patterns.php:288
+#: includes/patterns.php:286
 msgid "A zoomable image beside its description, for a product page or a plate that rewards a closer look."
 msgstr ""
 
-#: includes/patterns.php:295
-#: includes/patterns.php:330
+#: includes/patterns.php:293
+#: includes/patterns.php:326
 msgid "Survey readings, 2019 to 2026"
 msgstr ""
 
-#: includes/patterns.php:310
+#: includes/patterns.php:306
 msgid "Look closer"
 msgstr ""
 
-#: includes/patterns.php:311
+#: includes/patterns.php:307
 msgid "Scroll or pinch to zoom, then drag to move around. Everything stays sharp because nothing is being scaled up from a thumbnail."
 msgstr ""
 
-#: includes/patterns.php:312
+#: includes/patterns.php:308
 msgid "Replace the placeholder with your own photograph, drawing or plate."
 msgstr ""
 
-#: includes/patterns.php:320
+#: includes/patterns.php:316
 msgid "Magnifier over fine detail"
 msgstr ""
 
-#: includes/patterns.php:321
+#: includes/patterns.php:317
 msgid "A magnifying lens that follows the cursor, for artwork, fabric, maps or anything with detail worth inspecting."
 msgstr ""
 
-#: includes/patterns.php:324
+#: includes/patterns.php:320
 msgid "Move your cursor across the plate"
 msgstr ""
 
-#: includes/patterns.php:325
+#: includes/patterns.php:321
 msgid "The lens follows wherever you point. On a touchscreen, hold and drag."
 msgstr ""
 
-#: includes/patterns.php:341
+#: includes/patterns.php:335
 msgid "Interactive floor plan"
 msgstr ""
 
-#: includes/patterns.php:342
+#: includes/patterns.php:336
 msgid "A plan with four clickable areas, each linking somewhere. Works equally for a venue map, a diagram or a labelled photograph."
 msgstr ""
 
-#: includes/patterns.php:345
+#: includes/patterns.php:339
 msgid "Find your way around"
 msgstr ""
 
-#: includes/patterns.php:346
+#: includes/patterns.php:340
 msgid "Four areas, each linking to its own page. Drag any area in the editor to reposition it over your own image."
 msgstr ""
 
-#: includes/patterns.php:351
+#: includes/patterns.php:345
 msgid "Floor plan of the building"
 msgstr ""
 
-#: includes/patterns.php:355
+#: includes/patterns.php:347
 msgid "Studio"
 msgstr ""
 
-#: includes/patterns.php:356
+#: includes/patterns.php:348
 msgid "Workshop"
 msgstr ""
 
-#: includes/patterns.php:357
+#: includes/patterns.php:349
 msgid "Gallery"
 msgstr ""
 
-#: includes/patterns.php:358
+#: includes/patterns.php:350
 msgid "Café"
 msgstr ""
 
-#: includes/patterns.php:368
+#: includes/patterns.php:360
 msgid "360° panorama tour"
 msgstr ""
 
-#: includes/patterns.php:369
+#: includes/patterns.php:361
 msgid "A rotating 360° view that turns on its own until a visitor takes hold of it — for a room, a venue or a landscape."
 msgstr ""
 
-#: includes/patterns.php:372
+#: includes/patterns.php:364
 msgid "Have a look around"
 msgstr ""
 
-#: includes/patterns.php:373
+#: includes/patterns.php:365
 msgid "Drag to turn. It rotates by itself until you do."
 msgstr ""
 
-#: includes/patterns.php:380
+#: includes/patterns.php:372
 msgid "Panoramic view of the valley"
 msgstr ""
 
-#: includes/patterns.php:403
+#: includes/patterns.php:395
 msgid "image"
 msgstr ""
 
-#: includes/patterns.php:404
+#: includes/patterns.php:396
 msgid "image viewer"
 msgstr ""
 
-#: includes/patterns.php:405
+#: includes/patterns.php:397
 msgid "image viewers"
 msgstr ""
 
@@ -542,7 +543,7 @@ msgid "Fix: The plugin no longer keeps unused panorama cache rows in the databas
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: The plugin no longer changes how your theme scrolls, or the icons of other blocks."
+msgid "Fix: The plugin no longer changes how your theme scrolls, except sideways while the magnifier lens is open, or the icons of other blocks."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -571,6 +572,50 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: The old Freemius cleanup now runs once instead of on every admin page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The Pro version can be switched on while this plugin is active, and a Pro folder with another name no longer stops the site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Panoramas that are not twice as wide as high fill the whole view again, as in 1.1.4."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Selecting, moving or adding a map area no longer undoes the link, title or place of another area."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Switching the viewer type keeps the settings of every type."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The magnifier no longer stops the touch menus of themes and other plugins."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Viewers work when a speed plugin joins or delays the scripts, and panoramas from other sites load on cached pages and with plain permalinks."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The page scrolls over an image that has zoom turned off."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The shortcode shows a viewer that sits inside a group or column."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The sample photo of blocks without an image is a new one that ships with the plugin."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -683,6 +728,46 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Fixed naming consistency issues across the plugin for improved clarity and uniform structure."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Updated shortcode UI for better usability"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Removed block preview and added Theme Switcher"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Maintenance update."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed the scroll wheel issue."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed the image cropping issue."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added New Eight Style (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added ShortCode and Admin Dashboard."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added default image."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Changed plugin display name, block name, updated banner, and updated feature map."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Initial Release"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -878,7 +963,7 @@ msgid "Magnified Height-(px)"
 msgstr ""
 
 #: build/index.js
-msgid "Size of the zoomed-in image shown inside the lens."
+msgid "Size of the zoomed-in image shown inside the lens. Leave both empty to use the full size of the image."
 msgstr ""
 
 #: build/index.js
@@ -1011,10 +1096,6 @@ msgid "Type :"
 msgstr ""
 
 #: build/index.js
-msgid "💡 Note : When you change a style and save it, then switch to another style and come back to the previous one, the settings may temporarily revert to their default values. But don’t worry your saved changes aren’t lost, and everything will return to how it was when you reload the page."
-msgstr ""
-
-#: build/index.js
 msgid "Image Source & Type"
 msgstr ""
 
@@ -1067,7 +1148,7 @@ msgid "Contain"
 msgstr ""
 
 #: build/index.js
-msgid "Null: no panning limit. In Side: keeps the image fully inside the viewer. Out Side: keeps the viewer fully covered by the image (no empty space at the edges when zoomed)."
+msgid "Null: no panning limit. In Side: keeps the image fully inside the viewer, so it cannot be zoomed in. Out Side: keeps the viewer fully covered by the image (no empty space at the edges when zoomed)."
 msgstr ""
 
 #: build/index.js
@@ -1086,16 +1167,25 @@ msgstr ""
 msgid "Add New Item"
 msgstr ""
 
-#: build/index.js
-msgid "More Themes"
-msgstr ""
-
 #: build/Frontend/view.js build/index.js
 msgid "Zoomable image"
 msgstr ""
 
+#. translators: %d: number of the map area.
+#: build/Frontend/view.js
+msgid "Map area %d"
+msgstr ""
+
 #: build/Frontend/view.js
 msgid "No viewer found for type:"
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "Zoomable image. Plus and minus zoom, zero resets."
+msgstr ""
+
+#: build/Frontend/view.js build/index.js
+msgid "The panorama cannot be loaded"
 msgstr ""
 
 #: build/Frontend/view.js build/index.js
@@ -1112,10 +1202,6 @@ msgstr ""
 
 #: build/Frontend/view.js build/index.js
 msgid "Loading..."
-msgstr ""
-
-#: build/Frontend/view.js build/index.js
-msgid "The panorama cannot be loaded"
 msgstr ""
 
 #: build/Frontend/view.js build/index.js

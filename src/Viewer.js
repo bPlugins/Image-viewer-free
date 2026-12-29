@@ -4,7 +4,7 @@ import ImagePano from './Components/Theme/ImagePano';
 import ImageMap from './Components/Theme/ImageMap';
 import { withDefaultImage } from "./utils/defaultImage";
 
-const Viewer = ({ attributes: saved, clientId, setAttributes, setActiveIndex, updateItem }) => {
+const Viewer = ({ attributes: saved, setAttributes, setActiveIndex, updateItem }) => {
     const attributes = withDefaultImage(saved);
     const { viewerType } = attributes;
     return (
@@ -23,7 +23,7 @@ const Viewer = ({ attributes: saved, clientId, setAttributes, setActiveIndex, up
         )}
 
         {viewerType === "pano" && (
-          <ImagePano attributes={attributes} clientId={clientId} />
+          <ImagePano attributes={attributes} />
         )}
       </>
     );

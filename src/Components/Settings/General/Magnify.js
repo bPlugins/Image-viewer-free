@@ -75,7 +75,7 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
         value={magnify?.magnifieHeight}
         onChange={(val) => updateObject("magnify", "magnifieHeight", val)}
         help={__(
-          "Size of the zoomed-in image shown inside the lens.",
+          "Size of the zoomed-in image shown inside the lens. Leave both empty to use the full size of the image.",
           "image-viewer",
         )}
       />

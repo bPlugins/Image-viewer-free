@@ -39,6 +39,10 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
   const resizeHandle = useRef(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const [liveBox, setLiveBox] = useState(null); // pixels, only while dragging/resizing
+  // The mouse handlers below live longer than one render. An older onChange still holds the
+  // other areas as they were then, and saving through it would undo their later changes.
+  const save = useRef(onChange);
+  save.current = onChange;
 
   // .bpivbImageMap has no definite height of its own — it's only ever as
   // tall as its <img>, whose own height:100% resolves to nothing until the
@@ -70,9 +74,10 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
       height: clampedValue.height * scaleY,
     };
 
-  const commit = px => {
-    if (!cw || !ch) return;
-    onChange({
+  // A click that did not move the box saves nothing.
+  const commit = (px, startBox) => {
+    if (!cw || !ch || px === startBox) return;
+    save.current({
       left: round2(px.left / scaleX),
       top: round2(px.top / scaleY),
       width: round2(px.width / scaleX),
@@ -106,7 +111,7 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
 
       const doc = resizable.current?.ownerDocument || document;
       const handleResizeEnd = () => {
-        commit(current);
+        commit(current, startBox);
         setLiveBox(null);
         doc.removeEventListener('mousemove', handleResize);
         doc.removeEventListener('mouseup', handleResizeEnd);
@@ -147,7 +152,7 @@ const ResizableDraggable = ({ value = { width: 20, height: 20, top: 20, left: 20
         if (resizable.current) {
           resizable.current.style.cursor = 'move';
         }
-        commit(current);
+        commit(current, startBox);
         setLiveBox(null);
         doc.removeEventListener('mousemove', handleDrag);
         doc.removeEventListener('mouseup', handleDragEnd);
