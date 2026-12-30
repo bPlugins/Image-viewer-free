@@ -114,12 +114,12 @@ The non-minified source code for this plugin is on our public repository: [https
 
 Releases before 1.1.2 can be untagged or differ from the git tag with the same number; their exact code is in the WordPress.org SVN tags (https://plugins.svn.wordpress.org/image-viewer/tags/). Releases since 1.1.2 are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
 
-The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0 (commit d320866)). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1 (commit 93af000)). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build them yourself:
 
 1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.5`
-2. Clone bpl-tools next to it and check out the same version: `git checkout d320866` (tag v3.2.0). Do not run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it and check out the same version: `git checkout 93af000` (tag v3.2.1). Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
