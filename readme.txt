@@ -80,8 +80,8 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator, and in your templates and widgets. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
-* Your server keeps a copy of a downloaded panorama for up to 12 hours in `uploads/bpivb-image-cache`, at most 100 MB in total. The copies are deleted when they expire and when you deactivate the plugin.
+* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator, and in your templates and widgets. It also happens while an editor or administrator edits a block with such an image. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* Your server keeps a copy of a downloaded panorama for up to 12 hours in `uploads/bpivb-image-cache`, at most 100 MB in total. The copies are deleted when they expire and when you deactivate the plugin. Where WordPress cannot write files directly, no copy is kept and the image is downloaded for each visitor.
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
 = Plugin dashboard (Help And Demo) =
@@ -178,7 +178,7 @@ Yes. Tab to the image, then press plus or minus to zoom, zero to reset, and the 
 
 = Why does a panorama from another website not show in an author's post? =
 
-For visitors, your server fetches images from other websites only for content written by an editor or administrator. In other posts the browser asks the other website directly, and many websites refuse that. Upload the image to your Media Library, or let a developer allow a website with the `bpivb_proxy_allowed_hosts` filter.
+For visitors, your server fetches images from other websites only for content written by an editor or administrator. This also applies to a synced pattern made by an author. In other posts the browser asks the other website directly, and many websites refuse that. Upload the image to your Media Library, or let a developer allow a website with the `bpivb_proxy_allowed_hosts` filter.
 
 == Screenshots ==
 
@@ -228,7 +228,7 @@ For visitors, your server fetches images from other websites only for content wr
 * Security: Map area colors and borders can no longer load files from other sites.
 * Tweak: Removed unused font files to make the plugin smaller.
 * Fix: A new image map no longer links the whole image to bplugins.com before an area is set.
-* Fix: Image map areas made with version 1.0.12 or older show in their saved place again.
+* Fix: Most image map areas made with version 1.0.12 or older show in their saved place again.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.
 * Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.
@@ -248,7 +248,7 @@ For visitors, your server fetches images from other websites only for content wr
 * Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours.
-* Fix: Links and titles of map areas can no longer cover the page outside the image, and image borders are at most 100px wide.
+* Fix: Links of map areas can no longer cover the page outside the image, long titles of map areas wrap instead of running off the side, and image borders are at most 100px wide.
 * Fix: Map area links to page anchors, relative addresses and text message (sms) numbers work.
 * Fix: A panorama with a height in percent, or without a height, is shown instead of staying empty.
 * Fix: Redo works again after undoing a change in a new block.
@@ -256,6 +256,9 @@ For visitors, your server fetches images from other websites only for content wr
 * Fix: Text typed into a post can no longer change how another viewer on the page looks.
 * Tweak: Panoramas and map markers do not move on their own for visitors who asked their device for less motion.
 * Tweak: The 360° panorama tour pattern shows its zoom and full screen buttons.
+* Fix: The magnifier works when the mouse is at the left or top edge of the page.
+* Fix: A map area you add is selected right away, so its settings are the ones you change.
+* Security: Translated texts on the Help page are shown as text, not as HTML.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

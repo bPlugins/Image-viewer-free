@@ -7,12 +7,14 @@ export const safeStyle = (value) =>
 
 // A wider border would cover the page around the image.
 const MAX_BORDER = "100px";
-const safeWidth = (width) => (/^[\d.]+[a-z]+$/i.test(width) ? `min(${width}, ${MAX_BORDER})` : safeStyle(width));
+const safeWidth = (width) =>
+  /^(thin|medium|thick)$/i.test(width) ? width : safeStyle(width) && `min(${width}, ${MAX_BORDER})`;
 
 // The border control leaves the style out when only a colour is picked after a reset.
 export const safeBorder = (border) => {
   const { width, style, color } = border || {};
   return (!width && !color) || 0 === parseFloat(width)
     ? "none"
-    : [safeWidth(width), safeStyle(style) || "solid", safeStyle(color)].filter(Boolean).join(" ");
+    : // Always with a width, so a second one in the style or colour makes the border invalid.
+      [safeWidth(width) || "medium", safeStyle(style) || "solid", safeStyle(color)].filter(Boolean).join(" ");
 };

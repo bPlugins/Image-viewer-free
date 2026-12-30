@@ -217,7 +217,7 @@ function bpivb_map_link( $link ) {
 	// unless the first part looks like a domain and not like a page or a file.
 	if ( 0 === strpos( $safe, 'http://' ) && 0 !== stripos( $link, 'http:' ) ) {
 		$first = strtok( $link, '/?#' );
-		if ( false === strpos( $first, '.' ) || preg_match( '/\.(html?|php|pdf|jpe?g|png|gif|webp|docx?|xlsx?)$/i', $first ) ) {
+		if ( false === strpos( $first, '.' ) || in_array( $first, array( '.', '..' ), true ) || preg_match( '/\.(html?|php|pdf|jpe?g|png|gif|webp|avif|svg|docx?|xlsx?|pptx?|csv|txt|zip|mp3|mp4)$/i', $first ) ) {
 			$safe = substr( $safe, 7 );
 		}
 	}

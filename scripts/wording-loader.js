@@ -24,18 +24,26 @@ const REPLACEMENTS = {
 	"contentClassName='bPlDropdownPopover'": "contentClassName='bPlDropdownPopover bpivbPopover'",
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
+	// Translated texts are shown as text, see richText() in src/admin/utils/data.js.
+	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<p>{step.body}</p>",
+	"<li key={token} dangerouslySetInnerHTML={{ __html: processItem(item) }} />": "<li key={token}>{item}</li>",
+	// Style variables of this plugin, see ownNames in webpack.config.js.
+	"'--accent'": "'--bpivb-accent'",
 	// Uninstall keeps the data while the Pro version is installed.
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.":
 		"When enabled, %s data is deleted when the plugin is uninstalled, unless its Pro version is still installed.",
 };
 
-// Icons nobody uses any more.
-const UNUSED_ICONS = /export const (?:lock|key|crown)Icon = [\s\S]*?<\/svg>;/g;
+// Icons and code nobody uses.
+const UNUSED = [
+	/export const (?:lock|key|crown)Icon = [\s\S]*?<\/svg>;?/g,
+	/\tasync sanitizeFile\(file\) \{[\s\S]*?\n\t\}\r?\n/,
+];
 
 module.exports = function wordingLoader(source) {
 	let out = source;
 	for (const [from, to] of Object.entries(REPLACEMENTS)) {
 		out = out.split(from).join(to);
 	}
-	return out.replace(UNUSED_ICONS, "");
+	return UNUSED.reduce((code, pattern) => code.replace(pattern, ""), out);
 };

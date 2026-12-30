@@ -71,6 +71,7 @@ const Edit = (props) => {
           target: "_blank",
         },
     ]);
+    setActiveIndex(maps.length);
   };
 
   const removePosition = (index) => {

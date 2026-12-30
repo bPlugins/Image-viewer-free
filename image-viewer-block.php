@@ -35,19 +35,9 @@ class bpivbFreeBlock
                         'required' => true,
                         'sanitize_callback' => 'esc_url_raw',
                         'validate_callback' => function ($param) {
-
-                            // Must be a valid URL
-                            if (!wp_http_validate_url($param)) {
-                                return false;
-                            }
-
-                            // Allow only http / https
-                            $scheme = wp_parse_url($param, PHP_URL_SCHEME);
-                            if (!in_array($scheme, ['http', 'https'], true)) {
-                                return false;
-                            }
-
-                            return true;
+                            // Runs before the permission check, so the host is not looked up here.
+                            // wp_safe_remote_get() refuses private addresses later.
+                            return is_string($param) && in_array(wp_parse_url($param, PHP_URL_SCHEME), ['http', 'https'], true);
                         },
                     ],
                 ],

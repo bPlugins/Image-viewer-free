@@ -87,13 +87,15 @@
               e.preventDefault();
               // Save last coordinates in case we need to call this function directly (required when
               // updating magnifiedWidth/magnifiedHeight while the lens is visible).
-              nPosX = e.pageX || e.originalEvent.touches[0].pageX;
-              nPosY = e.pageY || e.originalEvent.touches[0].pageY;
+              const oPoint = e.originalEvent?.touches?.[0] || e; // 0 is a position too
+              nPosX = oPoint.pageX;
+              nPosY = oPoint.pageY;
               $image.data('lastPos', {
                 'x': nPosX,
                 'y': nPosY
               });
             } else {
+              if (!$image.data('lastPos')) return;
               nPosX = $image.data('lastPos').x;
               nPosY = $image.data('lastPos').y;
             }

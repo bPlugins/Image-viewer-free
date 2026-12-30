@@ -58,7 +58,8 @@ class bpivbFreeShortcode {
 	// WordPress matches routes without looking at letter case, so this does too.
 	public function bpivb_protectRestList( $result, $server, $request ) {
 		if ( preg_match( '#^/wp/v2/bpivb(/|$)#i', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
-			return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to view Image Viewers.', 'image-viewer' ), [ 'status' => rest_authorization_required_code() ] );
+			// A response and not an error object, or the batch route stops with a fatal error.
+			return rest_convert_error_to_response( new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to view Image Viewers.', 'image-viewer' ), [ 'status' => rest_authorization_required_code() ] ) );
 		}
 
 		return $result;

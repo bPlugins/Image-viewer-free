@@ -53,8 +53,7 @@ const ClipBoard = ({ shortCode }) => {
     function fallbackCopy() {
       try {
         const doc = inputRef.current?.ownerDocument || document;
-        doc.execCommand("copy");
-        feedback();
+        if (doc.execCommand("copy")) feedback();
       } catch (err) {
         console.error("Fallback copy failed", err);
       }

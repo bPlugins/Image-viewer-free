@@ -20,10 +20,6 @@ if ( ! $bpivbDeleteData ) {
     return;
 }
 
-// The copies of panorama images belong to this plugin alone.
-require_once __DIR__ . '/includes/image-cache.php';
-bpivb_image_cache_delete();
-
 // Pro uses the same posts and options, and so does a second copy of this plugin.
 // Keep everything while one of them is installed, whatever its folder is called.
 if ( ! function_exists( 'get_plugins' ) ) {
@@ -34,6 +30,10 @@ foreach ( get_plugins() as $bpivb_file => $bpivb_data ) {
         return;
     }
 }
+
+// Loaded only now: an active second copy has these functions already.
+require_once __DIR__ . '/includes/image-cache.php';
+bpivb_image_cache_delete();
 
 // 1. Delete all 'bpivb' custom post type posts and their meta/revisions.
 $bpivb_post_ids = get_posts( array(
@@ -57,3 +57,6 @@ delete_option( 'bpivb_redirected_once' );
 delete_option( 'bpivb_sdk_entry_cleared' );
 delete_option( 'bpivb_old_leftovers_cleaned' );
 delete_option( 'bpivb_proxy_cache_cleared' );
+
+// 3. Delete what the offer notice of 1.1.4 remembered for each user.
+delete_metadata( 'user', 0, 'bpl_bfcm2026_image_viewer_dismissed', '', true );

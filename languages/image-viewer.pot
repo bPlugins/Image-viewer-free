@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T10:23:16+00:00\n"
+"POT-Creation-Date: 2026-12-30T02:52:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -37,29 +37,29 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#: image-viewer-block.php:66
+#: image-viewer-block.php:56
 msgid "No URL provided"
 msgstr ""
 
-#: image-viewer-block.php:71
-#: image-viewer-block.php:107
-#: image-viewer-block.php:116
+#: image-viewer-block.php:61
+#: image-viewer-block.php:97
+#: image-viewer-block.php:106
 msgid "Failed to fetch image"
 msgstr ""
 
-#: image-viewer-block.php:112
+#: image-viewer-block.php:102
 msgid "The image is larger than 25 MB."
 msgstr ""
 
-#: image-viewer-block.php:120
+#: image-viewer-block.php:110
 msgid "The requested file is not a valid image format."
 msgstr ""
 
-#: image-viewer.php:78
+#: image-viewer.php:79
 msgid "All In One Image Viewer was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: image-viewer.php:79
+#: image-viewer.php:80
 msgid "All In One Image Viewer was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -123,41 +123,41 @@ msgstr ""
 msgid "Sorry, we couldn't find the Image viewers you are looking for."
 msgstr ""
 
-#: includes/class-shortCode.php:61
+#: includes/class-shortCode.php:62
 msgid "Sorry, you are not allowed to view Image Viewers."
 msgstr ""
 
-#: includes/class-shortCode.php:70
+#: includes/class-shortCode.php:71
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-shortCode.php:71
+#: includes/class-shortCode.php:72
 msgid "Date"
 msgstr ""
 
-#: includes/class-shortCode.php:84
+#: includes/class-shortCode.php:85
 #: build/admin-post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-shortCode.php:88
+#: includes/class-shortCode.php:89
 msgid "Publish to make this shortcode work."
 msgstr ""
 
-#: includes/class-shortCode.php:100
+#: includes/class-shortCode.php:101
 msgid "No Image Viewer ID given. Use [bpivb id=123]."
 msgstr ""
 
 #. translators: %d: the ID used in the shortcode.
-#: includes/class-shortCode.php:105
+#: includes/class-shortCode.php:106
 msgid "No Image Viewer found with ID %d."
 msgstr ""
 
-#: includes/class-shortCode.php:111
+#: includes/class-shortCode.php:112
 msgid "This Image Viewer is not published yet."
 msgstr ""
 
-#: includes/class-shortCode.php:120
+#: includes/class-shortCode.php:121
 msgid "This Image Viewer has no viewer block to display."
 msgstr ""
 
@@ -628,7 +628,7 @@ msgid "Fix: Pages with a panorama from another website load faster and send fewe
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: Links and titles of map areas can no longer cover the page outside the image, and image borders are at most 100px wide."
+msgid "Fix: Links of map areas can no longer cover the page outside the image, long titles of map areas wrap instead of running off the side, and image borders are at most 100px wide."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -657,6 +657,18 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: The 360° panorama tour pattern shows its zoom and full screen buttons."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The magnifier works when the mouse is at the left or top edge of the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A map area you add is selected right away, so its settings are the ones you change."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Translated texts on the Help page are shown as text, not as HTML."
 msgstr ""
 
 #: build/admin/dashboard.js

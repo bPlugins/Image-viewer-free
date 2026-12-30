@@ -5,8 +5,18 @@
 // Colors, gradients, units and image links never contain these characters.
 const UNSAFE = /[{};<>\\]|\/\*|\*\/|@import|expression\s*\(|javascript:|url\s*\(/i;
 
+// An open bracket would swallow the styles after it.
+const isBalanced = (value) => {
+  let open = 0;
+  for (const char of value) {
+    open += "(" === char ? 1 : ")" === char ? -1 : 0;
+    if (open < 0) return false;
+  }
+  return !open;
+};
+
 export const cssSafeAttributes = (value) => {
-  if ("string" === typeof value) return UNSAFE.test(value) ? "" : value;
+  if ("string" === typeof value) return UNSAFE.test(value) || !isBalanced(value) ? "" : value;
   if (Array.isArray(value)) return value.map(cssSafeAttributes);
   if (value && "object" === typeof value) {
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cssSafeAttributes(item)]));

@@ -63,10 +63,11 @@ $bpivb_step_aside = static function ( $pro ) {
 			$just_activated = true;
 			unset( $_GET['activate'] );
 		}
+		$network_wide = is_plugin_active_for_network( plugin_basename( __FILE__ ) );
 		deactivate_plugins( plugin_basename( __FILE__ ), true );
 		// The deactivation hook does not run here.
 		require_once __DIR__ . '/includes/image-cache.php';
-		bpivb_image_cache_delete();
+		bpivb_image_cache_on_deactivation( $network_wide );
 	} );
 
 	// Says why the plugin is not active. Shown once, on the request that switches it off.
@@ -136,6 +137,6 @@ require_once __DIR__ . '/includes/activation-redirect.php';
 register_activation_hook( __FILE__, 'bpivb_on_activation' );
 
 // Deletes the kept panorama images, see includes/image-cache.php.
-register_deactivation_hook( __FILE__, 'bpivb_image_cache_delete' );
+register_deactivation_hook( __FILE__, 'bpivb_image_cache_on_deactivation' );
 
 new bpivbFreePlugin();

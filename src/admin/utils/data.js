@@ -1,7 +1,25 @@
+import { createInterpolateElement } from '@wordpress/element';
+import { decodeEntities } from '@wordpress/html-entities';
 import { __ } from '@wordpress/i18n';
 const slug = 'image-viewer';
 
 import bannerSVG from '../assets/banner.svg';
+
+// Only these tags of a translated text become elements, everything else stays text.
+const richText = (text) => {
+  const plain = decodeEntities(text);
+  try {
+    return createInterpolateElement(plain, {
+      strong: <strong />,
+      code: <code />,
+      // The text sits in a paragraph, where a real <pre> is not allowed.
+      pre: <span style={{ display: 'block', margin: '1em 0', whiteSpace: 'pre' }} />,
+    });
+  } catch (err) {
+    // A translation with a tag too many, which older WordPress versions stop on.
+    return plain;
+  }
+};
 
 // ─── Identity & shared props ──────────────────────────────────────────────────
 export const dashboardInfo = (info) => {
@@ -62,7 +80,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Insert the Block', "image-viewer"),
-            body: __('Click <strong>+</strong> in the editor and search for <strong>Image Viewer</strong> block.', "image-viewer"),
+            body: richText(__('Click <strong>+</strong> in the editor and search for <strong>Image Viewer</strong> block.', "image-viewer")),
             link: { url: `${adminUrl}post-new.php?post_type=page`, label: __('Add New Page', "image-viewer") },
           },
           {
@@ -95,7 +113,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Create Viewer Post', "image-viewer"),
-            body: __('Go to <strong>All In One Image Viewer, Add New</strong> in your admin menu.', "image-viewer"),
+            body: richText(__('Go to <strong>All In One Image Viewer, Add New</strong> in your admin menu.', "image-viewer")),
             link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: __('Create New', "image-viewer") },
           },
           {
@@ -106,7 +124,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 3,
             title: __('Copy Shortcode', "image-viewer"),
-            body: __('Publish the post and copy the generated shortcode (e.g. <code>[bpivb id=123]</code>) from the list table.', "image-viewer"),
+            body: richText(__('Publish the post and copy the generated shortcode (e.g. <code>[bpivb id=123]</code>) from the list table.', "image-viewer")),
             link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: __('All Image Viewers', "image-viewer") },
           },
           {
@@ -132,23 +150,23 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Create Viewer Post', "image-viewer"),
-            body: __('Go to <strong>All In One Image Viewer, Add New</strong>, configure your viewer, publish it, then copy its shortcode.', "image-viewer"),
+            body: richText(__('Go to <strong>All In One Image Viewer, Add New</strong>, configure your viewer, publish it, then copy its shortcode.', "image-viewer")),
             link: { url: `${adminUrl}post-new.php?post_type=bpivb`, label: __('Create New', "image-viewer") },
           },
           {
             num: 2,
             title: __('Edit with Elementor', "image-viewer"),
-            body: __('Open any post or page in the <strong>Elementor</strong> editor.', "image-viewer"),
+            body: richText(__('Open any post or page in the <strong>Elementor</strong> editor.', "image-viewer")),
           },
           {
             num: 3,
             title: __('Add Shortcode Widget', "image-viewer"),
-            body: __('Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.', "image-viewer"),
+            body: richText(__('Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.', "image-viewer")),
           },
           {
             num: 4,
             title: __('Paste Shortcode', "image-viewer"),
-            body: __('Paste your viewer shortcode (e.g. <code>[bpivb id=123]</code>) into the widget input field and save your changes.', "image-viewer"),
+            body: richText(__('Paste your viewer shortcode (e.g. <code>[bpivb id=123]</code>) into the widget input field and save your changes.', "image-viewer")),
           },
         ],
       },
@@ -167,23 +185,23 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Get the Viewer ID', "image-viewer"),
-            body: __('Go to <strong>All In One Image Viewer, All Image Viewer</strong> and note the <strong>ID</strong> of the viewer you want to embed.', "image-viewer"),
+            body: richText(__('Go to <strong>All In One Image Viewer, All Image Viewer</strong> and note the <strong>ID</strong> of the viewer you want to embed.', "image-viewer")),
             link: { url: `${adminUrl}edit.php?post_type=bpivb`, label: __('All Image Viewers', "image-viewer") },
           },
           {
             num: 2,
             title: __('Copy PHP Function', "image-viewer"),
-            body: __('Copy the WordPress <code>do_shortcode</code> call: <pre><code>&lt;?php echo do_shortcode(\'[bpivb id=YOUR_ID]\'); ?&gt;</code></pre>', "image-viewer"),
+            body: richText(__('Copy the WordPress <code>do_shortcode</code> call: <pre><code>&lt;?php echo do_shortcode(\'[bpivb id=YOUR_ID]\'); ?&gt;</code></pre>', "image-viewer")),
           },
           {
             num: 3,
             title: __('Insert in Template', "image-viewer"),
-            body: __('Open your theme or template file (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.', "image-viewer"),
+            body: richText(__('Open your theme or template file (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.', "image-viewer")),
           },
           {
             num: 4,
             title: __('Replace ID & Save', "image-viewer"),
-            body: __('Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID.', "image-viewer"),
+            body: richText(__('Paste the code where the viewer should appear and replace <code>YOUR_ID</code> with your actual viewer ID.', "image-viewer")),
           },
         ],
       },
@@ -223,7 +241,7 @@ export const welcomeInfo = adminUrl => ({
         __("Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.", "image-viewer"),
         __("Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.", "image-viewer"),
         __("Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours.", "image-viewer"),
-        __("Fix: Links and titles of map areas can no longer cover the page outside the image, and image borders are at most 100px wide.", "image-viewer"),
+        __("Fix: Links of map areas can no longer cover the page outside the image, long titles of map areas wrap instead of running off the side, and image borders are at most 100px wide.", "image-viewer"),
         __("Fix: Map area links to page anchors, relative addresses and text message (sms) numbers work.", "image-viewer"),
         __("Fix: A panorama with a height in percent, or without a height, is shown instead of staying empty.", "image-viewer"),
         __("Fix: Redo works again after undoing a change in a new block.", "image-viewer"),
@@ -231,6 +249,9 @@ export const welcomeInfo = adminUrl => ({
         __("Fix: Text typed into a post can no longer change how another viewer on the page looks.", "image-viewer"),
         __("Tweak: Panoramas and map markers do not move on their own for visitors who asked their device for less motion.", "image-viewer"),
         __("Tweak: The 360° panorama tour pattern shows its zoom and full screen buttons.", "image-viewer"),
+        __("Fix: The magnifier works when the mouse is at the left or top edge of the page.", "image-viewer"),
+        __("Fix: A map area you add is selected right away, so its settings are the ones you change.", "image-viewer"),
+        __("Security: Translated texts on the Help page are shown as text, not as HTML.", "image-viewer"),
       ],
     },
     {

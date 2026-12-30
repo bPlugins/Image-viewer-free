@@ -79,6 +79,29 @@ const scopeSharedStyles = {
   },
 };
 
+// Animations and style variables of the shared sources get names of this plugin, so
+// another plugin with the same library cannot change them.
+const ownNames = {
+  postcssPlugin: "own-names",
+  Once(root) {
+    const names = [];
+    root.walkAtRules(/keyframes$/, (atRule) => {
+      if (!/^bpivb/.test(atRule.params)) {
+        names.push(atRule.params);
+        atRule.params = `bpivb-${atRule.params}`;
+      }
+    });
+    const ownVariables = (text) => text.replace(/--(?:bpl-)?(accent|dashboard-)/g, "--bpivb-$1");
+    root.walkDecls((decl) => {
+      decl.prop = ownVariables(decl.prop);
+      decl.value = ownVariables(decl.value);
+      if (/^animation(-name)?$/.test(decl.prop)) {
+        decl.value = decl.value.replace(/[\w-]+/g, (word) => (names.includes(word) ? `bpivb-${word}` : word));
+      }
+    });
+  },
+};
+
 const withOwnPostcssPlugins = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -90,7 +113,7 @@ const withOwnPostcssPlugins = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeSharedStyles, dropUnusedBplStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeSharedStyles, ownNames, dropUnusedBplStyles],
       },
     },
   };

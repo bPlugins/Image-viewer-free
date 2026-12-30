@@ -148,7 +148,7 @@ function bpivb_image_cache_schedule( $oldest ) {
 }
 
 /**
- * Deletes the folder. Runs when the plugin is switched off and when it is deleted.
+ * Deletes the folder of the current site.
  */
 function bpivb_image_cache_delete() {
 	wp_unschedule_hook( 'bpivb_clean_image_cache' );
@@ -156,5 +156,22 @@ function bpivb_image_cache_delete() {
 	$filesystem = is_dir( bpivb_image_cache_dir() ) ? bpivb_image_cache_filesystem() : null;
 	if ( $filesystem ) {
 		$filesystem->delete( bpivb_image_cache_dir(), true );
+	}
+}
+
+/**
+ * Runs when the plugin is switched off. Every site of a network has its own folder.
+ *
+ * @param bool $network_wide Switched off for the whole network.
+ */
+function bpivb_image_cache_on_deactivation( $network_wide ) {
+	if ( ! is_multisite() || ! $network_wide ) {
+		bpivb_image_cache_delete();
+		return;
+	}
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $site_id ) {
+		switch_to_blog( $site_id );
+		bpivb_image_cache_delete();
+		restore_current_blog();
 	}
 }

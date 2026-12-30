@@ -22,6 +22,28 @@ const visuallyHiddenStyle = {
   border: 0,
 };
 
+const tooltipStyle = {
+  position: "absolute",
+  left: 0,
+  width: "100%",
+  display: "flex",
+  transform: "translateY(-100%) translateY(-6px)",
+  zIndex: 30,
+  pointerEvents: "none",
+};
+const tooltipTextStyle = {
+  flex: "none",
+  boxSizing: "border-box",
+  maxWidth: "100%",
+  background: "rgba(0,0,0,0.85)",
+  color: "#fff",
+  padding: "4px 8px",
+  borderRadius: "4px",
+  fontSize: "12px",
+  lineHeight: 1.4,
+  overflowWrap: "anywhere",
+};
+
 // top/left/width/height are percentages (0-100) of the image's rendered
 // box (see ResizableDragable.js for why). Clamp so a hotspot never renders
 // outside the image. Old pixel hotspots are drawn as saved, and the layer they
@@ -159,27 +181,11 @@ const ImageMapFront = ({ attributes, clientId }) => {
             key={"area-desc-" + index}
             id={`bpivb-map-area-desc-${clientId}-${index}`}
             role="tooltip"
-            style={
-              isActive
-                ? {
-                    position: "absolute",
-                    top: withinImage(top),
-                    left: withinImage(left),
-                    transform: "translateY(-100%) translateY(-6px)",
-                    background: "rgba(0,0,0,0.85)",
-                    color: "#fff",
-                    padding: "4px 8px",
-                    borderRadius: "4px",
-                    fontSize: "12px",
-                    lineHeight: 1.4,
-                    whiteSpace: "nowrap",
-                    zIndex: 30,
-                    pointerEvents: "none",
-                  }
-                : visuallyHiddenStyle
-            }
+            style={isActive ? { ...tooltipStyle, top: withinImage(top) } : visuallyHiddenStyle}
           >
-            {title}
+            {/* Gives way when the title needs its room, so the title ends inside the image. */}
+            {isActive && <span style={{ flex: `0 1 ${withinImage(left)}` }}></span>}
+            <span style={isActive ? tooltipTextStyle : undefined}>{title}</span>
           </span>
         );
       })}
