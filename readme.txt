@@ -119,7 +119,7 @@ The production files in the `build/` folder are generated from the `src/` folder
 To build them yourself:
 
 1. Clone the plugin repository: https://github.com/bPlugins/Image-viewer-free and check out the tag of the version you want, for example `git checkout v1.1.5`
-2. Clone bpl-tools next to it and check out the same version: `git checkout 93af000` (tag v3.2.1). Do not run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it and check out that commit: `git checkout 93af000`. Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
