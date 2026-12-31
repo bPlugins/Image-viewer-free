@@ -38,8 +38,10 @@ foreach ( get_plugins() as $bpivb_file => $bpivb_data ) {
     }
 }
 
-// Loaded only now: an active second copy has these functions already.
-require_once __DIR__ . '/includes/image-cache.php';
+// Another copy that ran in this request has loaded its own file.
+if ( ! defined( 'BPIVB_IMAGE_CACHE_LIFETIME' ) ) {
+    require_once __DIR__ . '/includes/image-cache.php';
+}
 bpivb_image_cache_delete();
 
 // 1. Delete all 'bpivb' custom post type posts and their meta/revisions.

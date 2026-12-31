@@ -66,7 +66,9 @@ $bpivb_step_aside = static function ( $pro ) {
 		$network_wide = is_plugin_active_for_network( plugin_basename( __FILE__ ) );
 		deactivate_plugins( plugin_basename( __FILE__ ), true );
 		// The deactivation hook does not run here.
-		require_once __DIR__ . '/includes/image-cache.php';
+		if ( ! defined( 'BPIVB_IMAGE_CACHE_LIFETIME' ) ) { // Another copy may have loaded its own file.
+			require_once __DIR__ . '/includes/image-cache.php';
+		}
 		bpivb_image_cache_on_deactivation( $network_wide );
 	} );
 

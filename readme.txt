@@ -260,6 +260,9 @@ For visitors, your server fetches images from other websites only for content wr
 * Fix: A map area you add is selected right away, so its settings are the ones you change.
 * Security: Translated texts on the Help page are shown as text, not as HTML.
 * Fix: On phones, one finger on a zoom image scrolls the page until the image is zoomed in.
+* Fix: "Free" and "Pro" on the Feature Comparison page can be translated.
+* Fix: The ready-made patterns keep their viewer when a translated text holds special characters.
+* Fix: Switching on Pro beside two copies of this plugin no longer shows an error on the next admin page.
 * Fix: On phones, the magnifier opens under the finger also when the page moved while it was loading.
 * Security: Translated texts in the panorama viewer are shown as text, not as HTML.
 * Fix: The tabs on the Help page show their text in right-to-left languages.

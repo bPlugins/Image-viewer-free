@@ -7,7 +7,7 @@ export default () => ({
     {
       "id": "36242",
       "name": "free",
-      "title": "Free",
+      "title": __("Free", "image-viewer"),
       "features": [
         {
           "title": __("4 Image Viewer Modes (Zoom, Magnify, Map, 360°)", "image-viewer")
@@ -38,7 +38,7 @@ export default () => ({
     {
       "id": "36243",
       "name": "pro",
-      "title": "Pro",
+      "title": __("Pro", "image-viewer"),
       "pricing": [
         {
           "licenses": 1,

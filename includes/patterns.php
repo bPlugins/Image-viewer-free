@@ -166,7 +166,7 @@ function bpivb_pattern_hotspot( $left, $top, $width, $height, $title, $link = '#
  * @return string
  */
 function bpivb_pattern_block( $attrs ) {
-	return '<!-- wp:bpivb/image-viewer-directory ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
+	return '<!-- wp:bpivb/image-viewer-directory ' . serialize_block_attributes( $attrs ) . ' /-->';
 }
 
 /**
