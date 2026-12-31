@@ -228,7 +228,7 @@ For visitors, your server fetches images from other websites only for content wr
 * Security: Map area colors and borders can no longer load files from other sites.
 * Tweak: Removed unused font files to make the plugin smaller.
 * Fix: A new image map no longer links the whole image to bplugins.com before an area is set.
-* Fix: Most image map areas made with version 1.0.12 or older show in their saved place again.
+* Fix: Most image map areas made with version 1.0.10 or older show in their saved place again.
 * Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Security: The magnifier lens is built without HTML strings, so an image address with quotes can no longer add markup to the page.
 * Tweak: Class names in the magnifier, image map editor and viewer switcher start with bpivb-, so themes and other plugins cannot restyle them by accident.
@@ -259,6 +259,8 @@ For visitors, your server fetches images from other websites only for content wr
 * Fix: The magnifier works when the mouse is at the left or top edge of the page.
 * Fix: A map area you add is selected right away, so its settings are the ones you change.
 * Security: Translated texts on the Help page are shown as text, not as HTML.
+* Fix: On phones, one finger on a zoom image scrolls the page until the image is zoomed in.
+* Fix: On phones, the magnifier opens under the finger also when the page moved while it was loading.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

@@ -116,7 +116,8 @@ class bpivbFreeBlock
     // The type is read from the file itself, whatever the other server calls it.
     private function imageType($body)
     {
-        $size = getimagesizefromstring($body);
+        // Shorter than any image header, PHP would write a notice.
+        $size = strlen($body) < 12 ? false : getimagesizefromstring($body);
         $type = $size ? $size['mime'] : '';
 
         return in_array($type, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true) ? $type : '';
@@ -133,7 +134,7 @@ class bpivbFreeBlock
         ]) . ';';
     }
 
-    // bpivb-image-viewer-directory ta block.json aer name
+    // Data for the editor script of the bpivb/image-viewer-directory block.
     public function bpivbEnqueueBlockEditorAssets()
     {
         $editor_script_data = $this->restData();

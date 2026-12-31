@@ -21,7 +21,7 @@ class bpivbFreePlugin
         require_once BPIVB_PLUGIN_PATH . 'includes/Pricing.php';
         new \BPIVB\Pricing();
     }
-    //admin aer Style and js file load
+    // Styles and scripts of the admin pages.
     public function bpivb_AdminEnqueue_Scripts($screen)
     {
         global $pagenow;

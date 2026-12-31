@@ -25,7 +25,7 @@ const ImageMagnify = ({ attributes }) => {
           alt={img?.alt || img?.title}
           data-magnify-src={img?.url}
           data-magnify-speed={magnify?.speed}
-          data-magnify-timeout={magnify?.timeOut} //ata just  frontend aer tablete aer mobile kaj kore
+          data-magnify-timeout={magnify?.timeOut} // Touch devices only.
           // touchBottomOffset='0'
           {...(!finalWidthIsDefault ? { 'data-magnify-finalwidth': magnify.finalWidth } : {})}
           {...(!finalHeightIsDefault ? { 'data-magnify-finalheight': magnify.finalHeight } : {})}

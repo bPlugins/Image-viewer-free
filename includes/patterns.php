@@ -362,7 +362,7 @@ function bpivb_register_patterns() {
 		'keywords'    => array( 'panorama', '360', 'rotation', 'tour', 'virtual tour' ),
 		'content'     => bpivb_pattern_group(
 			bpivb_pattern_heading( __( 'Have a look around', 'image-viewer' ) )
-			. bpivb_pattern_paragraph( __( 'Drag to turn. It rotates by itself until you do.', 'image-viewer' ) )
+			. bpivb_pattern_paragraph( __( 'Drag to turn. It also rotates by itself.', 'image-viewer' ) )
 			. bpivb_pattern_spacer( 24 )
 			. bpivb_pattern_block(
 				array(

@@ -1,5 +1,4 @@
 # All In One Image Viewer
-# Image viewer
 
 **Project Slug/Prefix:** `bpivb` (bPlugins Image Viewer Block)
 This standardized prefix is used across the plugin for block namespaces (`bpivb/`), PHP constants (`BPIVB_`), CSS classes (`bpivb-`), and Custom Post Types (`post_type=bpivb`).

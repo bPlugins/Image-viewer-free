@@ -6,12 +6,18 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
   // through a serialized attribute), so translate it back for Panzoom here.
   const resolvedContain = !contain || contain === 'null' ? null : contain;
   if (!elem || !elem.parentElement) return;
+  // One finger scrolls the page until the image is zoomed in, then it moves the image.
+  // With both off the page always scrolls as usual.
+  const touchActionFor = (scale) => {
+    if (disableZoom && disablePan) return "auto";
+    return disablePan || scale <= 1 ? "pan-y" : "none";
+  };
   try {
     const pan = Panzoom(elem, {
       animate: false,
       canvas: false,
 
-      // cursor: "move" ছিল — এখন dynamic করা হচ্ছে (নিচে event-এ)
+      // Changed by the events below.
       cursor: disableZoom ? "default" : "zoom-in",
 
       // Disable panning and zooming
@@ -48,12 +54,11 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
       startScale, // ok
       step, // ok
       contain: resolvedContain,
-      // With both off the page must scroll as usual over the image.
-      touchAction: disableZoom && disablePan ? "auto" : "none",
+      touchAction: touchActionFor(startScale || 1),
     });
 
     // ── Dynamic cursor: zoom-in → grab → grabbing ────────────────────────
-    // Panzoom events ব্যবহার করে editor-এর মতো cursor দেখানো হচ্ছে
+    // The same cursor as in the editor.
     const updateCursor = (scale, isPanning) => {
       if (disableZoom && disablePan) return;
       if (isPanning) {
@@ -67,17 +72,25 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
       }
     };
 
-    // drag শুরু হলে → grabbing
+    // Drag starts: grabbing
+    let startPos;
     elem.addEventListener("panzoomstart", () => {
+      startPos = pan.getPan();
       updateCursor(pan.getScale(), true);
     });
 
-    // drag শেষ বা zoom হলে → grab বা zoom-in
-    elem.addEventListener("panzoomend", () => {
+    // Drag or zoom ends: grab or zoom-in
+    elem.addEventListener("panzoomend", (e) => {
+      // The browser took the finger over to scroll the page, so the image goes back.
+      if ("pointercancel" === e.detail?.originalEvent?.type && startPos) {
+        pan.pan(startPos.x, startPos.y, { force: true });
+      }
       updateCursor(pan.getScale(), false);
     });
 
     elem.addEventListener("panzoomchange", () => {
+      const touchAction = touchActionFor(pan.getScale());
+      if (elem.style.touchAction !== touchAction) pan.setOptions({ touchAction });
       if (!pan.isPanning?.()) {
         updateCursor(pan.getScale(), false);
       }

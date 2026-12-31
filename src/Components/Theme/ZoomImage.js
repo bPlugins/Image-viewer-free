@@ -33,8 +33,8 @@ const ZoomImage = ({ attributes }) => {
     const elem = wrapperRef.current;
     if (!elem) return;
 
-    // apiVersion 2: block render হয় admin DOM-এ, ownerDocument === window.document
-    // apiVersion 3: block render হয় iframe-এর ভেতরে, ownerDocument !== window.document
+    // apiVersion 2: the block sits in the admin page, ownerDocument === window.document
+    // apiVersion 3: the block sits in an iframe, ownerDocument !== window.document
     const isWpEditor =
       elem.ownerDocument !== window.document || // apiVersion 3 iframe
       !!window?.wp?.blockEditor; // apiVersion 2 fallback
@@ -129,14 +129,14 @@ const ZoomImage = ({ attributes }) => {
   }, [isEditor, startScale]);
 
   // ── 5. Editor: Global drag listeners on ownerDocument ────────────────────
-  // এই approach-এ cursor image-এর বাইরে গেলেও drag কাজ করে
-  // কারণ mousemove/mouseup listener টা document-এ থাকে, element-এ নয়
+  // The listeners are on the document, not the element, so a drag goes on
+  // when the cursor leaves the image.
   useEffect(() => {
     if (isEditor !== true || viewerType !== "zoom") return;
     const outer = outerRef.current;
     if (!outer) return;
 
-    // ownerDocument ব্যবহার করছি — apiVersion 3 (iframe doc) ও apiVersion 2 (admin doc) উভয়েই কাজ করবে
+    // ownerDocument is right for both the iframe (apiVersion 3) and the admin page (apiVersion 2).
     const doc = outer.ownerDocument || document;
 
     const handleMouseMove = (e) => {
@@ -155,7 +155,6 @@ const ZoomImage = ({ attributes }) => {
       applyTransform();
     };
 
-    // document-এ attach করলে cursor element-এর বাইরে গেলেও drag চলতে থাকে
     doc.addEventListener("mousemove", handleMouseMove);
     doc.addEventListener("mouseup", handleMouseUp);
 
@@ -184,7 +183,7 @@ const ZoomImage = ({ attributes }) => {
     }
   };
 
-  // ── 6. mousedown — শুধু drag শুরু করার জন্য (element-এ থাকলেই চলবে) ──────
+  // ── 6. mousedown: only starts a drag ──────────────────────────────────────
   const handleMouseDown = (e) => {
     if (!isEditor || disablePan) return;
     dragging.current = true;
@@ -202,8 +201,6 @@ const ZoomImage = ({ attributes }) => {
         position: "relative",
       }}
       onMouseDown={isEditor ? handleMouseDown : undefined}
-      // onMouseMove ও onMouseUp এখন document-এ — JSX থেকে সরানো হয়েছে
-      // cursor image-এর বাইরে গেলেও drag চলতে থাকবে
     >
       <div
         ref={wrapperRef}

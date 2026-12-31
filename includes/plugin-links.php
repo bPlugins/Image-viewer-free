@@ -34,7 +34,7 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 
 	$meta[] = $link( 'https://bplugins.com/docs/image-viewer/', __( 'Docs', 'image-viewer' ) );
 	$meta[] = $link( 'https://wordpress.org/support/plugin/image-viewer/', __( 'Support', 'image-viewer' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/image-viewer/reviews/#new-post', __( 'Rate ★★★★★', 'image-viewer' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/image-viewer/reviews/#new-post', __( 'Rate this plugin', 'image-viewer' ) );
 
 	return $meta;
 }, 10, 2 );

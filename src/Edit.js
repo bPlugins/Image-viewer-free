@@ -99,11 +99,11 @@ useEffect(() => {
     }
   };
 
-  // Iframe-এর ডকুমেন্ট ধরছি
+  // The document of the editor iframe.
   const doc = mainArea.current?.ownerDocument || document;
   doc.addEventListener("mousedown", handler);
 
-  // যদি Iframe এ থাকে, তবে বাইরের ক্লিক ধরার জন্য মূল উইন্ডোতেও লিসেনার অ্যাড করছি
+  // Inside an iframe the outer window needs the listener too, for clicks outside.
   if (doc !== document) {
     document.addEventListener("mousedown", handler);
   }

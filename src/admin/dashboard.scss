@@ -15,4 +15,8 @@
     .bPlDashboard .bPlDashboardMain .bPlDashboardWelcome .heroRow .bPlDashboardWelcomeOverview .banner img{
           object-fit: contain ;
     }
+    // A long text above it must not squeeze the button.
+    .bPlDashboardWelcomeInfo .infoCard > a {
+          flex-shrink: 0;
+    }
   }

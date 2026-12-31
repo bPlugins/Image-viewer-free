@@ -233,7 +233,8 @@
             // Handle mouse movements
             $container.off().on({
               'mousemove touchmove': moveLens,
-              'mouseenter': function () {
+              // A finger sends no mouseenter before its first move.
+              'mouseenter touchstart': function () {
                 // Need to update offsets here to support accordions
                 oContainerOffset = getOffset();
               },

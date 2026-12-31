@@ -9,7 +9,7 @@ class bpivbFreeShortcode {
 			add_filter( 'manage_bpivb_posts_columns', [$this, 'manage_bpivb_postsColumns'], 10 );
 			add_action( 'manage_bpivb_posts_custom_column', [$this, 'manage_bpivb_postsCustomColumns'], 10, 2 );
 			add_filter( 'rest_pre_dispatch', [$this, 'bpivb_protectRestList'], 10, 3 );
-			add_shortcode( 'bpivb', [$this, 'bpivb_onAddShortcode'] ); //image-viewer aey text ta  manage_bpivb_postsCustomColumns aer input fild aer sate mil rakte hobe
+			add_shortcode( 'bpivb', [$this, 'bpivb_onAddShortcode'] ); // The same name as in manage_bpivb_postsCustomColumns().
 	}
 
 	public function bpivb_Register_PostType(){
