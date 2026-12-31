@@ -74,7 +74,7 @@ const scopeSharedStyles = {
     }
     root.walkRules((rule) => {
       if (!/keyframes$/.test(rule.parent.name)) {
-        rule.selectors = rule.selectors.map((selector) => `${scope} ${selector.replace(/\.badge\b/, ".bpivbProBadge")}`);
+        rule.selectors = rule.selectors.map((selector) => `${scope} ${selector}`);
       }
     });
   },

@@ -6,29 +6,20 @@
  * bundle is built. A line that is not found is skipped.
  */
 const REPLACEMENTS = {
-	"Remove barriers and unlock premium features.": "See what the Pro version adds.",
 	" Upgrade or downgrade any time.": "",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	// Refund texts follow https://bplugins.com/refund-policy/.
 	"14 days money back": "14-day refund policy",
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
-	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature and priority support.",
-	// No crown beside the upgrade link; a crown reads as a locked feature.
-	"{crownIcon}": "",
-	"import { crownIcon, arrowRightIcon }": "import { arrowRightIcon }",
-	// Nor a padlock beside "Secure checkout".
-	"chatIcon, lockIcon }": "chatIcon, shieldIcon }",
-	"icon: lockIcon": "icon: shieldIcon",
+	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "Upgrade to Pro and get every feature and priority support.",
 	// The popups open outside the settings panel, so they get a class of this plugin.
 	"contentClassName='bPlDropdownPopover'": "contentClassName='bPlDropdownPopover bpivbPopover'",
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 	// Translated texts are shown as text, see richText() in src/admin/utils/data.js.
-	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<p>{step.body}</p>",
-	"<li key={token} dangerouslySetInnerHTML={{ __html: processItem(item) }} />": "<li key={token}>{item}</li>",
-	// In right-to-left languages the tabs stand in the other direction.
-	"translateX(-${active * 100}%)": "translateX(${('rtl' === document.documentElement.dir ? 100 : -100) * active}%)",
+	"<p dangerouslySetInnerHTML={{ __html: sanitizeHTML(step.body) }} />": "<p>{step.body}</p>",
+	"<li key={token} dangerouslySetInnerHTML={{ __html: sanitizeHTML(processItem(item)) }} />": "<li key={token}>{item}</li>",
 	// Style variables of this plugin, see ownNames in webpack.config.js.
 	"'--accent'": "'--bpivb-accent'",
 	// Uninstall keeps the data while the Pro version is installed.
@@ -38,7 +29,7 @@ const REPLACEMENTS = {
 
 // Icons and code nobody uses.
 const UNUSED = [
-	/export const (?:lock|key|crown)Icon = [\s\S]*?<\/svg>;?/g,
+	/export const keyIcon = [\s\S]*?<\/svg>;?/g,
 	/\tasync sanitizeFile\(file\) \{[\s\S]*?\n\t\}\r?\n/,
 ];
 

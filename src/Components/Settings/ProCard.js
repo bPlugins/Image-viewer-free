@@ -4,7 +4,7 @@ import '../../../../bpl-tools/Components/AdvertiseCard/style.scss';
 
 const ProCard = ({ planLink }) => <div className='bpivbProCard'>
 	<div className='bPlAdvertiseCard'>
-		<div className='bpivbProBadge'>{__('Recommended', 'image-viewer')}</div>
+		<div className='bPlAdvertiseCardBadge'>{__('Recommended', 'image-viewer')}</div>
 
 		<h4>{__('Go for Pro Plan', 'image-viewer')}</h4>
 		<p>{__('See what the Pro version adds.', 'image-viewer')}</p>

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T05:22:31+00:00\n"
+"POT-Creation-Date: 2026-12-31T06:43:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -1697,10 +1697,6 @@ msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Manage plugin preferences"
 msgstr ""
 
@@ -1880,6 +1876,10 @@ msgid "Leave a Review"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Plugin active"
 msgstr ""
 
@@ -1895,10 +1895,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1971,6 +1967,10 @@ msgid "Button %d"
 msgstr ""
 
 #: build/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/index.js
 msgid "Palette"
 msgstr ""
 
@@ -1984,10 +1984,6 @@ msgstr ""
 
 #: build/index.js
 msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js
-msgid "Reset"
 msgstr ""
 
 #: build/index.js
@@ -2032,6 +2028,70 @@ msgstr ""
 
 #: build/index.js
 msgid "Add New Shadow"
+msgstr ""
+
+#: build/index.js
+msgid "Primary"
+msgstr ""
+
+#: build/index.js
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/index.js
+msgid "Secondary"
+msgstr ""
+
+#: build/index.js
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/index.js
+msgid "On Primary"
+msgstr ""
+
+#: build/index.js
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/index.js
+msgid "Heading"
+msgstr ""
+
+#: build/index.js
+msgid "Titles and headings"
+msgstr ""
+
+#: build/index.js
+msgid "Text"
+msgstr ""
+
+#: build/index.js
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/index.js
+msgid "Muted"
+msgstr ""
+
+#: build/index.js
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/index.js
+msgid "Surface"
+msgstr ""
+
+#: build/index.js
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/index.js
+msgid "Border"
+msgstr ""
+
+#: build/index.js
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/index.js
