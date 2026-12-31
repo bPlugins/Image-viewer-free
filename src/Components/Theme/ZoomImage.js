@@ -70,7 +70,7 @@ const ZoomImage = ({ attributes }) => {
           if (panZoomRef.current.parent) {
             panZoomRef.current.parent.removeEventListener(
               "wheel",
-              panZoomRef.current.zoomWithWheel,
+              panZoomRef.current.onWheel,
             );
             panZoomRef.current.parent.removeEventListener("keydown", panZoomRef.current.onKey);
           }
@@ -111,7 +111,7 @@ const ZoomImage = ({ attributes }) => {
       e.preventDefault();
       const dir = e.deltaY < 0 ? 1 : -1;
       // The same step as Panzoom takes on the page.
-      const scale = scaleRef.current * Math.exp((dir * (step || 0.3)) / 3);
+      const scale = scaleRef.current * Math.exp((dir * (step || 0.3) * 2) / 3);
       scaleRef.current = Math.min(Math.max(scale, 0.125), 12);
       applyTransform();
     };

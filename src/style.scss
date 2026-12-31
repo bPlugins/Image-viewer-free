@@ -129,6 +129,7 @@ $primaryColor: #4527a4;
 		.bpivbPanorama {
 			max-width: 100%;
 			display: block;
+			margin-inline: auto;
 		}
 		// The viewer's navbar is sized for content-box; the reset above breaks it.
 		.bpivbPanorama .psv-container * {

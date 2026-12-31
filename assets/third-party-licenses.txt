@@ -1,5 +1,5 @@
 Libraries and fonts that ship inside this plugin. The libraries use the MIT License,
-the fonts use the SIL Open Font License 1.1. The sample photo is CC0 (public domain).
+the fonts use the SIL Open Font License 1.1. The sample photos are CC0 (public domain).
 
 == Panzoom ==
 

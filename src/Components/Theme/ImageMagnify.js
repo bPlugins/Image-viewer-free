@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react';
 import $ from 'jquery';
+import { magnifySize } from '../../utils/magnifySize';
 
 const ImageMagnify = ({ attributes }) => {
   const { magnify, cId, img } = attributes;
   const wrapper = useRef(null);
 
-  // 500 is only block.json's placeholder. Left out, the lens uses the size the image has on screen.
-  const finalWidthIsDefault = !magnify?.finalWidth || magnify.finalWidth === 500;
-  const finalHeightIsDefault = !magnify?.finalHeight || magnify.finalHeight === 500;
+  const sizes = {
+    'data-magnify-finalwidth': magnifySize(magnify?.finalWidth),
+    'data-magnify-finalheight': magnifySize(magnify?.finalHeight),
+    'data-magnify-magnifiedwidth': magnifySize(magnify?.magnifieWidth),
+    'data-magnify-magnifiedheight': magnifySize(magnify?.magnifieHeight),
+  };
 
   useEffect(() => {
     const imgEle = wrapper.current?.querySelector('img');
@@ -27,10 +31,7 @@ const ImageMagnify = ({ attributes }) => {
           data-magnify-speed={magnify?.speed}
           data-magnify-timeout={magnify?.timeOut} // Touch devices only.
           // touchBottomOffset='0'
-          {...(!finalWidthIsDefault ? { 'data-magnify-finalwidth': magnify.finalWidth } : {})}
-          {...(!finalHeightIsDefault ? { 'data-magnify-finalheight': magnify.finalHeight } : {})}
-          {...(magnify?.magnifieWidth ? { 'data-magnify-magnifiedwidth': magnify.magnifieWidth } : {})}
-          {...(magnify?.magnifieHeight ? { 'data-magnify-magnifiedheight': magnify.magnifieHeight } : {})}
+          {...Object.fromEntries(Object.entries(sizes).filter(([, size]) => size))}
           data-magnify-limitbounds={magnify?.limitBounds ? 'true' : 'false'}
           data-magnify-mobilecloseevent="touchstart"
         />

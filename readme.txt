@@ -95,6 +95,7 @@ The license texts are in `assets/third-party-licenses.txt`.
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * Sample photo - [WordPress Photo Directory](https://wordpress.org/photos/photo/5126afdd06/), CC0 (ships with the plugin, source in `src/assets` of the GitHub repository; shown in a new block until you pick an image).
+* Sample 360° photo - [Poly Haven, Table Mountain 2](https://polyhaven.com/a/table_mountain_2), CC0 (ships with the plugin, source in `src/assets` of the GitHub repository; shown in a panorama until you pick an image).
 * [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/) 5 - MIT License (the 360° panorama view; bundled in `build`, loaded only on pages with a panorama).
 * [Panzoom](https://github.com/timmywil/panzoom) - MIT License (the zoom viewer; compiled into the block scripts).
 * jQuery Magnify (magnify.js) - adapted for this plugin, used by the magnify viewer. Bundled at `assets/js/magnify.js` with `assets/css/magnify.css`. MIT License, Copyright (c) 2014 tohodo.com. Source: https://github.com/thdoan/magnify
@@ -244,7 +245,7 @@ For visitors, your server fetches images from other websites only for content wr
 * Fix: The page scrolls over an image that has zoom and pan turned off.
 * Fix: The shortcode shows a viewer that sits inside a group or column.
 * New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is.
-* Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are.
+* Tweak: The magnifier uses the full size of the image in the lens until you type your own sizes. The 500 pixel sizes that were filled in before left the image squashed with no zoom.
 * Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours.
@@ -267,6 +268,12 @@ For visitors, your server fetches images from other websites only for content wr
 * Security: Translated texts in the panorama viewer are shown as text, not as HTML.
 * Fix: The tabs on the Help page show their text in right-to-left languages.
 * Fix: Map area links with a port number, such as example.com:8080/page, work.
+* Fix: A map area you add starts small in the top left corner of the image, so it no longer sits outside the image or covers the other areas.
+* Fix: A zoom image with the Out Side setting and a start scale above 1 starts in the middle.
+* Tweak: The mouse wheel zooms faster, and the Step setting makes a clear difference.
+* Tweak: A panorama narrower than the page sits in the middle.
+* Tweak: A new zoom block starts with an empty border setting. Picking a colour draws the border.
+* Tweak: A panorama without an image shows a sample 360° photo.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

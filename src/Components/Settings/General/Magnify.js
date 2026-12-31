@@ -6,6 +6,7 @@ import {
 } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import ShadowControl from "../../../../../bpl-tools/Components/ShadowControl/ShadowControl";
+import { magnifySize } from "../../../utils/magnifySize";
 import { updateData } from "../../../../../bpl-tools/utils/functions";
 
 const Magnify = ({ updateObject, magnify, setAttributes }) => {
@@ -45,14 +46,14 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
         label={__("Final Width-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnify?.finalWidth}
+        value={magnifySize(magnify?.finalWidth)}
         onChange={(val) => updateObject("magnify", "finalWidth", val)}
       />
       <NumberControl
         label={__("Final Height-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnify?.finalHeight}
+        value={magnifySize(magnify?.finalHeight)}
         onChange={(val) => updateObject("magnify", "finalHeight", val)}
         help={__(
           "Leave both empty — the lens then measures the image's real on-screen size automatically. Set these only if the image is shown at a fixed pixel size.",
@@ -65,14 +66,14 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
         label={__("Magnified Width-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnify?.magnifieWidth}
+        value={magnifySize(magnify?.magnifieWidth)}
         onChange={(val) => updateObject("magnify", "magnifieWidth", val)}
       />
       <NumberControl
         label={__("Magnified Height-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnify?.magnifieHeight}
+        value={magnifySize(magnify?.magnifieHeight)}
         onChange={(val) => updateObject("magnify", "magnifieHeight", val)}
         help={__(
           "Size of the zoomed-in image shown inside the lens. Leave both empty to use the full size of the image.",

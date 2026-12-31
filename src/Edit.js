@@ -23,13 +23,12 @@ const Edit = (props) => {
     // Saved together with the insertion of the block, so Undo and Redo do not stop at it.
     const markNotPersistent = dispatch('core/block-editor').__unstableMarkNextChangeAsNotPersistent;
     if (!attributes.cId) {
-      // A new block. Its lens measures the image instead of assuming 500 by 500 pixels.
-      // Blocks saved before keep the numbers they have.
-      const sizes = ["finalWidth", "finalHeight", "magnifieWidth", "magnifieHeight"];
+      // A new block starts with no zoom border, so the control shows it as empty and
+      // picking a colour draws one. Blocks saved before keep their border.
       markNotPersistent?.();
       setAttributes({
         cId: clientId.substring(0, 10),
-        magnify: { ...attributes.magnify, ...Object.fromEntries(sizes.map((size) => [size, ""])) },
+        zoom: { ...attributes.zoom, border: { color: "", width: "", style: "solid" } },
       });
     } else if (shared) {
       markNotPersistent?.();
@@ -61,10 +60,11 @@ const Edit = (props) => {
             width: "0px",
             style: "solid",
           },
-          top: 100,
-          left: 100,
-          width: 100,
-          height: 100,
+          // Percent areas start small in the corner, so they sit on the image and leave
+          // the others clickable. Pixel blocks keep their old size.
+          ...(isPixelMaps(maps)
+            ? { top: 100, left: 100, width: 100, height: 100 }
+            : { top: 0, left: 0, width: 30, height: 30 }),
           shape: "rect",
           link: "",
           title: "",

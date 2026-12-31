@@ -97,11 +97,19 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
       }
     });
 
+    // Panzoom measures the image before its start scale is drawn, so a contained image
+    // starts off centre. Placed again once it is drawn.
+    if (resolvedContain) {
+      elem.addEventListener("panzoomzoom", () => pan.reset({ animate: false }), { once: true });
+    }
+
     setPanZoom(pan);
     const parent = elem.parentElement;
     pan.parent = parent;
     if (disableZoom) return;
-    parent.addEventListener("wheel", pan.zoomWithWheel, { passive: false });
+    // Panzoom's own wheel step is about 10% a notch, which felt slow.
+    pan.onWheel = (e) => pan.zoomWithWheel(e, { step: (step || 0.3) * 2 });
+    parent.addEventListener("wheel", pan.onWheel, { passive: false });
 
     // The same with the keyboard: + and - zoom, 0 resets, arrows move a zoomed image.
     const keys = {
