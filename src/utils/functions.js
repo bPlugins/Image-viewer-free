@@ -10,7 +10,8 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
   // With both off the page always scrolls as usual.
   const touchActionFor = (scale) => {
     if (disableZoom && disablePan) return "auto";
-    return disablePan || scale <= 1 ? "pan-y" : "none";
+    // Zooming in and out again with a wheel can end a tiny bit above 1.
+    return disablePan || scale <= 1.001 ? "pan-y" : "none";
   };
   try {
     const pan = Panzoom(elem, {
@@ -192,6 +193,8 @@ export const pano = (container, url, autoRotate, rotateSpeed, hideControl, panoS
   if (!url) return teardown;
 
   const loadError = __("The panorama cannot be loaded", "image-viewer");
+  // The library prints these texts as HTML, the button names as text.
+  const asHtml = (text) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
   const build = (src) => {
     if (stale) return;
@@ -210,9 +213,9 @@ export const pano = (container, url, autoRotate, rotateSpeed, hideControl, panoS
             zoomOut: __("Zoom out", "image-viewer"),
             zoomIn: __("Zoom in", "image-viewer"),
             fullscreen: __("Fullscreen", "image-viewer"),
-            loading: __("Loading...", "image-viewer"),
-            loadError,
-            webglError: __("Your browser does not seem to support WebGL", "image-viewer"),
+            loading: asHtml(__("Loading...", "image-viewer")),
+            loadError: asHtml(loadError),
+            webglError: asHtml(__("Your browser does not seem to support WebGL", "image-viewer")),
           },
         });
       })

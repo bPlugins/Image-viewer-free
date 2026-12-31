@@ -80,7 +80,7 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, o
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photo ship with the plugin.
 
 = Panorama image you add =
-* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator, and in your templates and widgets. It also happens while an editor or administrator edits a block with such an image. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
+* When the 360° panorama view uses an image from another website, your server downloads that image so the browser can draw it. For visitors this happens in posts and viewers written by an editor or administrator, and in your templates and widgets. It also happens while a logged-in editor or administrator edits a block with such an image or views a page with it. The request uses WordPress's usual user agent, which includes your site address. In other cases, or if your server cannot fetch it, the visitor's browser loads the image from that site directly, which shares the visitor's IP address with it. Images from your Media Library are not fetched this way.
 * Your server keeps a copy of a downloaded panorama for up to 12 hours in `uploads/bpivb-image-cache`, at most 100 MB in total. The copies are deleted when they expire and when you deactivate the plugin. Where WordPress cannot write files directly, no copy is kept and the image is downloaded for each visitor.
 * The other viewer modes load an image from another website directly in the visitor's browser.
 
@@ -114,7 +114,7 @@ The non-minified source code for this plugin is on our public repository: [https
 
 Releases before 1.1.2 can be untagged or differ from the git tag with the same number; their exact code is in the WordPress.org SVN tags (https://plugins.svn.wordpress.org/image-viewer/tags/). Releases since 1.1.2 are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. The WordPress.org package of 1.1.4 is tag v1.1.4 plus commit dc13203.
 
-The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1 (commit 93af000)). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The production files in the `build/` folder are generated from the `src/` folder. The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, commit 93af000). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build them yourself:
 
@@ -261,6 +261,9 @@ For visitors, your server fetches images from other websites only for content wr
 * Security: Translated texts on the Help page are shown as text, not as HTML.
 * Fix: On phones, one finger on a zoom image scrolls the page until the image is zoomed in.
 * Fix: On phones, the magnifier opens under the finger also when the page moved while it was loading.
+* Security: Translated texts in the panorama viewer are shown as text, not as HTML.
+* Fix: The tabs on the Help page show their text in right-to-left languages.
+* Fix: Map area links with a port number, such as example.com:8080/page, work.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

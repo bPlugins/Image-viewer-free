@@ -13,7 +13,7 @@ const REPLACEMENTS = {
 	"14 days money back": "14-day refund policy",
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
-	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
+	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature and priority support.",
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
 	"import { crownIcon, arrowRightIcon }": "import { arrowRightIcon }",
@@ -27,6 +27,8 @@ const REPLACEMENTS = {
 	// Translated texts are shown as text, see richText() in src/admin/utils/data.js.
 	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<p>{step.body}</p>",
 	"<li key={token} dangerouslySetInnerHTML={{ __html: processItem(item) }} />": "<li key={token}>{item}</li>",
+	// In right-to-left languages the tabs stand in the other direction.
+	"translateX(-${active * 100}%)": "translateX(${('rtl' === document.documentElement.dir ? 100 : -100) * active}%)",
 	// Style variables of this plugin, see ownNames in webpack.config.js.
 	"'--accent'": "'--bpivb-accent'",
 	// Uninstall keeps the data while the Pro version is installed.

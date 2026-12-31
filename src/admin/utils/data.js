@@ -254,6 +254,9 @@ export const welcomeInfo = adminUrl => ({
         __("Security: Translated texts on the Help page are shown as text, not as HTML.", "image-viewer"),
         __("Fix: On phones, one finger on a zoom image scrolls the page until the image is zoomed in.", "image-viewer"),
         __("Fix: On phones, the magnifier opens under the finger also when the page moved while it was loading.", "image-viewer"),
+        __("Security: Translated texts in the panorama viewer are shown as text, not as HTML.", "image-viewer"),
+        __("Fix: The tabs on the Help page show their text in right-to-left languages.", "image-viewer"),
+        __("Fix: Map area links with a port number, such as example.com:8080/page, work.", "image-viewer"),
       ],
     },
     {

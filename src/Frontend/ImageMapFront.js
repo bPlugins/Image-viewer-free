@@ -23,6 +23,8 @@ const visuallyHiddenStyle = {
 };
 
 const tooltipStyle = {
+  // The areas are measured from the left, also on right-to-left pages.
+  direction: "ltr",
   position: "absolute",
   left: 0,
   width: "100%",
@@ -185,7 +187,7 @@ const ImageMapFront = ({ attributes, clientId }) => {
           >
             {/* Gives way when the title needs its room, so the title ends inside the image. */}
             {isActive && <span style={{ flex: `0 1 ${withinImage(left)}` }}></span>}
-            <span style={isActive ? tooltipTextStyle : undefined}>{title}</span>
+            <span dir="auto" style={isActive ? tooltipTextStyle : undefined}>{title}</span>
           </span>
         );
       })}

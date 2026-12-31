@@ -40,6 +40,11 @@ class bpivbImageSource {
 		array_pop( self::$posts );
 	}
 
+	/** @return bool Whether saved content is being drawn, and not a file of the theme. */
+	public static function in_content() {
+		return (bool) self::$posts;
+	}
+
 	/** @return WP_Post|null */
 	public static function current() {
 		return self::$posts ? end( self::$posts ) : get_post();
@@ -151,9 +156,9 @@ function bpivb_can_sign_image( $url ) {
 
 	$post = bpivbImageSource::current();
 
-	// No post: the files of the theme.
+	// No post: the files of the theme, or content whose author is not known.
 	if ( ! $post ) {
-		return true;
+		return ! bpivbImageSource::in_content();
 	}
 
 	if ( ! in_array( $post->post_status, array( 'publish', 'private' ), true ) ) {
@@ -212,6 +217,11 @@ function bpivb_map_link( $link ) {
 	}
 	$link = trim( bpivb_plain_text( $link ) );
 	$safe = esc_url_raw( $link, array( 'http', 'https', 'mailto', 'tel', 'sms' ) );
+
+	// In "example.com:8080/x" the name before the port is not a scheme.
+	if ( '' === $safe && preg_match( '#^(localhost|[a-z0-9-]+(\.[a-z0-9-]+)+):\d{1,5}([/?\#]|$)#iD', $link ) ) {
+		return esc_url_raw( 'http://' . $link );
+	}
 
 	// WordPress puts http:// before an address without a scheme. Take it off again,
 	// unless the first part looks like a domain and not like a page or a file.
