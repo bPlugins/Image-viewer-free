@@ -1,5 +1,6 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const TerserPlugin = require("terser-webpack-plugin");
 const path = require('path');
 
 const plugins = defaultConfig.plugins.filter(p => {
@@ -195,5 +196,13 @@ module.exports = {
 		// A new build gets a new address, so no browser keeps an old panorama file.
 		chunkFilename: '[name].js?ver=[chunkhash]'
 	},
-	optimization: {}
+	optimization: {
+		// License comments stay in the scripts, so the build makes no *.LICENSE.txt files.
+		minimizer: [
+			new TerserPlugin({
+				extractComments: false,
+				terserOptions: { compress: { passes: 2 } },
+			}),
+		],
+	},
 };
