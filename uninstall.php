@@ -22,11 +22,18 @@ if ( ! $bpivbDeleteData ) {
 
 // Pro uses the same posts and options, and so does a second copy of this plugin.
 // Keep everything while one of them is installed, whatever its folder is called.
+// Plugins of others can have the text domain "image-viewer" too, so the author counts as well.
 if ( ! function_exists( 'get_plugins' ) ) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
+// WP_UNINSTALL_PLUGIN names only the first plugin of a bulk delete, so this copy is known by its folder.
+// A copy deleted a moment ago can still be in the list, so its file is checked too.
 foreach ( get_plugins() as $bpivb_file => $bpivb_data ) {
-    if ( WP_UNINSTALL_PLUGIN !== $bpivb_file && ( 'image-viewer-pro/image-viewer.php' === $bpivb_file || in_array( $bpivb_data['TextDomain'] ?? '', array( 'image-viewer', 'image-viewer-pro' ), true ) ) ) {
+    if ( basename( __DIR__ ) === dirname( $bpivb_file ) || ! file_exists( WP_PLUGIN_DIR . '/' . $bpivb_file ) ) {
+        continue;
+    }
+    $bpivb_same_domain = in_array( $bpivb_data['TextDomain'] ?? '', array( 'image-viewer', 'image-viewer-pro' ), true );
+    if ( 'image-viewer-pro/image-viewer.php' === $bpivb_file || ( $bpivb_same_domain && false !== stripos( $bpivb_data['Author'] ?? '', 'bplugins' ) ) ) {
         return;
     }
 }
