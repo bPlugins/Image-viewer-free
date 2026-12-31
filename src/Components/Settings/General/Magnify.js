@@ -6,10 +6,15 @@ import {
 } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import ShadowControl from "../../../../../bpl-tools/Components/ShadowControl/ShadowControl";
-import { magnifySize } from "../../../utils/magnifySize";
+import { magnifySizes } from "../../../utils/magnifySize";
 import { updateData } from "../../../../../bpl-tools/utils/functions";
 
 const Magnify = ({ updateObject, magnify, setAttributes }) => {
+  const [finalWidth, finalHeight] = magnifySizes(magnify?.finalWidth, magnify?.finalHeight);
+  const [magnifieWidth, magnifieHeight] = magnifySizes(magnify?.magnifieWidth, magnify?.magnifieHeight);
+  // Both sizes are saved as shown, so a placeholder nobody typed does not come back.
+  const updateSizes = (sizes) => setAttributes({ magnify: { ...magnify, ...sizes } });
+
   return (
     <PanelBody
       className="bPlPanelBody"
@@ -46,15 +51,15 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
         label={__("Final Width-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnifySize(magnify?.finalWidth)}
-        onChange={(val) => updateObject("magnify", "finalWidth", val)}
+        value={finalWidth}
+        onChange={(val) => updateSizes({ finalWidth: `${val}`, finalHeight })}
       />
       <NumberControl
         label={__("Final Height-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnifySize(magnify?.finalHeight)}
-        onChange={(val) => updateObject("magnify", "finalHeight", val)}
+        value={finalHeight}
+        onChange={(val) => updateSizes({ finalWidth, finalHeight: `${val}` })}
         help={__(
           "Leave both empty — the lens then measures the image's real on-screen size automatically. Set these only if the image is shown at a fixed pixel size.",
           "image-viewer",
@@ -66,15 +71,15 @@ const Magnify = ({ updateObject, magnify, setAttributes }) => {
         label={__("Magnified Width-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnifySize(magnify?.magnifieWidth)}
-        onChange={(val) => updateObject("magnify", "magnifieWidth", val)}
+        value={magnifieWidth}
+        onChange={(val) => updateSizes({ magnifieWidth: `${val}`, magnifieHeight })}
       />
       <NumberControl
         label={__("Magnified Height-(px)", "image-viewer")}
         labelPosition="side"
         className="bPlMT10"
-        value={magnifySize(magnify?.magnifieHeight)}
-        onChange={(val) => updateObject("magnify", "magnifieHeight", val)}
+        value={magnifieHeight}
+        onChange={(val) => updateSizes({ magnifieWidth, magnifieHeight: `${val}` })}
         help={__(
           "Size of the zoomed-in image shown inside the lens. Leave both empty to use the full size of the image.",
           "image-viewer",

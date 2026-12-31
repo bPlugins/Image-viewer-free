@@ -28,12 +28,14 @@
       if ( ! is_array( $map ) || ! empty( $map['mapShow'] ) || ! in_array( $map['link'] ?? '', array( '', 'https://bplugins.com/' ), true ) || ! in_array( $map['title'] ?? '', array( '', 'bPlugins' ), true ) ) {
         return true;
       }
+      $box = array();
       foreach ( array( 'top', 'left', 'width', 'height' ) as $key ) {
-        if ( 100.0 !== (float) ( $map[ $key ] ?? 0 ) ) {
-          return true;
-        }
+        $box[ $key ] = (float) ( $map[ $key ] ?? 0 );
       }
-      return false;
+      // The box of block.json, or one of the boxes "Add New Map" starts with, see addPosition() in Edit.js.
+      $is_start = array( 100.0 ) === array_values( array_unique( $box ) )
+        || ( 30.0 === $box['width'] && 30.0 === $box['height'] && $box['top'] === $box['left'] && 0.0 === fmod( $box['top'], 5 ) );
+      return ! $is_start;
     } ) );
 
     foreach ( $bpivb_attributes['maps'] as $bpivb_i => $bpivb_map ) {

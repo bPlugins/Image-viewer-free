@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T06:43:52+00:00\n"
+"POT-Creation-Date: 2026-12-31T11:08:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -55,11 +55,11 @@ msgstr ""
 msgid "The requested file is not a valid image format."
 msgstr ""
 
-#: image-viewer.php:79
+#: image-viewer.php:81
 msgid "All In One Image Viewer was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: image-viewer.php:80
+#: image-viewer.php:82
 msgid "All In One Image Viewer was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -612,7 +612,7 @@ msgid "New: The zoom viewer works with the keyboard, and map areas show where th
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Tweak: New magnifier blocks use the full size of the image in the lens. Blocks you already have stay as they are."
+msgid "Tweak: The magnifier uses the full size of the image in the lens until you type your own sizes. The 500 by 500 pixels that were filled in before left the image squashed with no zoom."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -689,6 +689,82 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Fix: Map area links with a port number, such as example.com:8080/page, work."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Text typed into block markup can no longer add its own CSS to the page, and map areas open only in the same or a new tab."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Image map links accept only web, email and phone addresses."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Switching the viewer type to Map keeps the areas you already drew."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Deleting the plugin with data removal on now removes trashed viewers too, also when several plugins are deleted at once."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: More editor and shortcode texts can be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The dashboard menu stays in one row on laptop screens."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Map area colors and borders can no longer load files from other sites."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed unused font files to make the plugin smaller."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A new image map no longer links the whole image to bplugins.com before an area is set."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Most image map areas made with version 1.0.10 or older show in their saved place again."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: \"Free\" and \"Pro\" on the Feature Comparison page can be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The ready-made patterns keep their viewer when a translated text holds special characters."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Switching on Pro beside two copies of this plugin no longer shows an error on the next admin page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A map area you add starts small near the top left corner of the image, so it no longer sits outside the image or hides the area before it."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A zoom image with the Out Side setting and a start scale above 1 starts in the middle, also with one axis switched off."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The mouse wheel zooms faster, and the Step setting makes a clear difference."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: A panorama narrower than the page sits in the middle."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: A new zoom block starts with an empty border setting. Picking a colour draws the border."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: A panorama without an image shows a sample 360° photo."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -912,6 +988,10 @@ msgid "Plugin settings and options"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "4 Image Viewer Modes (Zoom, Magnify, Map, 360°)"
 msgstr ""
 
@@ -941,6 +1021,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Lightweight & Optimized Performance"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1513,14 +1597,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Feature"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2316,7 +2392,7 @@ msgid "Yes. You can request a refund within 14 days of a full-price purchase if 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Upgrade to Pro and get every feature and priority support."
+msgid "Upgrade to Pro for the features marked Pro and priority support."
 msgstr ""
 
 #: build/admin/dashboard.js

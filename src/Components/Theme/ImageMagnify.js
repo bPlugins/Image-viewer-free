@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react';
 import $ from 'jquery';
-import { magnifySize } from '../../utils/magnifySize';
+import { magnifySizes } from '../../utils/magnifySize';
 
 const ImageMagnify = ({ attributes }) => {
   const { magnify, cId, img } = attributes;
   const wrapper = useRef(null);
 
+  const [finalWidth, finalHeight] = magnifySizes(magnify?.finalWidth, magnify?.finalHeight);
+  const [magnifiedWidth, magnifiedHeight] = magnifySizes(magnify?.magnifieWidth, magnify?.magnifieHeight);
   const sizes = {
-    'data-magnify-finalwidth': magnifySize(magnify?.finalWidth),
-    'data-magnify-finalheight': magnifySize(magnify?.finalHeight),
-    'data-magnify-magnifiedwidth': magnifySize(magnify?.magnifieWidth),
-    'data-magnify-magnifiedheight': magnifySize(magnify?.magnifieHeight),
+    'data-magnify-finalwidth': finalWidth,
+    'data-magnify-finalheight': finalHeight,
+    'data-magnify-magnifiedwidth': magnifiedWidth,
+    'data-magnify-magnifiedheight': magnifiedHeight,
   };
 
   useEffect(() => {

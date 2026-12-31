@@ -98,9 +98,9 @@ export const zoomInt = (zoom, elem, setPanZoom) => {
     });
 
     // Panzoom measures the image before its start scale is drawn, so a contained image
-    // starts off centre. Placed again once it is drawn.
+    // starts off centre. Placed again once it is drawn, also on an axis that is switched off.
     if (resolvedContain) {
-      elem.addEventListener("panzoomzoom", () => pan.reset({ animate: false }), { once: true });
+      elem.addEventListener("panzoomzoom", () => pan.reset({ animate: false, disableXAxis: false, disableYAxis: false }), { once: true });
     }
 
     setPanZoom(pan);

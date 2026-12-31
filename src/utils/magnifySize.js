@@ -1,3 +1,4 @@
-// 500 is only block.json's placeholder, so it counts as empty. Empty lets the lens
-// measure the image on screen and use its full size.
-export const magnifySize = (value) => (500 === Number(value) ? "" : value || "");
+// 500 by 500, saved as numbers, is only block.json's placeholder, so that pair counts as
+// empty: the lens then measures the image itself. Typed sizes are saved as text and kept.
+export const magnifySizes = (width, height) =>
+  500 === width && 500 === height ? ["", ""] : [width || "", height || ""];

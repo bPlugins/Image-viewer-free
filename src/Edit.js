@@ -24,11 +24,15 @@ const Edit = (props) => {
     const markNotPersistent = dispatch('core/block-editor').__unstableMarkNextChangeAsNotPersistent;
     if (!attributes.cId) {
       // A new block starts with no zoom border, so the control shows it as empty and
-      // picking a colour draws one. Blocks saved before keep their border.
+      // picking a colour draws one. Blocks saved before keep their border, and so does
+      // content without a cId (patterns, imports) that brings its own.
+      const color = attributes.zoom?.border?.color;
       markNotPersistent?.();
       setAttributes({
         cId: clientId.substring(0, 10),
-        zoom: { ...attributes.zoom, border: { color: "", width: "", style: "solid" } },
+        ...((!color || "#11d67400" === color) && {
+          zoom: { ...attributes.zoom, border: { color: "", width: "", style: "solid" } },
+        }),
       });
     } else if (shared) {
       markNotPersistent?.();
@@ -51,6 +55,10 @@ const Edit = (props) => {
     });
 
   const addPosition = () => {
+    // Each new area starts a little further in, so it does not hide the one before.
+    let start = 0;
+    while (start < 70 && maps.some(({ top, left }) => start === top && start === left)) start += 5;
+
     setMaps([
         ...maps,
         {
@@ -60,11 +68,11 @@ const Edit = (props) => {
             width: "0px",
             style: "solid",
           },
-          // Percent areas start small in the corner, so they sit on the image and leave
+          // Percent areas start small near the corner, so they sit on the image and leave
           // the others clickable. Pixel blocks keep their old size.
           ...(isPixelMaps(maps)
             ? { top: 100, left: 100, width: 100, height: 100 }
-            : { top: 0, left: 0, width: 30, height: 30 }),
+            : { top: start, left: start, width: 30, height: 30 }),
           shape: "rect",
           link: "",
           title: "",

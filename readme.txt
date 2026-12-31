@@ -245,7 +245,7 @@ For visitors, your server fetches images from other websites only for content wr
 * Fix: The page scrolls over an image that has zoom and pan turned off.
 * Fix: The shortcode shows a viewer that sits inside a group or column.
 * New: The zoom viewer works with the keyboard, and map areas show where the keyboard focus is.
-* Tweak: The magnifier uses the full size of the image in the lens until you type your own sizes. The 500 pixel sizes that were filled in before left the image squashed with no zoom.
+* Tweak: The magnifier uses the full size of the image in the lens until you type your own sizes. The 500 by 500 pixels that were filled in before left the image squashed with no zoom.
 * Tweak: The sample photo of blocks without an image is a new one that ships with the plugin.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Fix: Pages with a panorama from another website load faster and send fewer requests: a copy of the image is kept for up to 12 hours.
@@ -268,8 +268,8 @@ For visitors, your server fetches images from other websites only for content wr
 * Security: Translated texts in the panorama viewer are shown as text, not as HTML.
 * Fix: The tabs on the Help page show their text in right-to-left languages.
 * Fix: Map area links with a port number, such as example.com:8080/page, work.
-* Fix: A map area you add starts small in the top left corner of the image, so it no longer sits outside the image or covers the other areas.
-* Fix: A zoom image with the Out Side setting and a start scale above 1 starts in the middle.
+* Fix: A map area you add starts small near the top left corner of the image, so it no longer sits outside the image or hides the area before it.
+* Fix: A zoom image with the Out Side setting and a start scale above 1 starts in the middle, also with one axis switched off.
 * Tweak: The mouse wheel zooms faster, and the Step setting makes a clear difference.
 * Tweak: A panorama narrower than the page sits in the middle.
 * Tweak: A new zoom block starts with an empty border setting. Picking a colour draws the border.
