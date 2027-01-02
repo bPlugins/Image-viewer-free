@@ -20,6 +20,8 @@ const REPLACEMENTS = {
 	// Translated texts are shown as text, see richText() in src/admin/utils/data.js.
 	"<p dangerouslySetInnerHTML={{ __html: sanitizeHTML(step.body) }} />": "<p>{step.body}</p>",
 	"<li key={token} dangerouslySetInnerHTML={{ __html: sanitizeHTML(processItem(item)) }} />": "<li key={token}>{item}</li>",
+	// The switch adds a soft shadow inside the lens; the shadow itself stays outside.
+	"label={__('Shadow Inset?')}": "label={__('Inner Shadow', 'image-viewer')}",
 	// Style variables of this plugin, see ownNames in webpack.config.js.
 	"'--accent'": "'--bpivb-accent'",
 	// Uninstall keeps the data while the Pro version is installed.

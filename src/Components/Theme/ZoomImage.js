@@ -118,15 +118,15 @@ const ZoomImage = ({ attributes }) => {
 
     outer.addEventListener("wheel", handleWheel, { passive: false });
     return () => outer.removeEventListener("wheel", handleWheel);
-  }, [isEditor, viewerType, disableZoom, step]);
+  }, [isEditor, viewerType, disableZoom, step, contain]);
 
-  // ── 4. Reset when startScale changes ─────────────────────────────────────
+  // ── 4. Reset when startScale, Contain or Disable Zoom changes ───────────
   useEffect(() => {
     if (isEditor !== true) return;
     scaleRef.current = startScale || 1;
     posRef.current = { x: 0, y: 0 };
     applyTransform();
-  }, [isEditor, startScale]);
+  }, [isEditor, startScale, contain, disableZoom]);
 
   // ── 5. Editor: Global drag listeners on ownerDocument ────────────────────
   // The listeners are on the document, not the element, so a drag goes on
@@ -162,12 +162,25 @@ const ZoomImage = ({ attributes }) => {
       doc.removeEventListener("mousemove", handleMouseMove);
       doc.removeEventListener("mouseup", handleMouseUp);
     };
-  }, [isEditor, viewerType, disablePan, disableXAxis, disableYAxis]);
+  }, [isEditor, viewerType, disablePan, disableXAxis, disableYAxis, contain]);
+
+  // Contain works as on the page: Out Side keeps the box covered, In Side keeps the image inside.
+  const containView = () => {
+    const outer = outerRef.current;
+    if (!outer || !["inside", "outside"].includes(contain)) return;
+    const sc = "outside" === contain ? Math.max(scaleRef.current, 1) : Math.min(scaleRef.current, 1);
+    const maxX = (Math.abs(sc - 1) * outer.clientWidth) / 2;
+    const maxY = (Math.abs(sc - 1) * outer.clientHeight) / 2;
+    const { x, y } = posRef.current;
+    scaleRef.current = sc;
+    posRef.current = { x: Math.min(Math.max(x, -maxX), maxX), y: Math.min(Math.max(y, -maxY), maxY) };
+  };
 
   // Applies CSS transform directly to DOM (no React re-render needed)
   const applyTransform = () => {
     const elem = wrapperRef.current;
     if (!elem) return;
+    containView();
     const { x, y } = posRef.current;
     const sc = scaleRef.current;
     elem.style.transform = `scale(${sc}) translate(${x / sc}px, ${y / sc}px)`;

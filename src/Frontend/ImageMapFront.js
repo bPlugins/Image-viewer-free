@@ -159,7 +159,8 @@ const ImageMapFront = ({ attributes, clientId }) => {
                 zIndex: 20,
                 background: mapShow ? safeStyle(mapColor) : "transparent",
                 border: mapShow ? safeBorder(mapBorder) : "none",
-                ...(mapShow ? getShapeStyle(shape) : {}),
+                // The shape also sets where a visitor can click, when the area is hidden too.
+                ...getShapeStyle(shape),
               }}
             ></a>
           );

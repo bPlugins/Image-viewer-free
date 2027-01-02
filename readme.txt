@@ -274,6 +274,11 @@ For visitors, your server fetches images from other websites only for content wr
 * Tweak: A panorama narrower than the page sits in the middle.
 * Tweak: A new zoom block starts with an empty border setting. Picking a colour draws the border.
 * Tweak: A panorama without an image shows a sample 360° photo.
+* Fix: In the editor, the Contain setting of a zoom image works as on the page. Out Side keeps the whole box covered, In Side keeps the image inside the box.
+* Fix: Switching on Disable Zoom in the editor puts a zoomed image back to its start scale.
+* Fix: The first map area of a new block also starts small near the top left corner, instead of covering the whole image.
+* Fix: Circle, hexagon and octagon map areas keep their shape for clicks when the area is hidden on the page.
+* Tweak: The magnifier switch "Shadow Inset?" is now called "Inner Shadow", which is what it adds.
 
 = 1.1.4 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

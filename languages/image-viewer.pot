@@ -1,4 +1,4 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T11:08:23+00:00\n"
+"POT-Creation-Date: 2027-01-02T03:37:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -765,6 +765,26 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: A panorama without an image shows a sample 360° photo."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: In the editor, the Contain setting of a zoom image works as on the page. Out Side keeps the whole box covered, In Side keeps the image inside the box."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Switching on Disable Zoom in the editor puts a zoomed image back to its start scale."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The first map area of a new block also starts small near the top left corner, instead of covering the whole image."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Circle, hexagon and octagon map areas keep their shape for clicks when the area is hidden on the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The magnifier switch \"Shadow Inset?\" is now called \"Inner Shadow\", which is what it adds."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2083,10 +2103,6 @@ msgid "Spreed:"
 msgstr ""
 
 #: build/index.js
-msgid "Shadow Inset?"
-msgstr ""
-
-#: build/index.js
 msgid "Duplicate"
 msgstr ""
 
@@ -2397,4 +2413,8 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "When enabled, %s data is deleted when the plugin is uninstalled, unless its Pro version is still installed."
+msgstr ""
+
+#: build/index.js
+msgid "Inner Shadow"
 msgstr ""
