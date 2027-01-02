@@ -346,9 +346,3 @@ For visitors, your server fetches images from other websites only for content wr
 
 = 1.0.0 =
 * Initial Release
-
-
-== Upgrade Notice ==
-
-= 1.1.5 =
-Security fixes for the panorama image proxy. Please update. Clear your page cache after the update.
