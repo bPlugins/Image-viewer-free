@@ -209,7 +209,7 @@ For visitors, your server fetches images from other websites only for content wr
 
 == Changelog ==
 
-= 1.1.5 =
+= 1.1.5 - 2 January 2027 =
 * Security: The panorama image proxy serves visitors only for published content written by an editor or administrator and for your templates and widgets. Without a signature only editors and administrators can use it.
 * Security: The list of image viewers in the REST API is only for people who can edit them.
 * Fix: Opening a post with the block no longer marks it as changed.
